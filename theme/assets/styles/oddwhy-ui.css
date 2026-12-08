@@ -86,6 +86,11 @@
     --shadow-raised: 0 1px 2px var(--shade), 0 8px 24px -12px var(--shade);
     --shadow-overlay: 0 1px 2px var(--shade), 0 16px 40px -12px var(--shade);
     --ease-cue: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+    /* A critically damped spring: fast start, smooth settle, no overshoot. */
+    --ease-spring: linear(0, 0.0213, 0.0739, 0.1443, 0.2235, 0.305, 0.3849, 0.4606, 0.5305, 0.594, 0.6508, 0.7011, 0.7452, 0.7836, 0.8168, 0.8454, 0.8699, 0.8907, 0.9084, 0.9234, 0.9361, 0.9467, 0.9557, 0.9632, 0.9694, 0.9747, 0.979, 0.9826, 0.9857, 0.9882, 0.9902, 0.992, 0.9934, 0.9946, 0.9955, 0.9963, 1);
+    --radius-control: 1.125rem;
+    --radius-panel: 1.625rem;
     --animate-enter: ou-enter 350ms var(--ease-cue) both;
     --animate-shimmer: ou-shimmer var(--shimmer-duration, 1.6s) linear infinite;
     --animate-ring: ou-ring 1.4s ease-out infinite;
