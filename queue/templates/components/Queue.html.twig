@@ -1,0 +1,24 @@
+{%- props
+    ## array The waiting messages, as `{id: string, text: string}`.
+    items,
+    ## string The title of the list.
+    label = 'Queued'
+-%}
+<div data-slot="queue" {{ attributes.defaults({class: 'grid gap-1.5 rounded-xl border border-dashed border-border bg-muted/30 p-2'|tailwind_classes, 'data-controller': 'queue'}) }} {{ items is empty ? 'hidden' }}>
+    <div class="flex items-center justify-between px-1">
+        <span class="ou-label">{{ label }}</span>
+        <span class="font-mono text-[0.6875rem] text-muted-foreground" data-queue-target="count">{{ items|length }}</span>
+    </div>
+    <ul class="grid gap-1" data-queue-target="list">
+        {% for item in items %}
+            <li tabindex="0" data-id="{{ item.id }}" class="group/item flex items-center gap-2 rounded-lg border border-border bg-card px-2 py-1.5 text-sm outline-none motion-safe:animate-enter focus-visible:ring-3 focus-visible:ring-ring/50" data-action="keydown->queue#navigate">
+                <twig:ux:icon name="lucide:grip-vertical" class="size-3.5 shrink-0 text-muted-foreground/60" />
+                <span class="font-mono text-[0.6875rem] text-muted-foreground" data-position>{{ loop.index }}</span>
+                <span class="flex-1 truncate">{{ item.text }}</span>
+                <button type="button" aria-label="Remove “{{ item.text }}”" class="grid size-5 place-items-center rounded text-muted-foreground opacity-0 group-hover/item:opacity-100 group-focus-within/item:opacity-100 hover:bg-muted hover:text-foreground pointer-coarse:opacity-100" data-action="queue#remove">
+                    <twig:ux:icon name="lucide:x" class="size-3" />
+                </button>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
