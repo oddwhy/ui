@@ -1,0 +1,14 @@
+{%- props
+    ## array The amount for each period, for example `{monthly: 29, yearly: 23}`.
+    amounts,
+    ## string The period shown at first.
+    period = 'monthly',
+    ## string The currency symbol.
+    currency = '€',
+    ## string Text after the amount.
+    suffix = '/month'
+-%}
+<span data-slot="billing-price" data-amounts="{{ amounts|json_encode }}" data-currency="{{ currency }}" {{ attributes.defaults({class: 'inline-flex items-baseline gap-1 tabular-nums'|tailwind_classes}) }}>
+    <span class="text-3xl font-medium tracking-tight" data-price>{{ amounts[period] }} {{ currency }}</span>
+    <span class="text-sm text-muted-foreground">{{ suffix }}</span>
+</span>
