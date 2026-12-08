@@ -1,0 +1,31 @@
+{%- props
+    ## string The accessible name of the search.
+    label,
+    ## array The entries, as `{id: string, title: string, meta?: string, url?: string, keywords?: array}`.
+    items,
+    ## string The placeholder of the field.
+    placeholder = 'Search…',
+    ## int The width of the field once open, in pixels.
+    expandedWidth = 320,
+    ## 'start'|'end' The side the field grows from.
+    anchor = 'end'
+-%}
+<div data-slot="expanding-search" data-expanding-search-width-value="{{ expandedWidth }}" {{ attributes.defaults({class: ('relative flex h-11 w-full ' ~ (anchor == 'end' ? 'justify-end' : 'justify-start'))|tailwind_classes, 'data-controller': 'expanding-search', 'data-action': 'focusout->expanding-search#blur'}) }}>
+    <div class="relative flex h-11 w-11 max-w-full items-center overflow-hidden rounded-full border border-border bg-card transition-[width,border-radius] duration-[420ms] ease-spring data-[open]:rounded-control data-[open]:border-input" data-expanding-search-target="shell">
+        <button type="button" aria-label="{{ label }}" aria-expanded="false" class="grid size-[42px] shrink-0 place-items-center text-muted-foreground hover:text-foreground" data-expanding-search-target="trigger" data-action="expanding-search#open">
+            <twig:ux:icon name="lucide:search" class="size-4" />
+        </button>
+        <input type="text" tabindex="-1" aria-label="{{ label }}" placeholder="{{ placeholder }}" autocomplete="off" class="min-w-0 flex-1 border-0 bg-transparent pe-3 text-sm outline-none" data-expanding-search-target="input" data-action="input->expanding-search#filter keydown->expanding-search#keys">
+    </div>
+    <ul hidden class="absolute top-full z-40 mt-2 max-h-72 w-full max-w-80 overflow-y-auto rounded-panel border border-border bg-popover p-1.5 text-sm shadow-overlay motion-safe:animate-enter {{ anchor == 'end' ? 'right-0' : 'left-0' }}" data-expanding-search-target="results">
+        {% for item in items %}
+            <li data-expanding-search-target="item" data-keywords="{{ ([item.title, item.meta|default('')]|merge(item.keywords|default([])))|join(' ')|lower }}">
+                <a href="{{ item.url|default('#') matches '~^(https?://|/|[#])~i' ? item.url|default('#') : '#' }}" class="flex items-center justify-between gap-3 rounded-[14px] px-3 py-2 hover:bg-muted focus:bg-muted" data-action="click->expanding-search#choose" data-expanding-search-id-param="{{ item.id }}">
+                    <span class="truncate">{{ item.title }}</span>
+                    {% if item.meta|default %}<span class="shrink-0 text-xs text-muted-foreground">{{ item.meta }}</span>{% endif %}
+                </a>
+            </li>
+        {% endfor %}
+        <li hidden class="px-3 py-5 text-center text-muted-foreground" data-expanding-search-target="empty">No results.</li>
+    </ul>
+</div>
