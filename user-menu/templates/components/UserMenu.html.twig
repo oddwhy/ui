@@ -1,0 +1,54 @@
+{%- props
+    ## array The person, as `{name: string, email: string, plan?: string, avatar?: string}`.
+    user,
+    ## array The links, as `{label: string, icon?: string, url?: string, keys?: string}`.
+    items = [],
+    ## 'available'|'busy'|'away' The availability.
+    status = 'available',
+    ## ?string The URL of the sign out form. It is sent with a POST.
+    signOutUrl = null,
+    ## ?string The CSRF token of the sign out form, in the `_token` field.
+    csrfToken = null
+-%}
+{%- set dots = {available: 'bg-success', busy: 'bg-destructive', away: 'bg-warning'} -%}
+{%- set initials = user.name|trim|split(' ')|slice(0, 2)|map(part => part|first|upper)|join -%}
+<div data-slot="user-menu" {{ attributes.defaults({class: 'inline-flex'|tailwind_classes, 'data-controller': 'user-menu'}) }}>
+    <button type="button" aria-label="Account menu of {{ user.name }}" aria-haspopup="dialog" aria-expanded="false" class="relative flex size-10 cursor-pointer items-center justify-center rounded-full border border-border bg-muted text-sm font-medium" data-user-menu-target="trigger">
+        <span class="size-full overflow-hidden rounded-full grid place-items-center">{% if user.avatar|default %}<img src="{{ user.avatar }}" alt="" class="size-full object-cover">{% else %}{{ initials }}{% endif %}</span>
+        <span class="absolute right-0 bottom-0 size-2.5 rounded-full ring-2 ring-background {{ dots[status] }}" data-user-menu-target="dot"></span>
+    </button>
+    <div popover="auto" role="dialog" aria-label="Account" class="fixed inset-auto m-0 w-72 rounded-panel border border-border bg-popover p-1.5 text-sm text-popover-foreground shadow-overlay opacity-0 scale-[0.97] transition-[opacity,scale,overlay,display] transition-discrete duration-150 open:opacity-100 open:scale-100 starting:open:opacity-0" data-user-menu-target="panel" data-action="toggle->user-menu#toggled">
+        <div class="flex items-center gap-3 p-2.5">
+            <span class="grid size-10 shrink-0 place-items-center overflow-hidden rounded-full bg-muted font-medium">{% if user.avatar|default %}<img src="{{ user.avatar }}" alt="" class="size-full object-cover">{% else %}{{ initials }}{% endif %}</span>
+            <span class="grid min-w-0">
+                <span class="truncate font-medium">{{ user.name }}</span>
+                <span class="truncate text-xs text-muted-foreground">{{ user.email }}</span>
+            </span>
+            {% if user.plan|default %}<span class="ms-auto shrink-0 rounded-full border border-border px-2 py-0.5 text-xs">{{ user.plan }}</span>{% endif %}
+        </div>
+        <div role="radiogroup" aria-label="Availability" class="flex gap-1 px-1.5 pb-1.5">
+            {% for key, dot in dots %}
+                <button type="button" role="radio" aria-checked="{{ key == status ? 'true' : 'false' }}" class="flex flex-1 items-center justify-center gap-1.5 rounded-full py-1.5 text-xs capitalize hover:bg-muted aria-checked:bg-muted aria-checked:font-medium" data-action="user-menu#availability" data-user-menu-status-param="{{ key }}" data-dot="{{ dot }}"><span class="size-2 rounded-full {{ dot }}"></span>{{ key }}</button>
+            {% endfor %}
+        </div>
+        <div class="my-1 h-px bg-border"></div>
+        {% for item in items %}
+            <a href="{{ item.url|default('#') matches '~^(https?://|/|[#])~i' ? item.url|default('#') : '#' }}" class="flex items-center gap-2.5 rounded-[14px] px-3 py-2 hover:bg-muted">
+                {% if item.icon|default %}<twig:ux:icon name="{{ item.icon }}" class="size-4 text-muted-foreground" />{% endif %}
+                {{ item.label }}
+                {% if item.keys|default %}<kbd class="ms-auto font-sans text-xs text-muted-foreground">{{ item.keys }}</kbd>{% endif %}
+            </a>
+        {% endfor %}
+        <div class="flex items-center justify-between gap-3 px-3 py-2">
+            <span class="text-muted-foreground">Dark theme</span>
+            <button type="button" role="switch" aria-checked="false" aria-label="Dark theme" class="group/theme relative h-6 w-[42px] rounded-full bg-input transition-colors aria-checked:bg-foreground" data-user-menu-target="theme" data-action="user-menu#theme"><span class="absolute top-[3px] left-[3px] size-[18px] rounded-full bg-card transition-[translate] duration-300 ease-spring group-aria-checked/theme:translate-x-[18px]"></span></button>
+        </div>
+        {% if signOutUrl %}
+            <div class="my-1 h-px bg-border"></div>
+            <form method="post" action="{{ signOutUrl }}">
+                {% if csrfToken %}<input type="hidden" name="_token" value="{{ csrfToken }}">{% endif %}
+                <button type="submit" class="flex w-full items-center gap-2.5 rounded-[14px] px-3 py-2 text-start hover:bg-muted"><twig:ux:icon name="lucide:log-out" class="size-4 text-muted-foreground" /> Sign out</button>
+            </form>
+        {% endif %}
+    </div>
+</div>
