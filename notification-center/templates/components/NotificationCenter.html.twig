@@ -1,0 +1,34 @@
+{%- props
+    ## array The notifications, as `{id: string, title: string, body?: string, time: string, unread?: boolean, icon?: string}`.
+    notifications,
+    ## string The title of the panel.
+    title = 'Notifications'
+-%}
+{%- set unread = notifications|filter(n => n.unread|default(false))|length -%}
+<div data-slot="notification-center" {{ attributes.defaults({class: 'inline-block'|tailwind_classes, 'data-controller': 'notification-center'}) }}>
+    <button type="button" aria-label="{{ title }}" aria-haspopup="dialog" aria-expanded="false" class="relative grid size-11 place-items-center rounded-full border border-border bg-card hover:bg-muted" data-notification-center-target="trigger">
+        <twig:ux:icon name="lucide:bell" class="size-[18px]" />
+        <span class="absolute -top-0.5 -right-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-destructive px-1 text-[0.6875rem] font-medium text-white" data-notification-center-target="count" {{ unread ? '' : 'hidden' }}>{{ unread }}</span>
+    </button>
+    <div popover="auto" role="dialog" aria-label="{{ title }}" class="fixed inset-auto m-0 w-[min(24rem,calc(100vw-1rem))] rounded-panel border border-border bg-popover p-0 text-popover-foreground shadow-overlay opacity-0 transition-[opacity,overlay,display] transition-discrete duration-150 open:opacity-100 starting:open:opacity-0" data-notification-center-target="panel" data-action="toggle->notification-center#toggled">
+        <div class="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
+            <h3 class="m-0 text-base font-medium">{{ title }}</h3>
+            <button type="button" class="text-xs font-medium text-muted-foreground hover:text-foreground" data-action="notification-center#readAll">Mark all as read</button>
+        </div>
+        <ul class="m-0 max-h-96 list-none overflow-y-auto p-1.5">
+            {% for notification in notifications %}
+                <li class="group/item flex items-start gap-3 rounded-[16px] p-2.5 hover:bg-muted" data-notification-center-target="item" data-id="{{ notification.id }}" {% if notification.unread|default(false) %}data-unread{% endif %}>
+                    <span class="grid size-9 shrink-0 place-items-center rounded-full bg-muted group-hover/item:bg-card"><twig:ux:icon name="{{ notification.icon|default('lucide:bell') }}" class="size-4" /></span>
+                    <button type="button" class="grid min-w-0 flex-1 gap-0.5 text-start text-sm" data-action="notification-center#read">
+                        <span class="font-medium">{{ notification.title }}</span>
+                        {% if notification.body|default %}<span class="text-muted-foreground">{{ notification.body }}</span>{% endif %}
+                        <span class="text-xs text-muted-foreground">{{ notification.time }}</span>
+                    </button>
+                    <span aria-label="Unread" class="mt-1.5 size-2 shrink-0 rounded-full bg-signal opacity-0 group-data-[unread]/item:opacity-100"></span>
+                </li>
+            {% else %}
+                <li class="px-4 py-10 text-center text-sm text-muted-foreground">You are all caught up.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
