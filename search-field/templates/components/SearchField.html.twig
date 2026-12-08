@@ -1,0 +1,31 @@
+{%- props
+    ## string The label of the field.
+    label,
+    ## ?string The name sent with the form.
+    name = null,
+    ## ?string The id of the control. Built from the label when omitted.
+    id = null,
+    ## string The initial query.
+    value = ''
+-%}
+{%- set controlId = id ?: 'field-' ~ (name ?: label)|lower|replace({' ': '-', '[': '-', ']': ''}) -%}
+<div data-slot="search-field" {{ attributes.nested('field').defaults({class: 'grid min-w-0 gap-2'|tailwind_classes, 'data-controller': 'search-field'}) }}>
+    <label for="{{ controlId }}" class="text-sm font-medium">{{ label }}</label>
+    <div class="group/shell flex min-h-11 items-center gap-2 rounded-control border border-input bg-card px-3 transition-colors hover:border-foreground focus-within:border-foreground">
+        <twig:ux:icon name="lucide:search" class="size-4 shrink-0 text-muted-foreground group-focus-within/shell:text-foreground" />
+        <input
+            id="{{ controlId }}"
+            type="search"
+            value="{{ value }}"
+            {% if name %}name="{{ name }}"{% endif %}
+            data-search-field-target="input"
+            {{ attributes.defaults({
+                class: 'w-full min-w-0 border-0 bg-transparent text-sm outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden'|tailwind_classes,
+                'data-action': 'input->search-field#refresh keydown.esc->search-field#clear',
+            }) }}
+        >
+        <button type="button" aria-label="Clear search" class="grid size-6 shrink-0 place-items-center rounded-full text-muted-foreground transition-[opacity,scale] hover:bg-muted hover:text-foreground {{ value ? '' : 'invisible scale-75 opacity-0' }}" data-search-field-target="clear" data-action="search-field#clear">
+            <twig:ux:icon name="lucide:x" class="size-3.5" />
+        </button>
+    </div>
+</div>
