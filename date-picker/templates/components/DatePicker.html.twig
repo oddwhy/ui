@@ -1,0 +1,29 @@
+{%- props
+    ## string The label of the field.
+    label,
+    ## ?string The selected day, as `YYYY-MM-DD`.
+    value = null,
+    ## ?string The name sent with the form.
+    name = null,
+    ## ?string The first day that can be chosen.
+    min = null,
+    ## ?string The last day that can be chosen.
+    max = null,
+    ## string The text shown before a day is chosen.
+    placeholder = 'Select a date',
+    ## string The locale of the dates.
+    locale = 'en-US',
+    ## ?string A hint shown under the field.
+    description = null
+-%}
+<div data-slot="date-picker" data-date-picker-locale-value="{{ locale }}" {{ attributes.defaults({class: 'grid min-w-0 gap-2'|tailwind_classes, 'data-controller': 'date-picker'}) }}>
+    <span class="text-sm font-medium">{{ label }}</span>
+    <button type="button" aria-haspopup="dialog" aria-expanded="false" class="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-control border border-border bg-card px-3 text-start text-sm transition-colors hover:border-input hover:bg-muted aria-expanded:border-input aria-expanded:bg-muted" data-date-picker-target="trigger">
+        <twig:ux:icon name="lucide:calendar" class="size-4 shrink-0 text-muted-foreground" />
+        <span class="min-w-0 flex-1 truncate {{ value ? '' : 'text-muted-foreground' }}" data-date-picker-target="label">{{ value ?: placeholder }}</span>
+    </button>
+    <div popover="auto" role="dialog" aria-label="{{ label }}" class="fixed inset-auto m-0 rounded-panel border border-border bg-popover p-4 text-popover-foreground shadow-overlay opacity-0 transition-[opacity,overlay,display] transition-discrete duration-150 open:opacity-100 starting:open:opacity-0" data-date-picker-target="panel" data-action="toggle->date-picker#toggled calendar:select->date-picker#select">
+        <twig:Calendar value="{{ value }}" name="{{ name }}" min="{{ min }}" max="{{ max }}" locale="{{ locale }}" showToday />
+    </div>
+    {% if description %}<span class="text-xs text-muted-foreground">{{ description }}</span>{% endif %}
+</div>
