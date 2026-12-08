@@ -1,0 +1,71 @@
+{%- props
+    ## string The URL of the asset: GLB, glTF, SVG, PNG, JPEG, WebP or GIF. The format is read from the file, not from its extension.
+    src,
+    ## string The accessible name of the object.
+    label = 'Glass object',
+    ## ?float Index of refraction, from 1 to 2.33. Defaults to 1.75.
+    ior = null,
+    ## ?float Thickness of the glass, which drives how much light bends. Defaults to 4.
+    thickness = null,
+    ## ?float Surface roughness, from 0 to 1: higher values frost the glass. Defaults to 0.25.
+    roughness = null,
+    ## ?float Chromatic dispersion, from 0 to 2: rainbow fringes. Defaults to 1.5.
+    dispersion = null,
+    ## ?float Clearcoat layer, from 0 to 1. Defaults to 0.5.
+    clearcoat = null,
+    ## ?string Tint of the glass, as any CSS color. Clear when not set.
+    tint = null,
+    ## ?float How much the tint absorbs light. Defaults to 2.
+    tintDensity = null,
+    ## ?float Extrusion depth of SVG and image assets, as a share of their longest side. Defaults to 0.1.
+    depth = null,
+    ## ?float Edge rounding of SVG and image assets, from 0 to 1. Defaults to 0.1.
+    bevel = null,
+    ## ?string Color of the ring light of the studio. Defaults to `#066aff`.
+    highlight = null,
+    ## ?float Brightness of the studio lighting. Defaults to 1.
+    environmentIntensity = null,
+    ## ?string Color behind the glass. Transparent when not set.
+    background = null,
+    ## ?string URL of an image behind the glass, which the glass refracts.
+    backgroundImage = null,
+    ## ?float Size of the longest side of the asset, in scene units. Defaults to 3.
+    scale = null,
+    ## ?float Horizontal offset, in scene units.
+    xOffset = null,
+    ## ?float Vertical offset, in scene units.
+    yOffset = null,
+    ## ?float Strength of the floating animation, 0 to stop it. Defaults to 1.
+    floatIntensity = null,
+    ## ?float Strength of the rocking animation, 0 to stop it. Defaults to 1.
+    rotationIntensity = null,
+    ## ?float Speed of the floating and rocking animations. Defaults to 2.
+    floatSpeed = null,
+    ## ?boolean Whether dragging turns the camera. Defaults to true.
+    orbit = null,
+    ## ?boolean Whether the wheel and the pinch gesture zoom. Defaults to false.
+    zoom = null,
+    ## ?boolean Whether the camera turns around the asset. Defaults to false.
+    autoRotate = null,
+    ## ?float Speed of the turn. Defaults to 2.
+    autoRotateSpeed = null,
+    ## ?float Field of view of the camera, in degrees. Defaults to 55.
+    fov = null,
+    ## ?float Distance of the camera. Defaults to 4.
+    cameraDistance = null,
+    ## ?string Base URL of the Draco decoder, downloaded only for models that need it.
+    dracoDecoderPath = null
+-%}
+{%- set options = {
+    src: src, ior: ior, thickness: thickness, roughness: roughness, dispersion: dispersion, clearcoat: clearcoat,
+    tint: tint, tintDensity: tintDensity, depth: depth, bevel: bevel, highlight: highlight,
+    environmentIntensity: environmentIntensity, background: background, backgroundImage: backgroundImage,
+    scale: scale, xOffset: xOffset, yOffset: yOffset, floatIntensity: floatIntensity,
+    rotationIntensity: rotationIntensity, floatSpeed: floatSpeed, orbit: orbit, zoom: zoom,
+    autoRotate: autoRotate, autoRotateSpeed: autoRotateSpeed, fov: fov, cameraDistance: cameraDistance,
+    dracoDecoderPath: dracoDecoderPath,
+}|filter(value => value is not null) -%}
+<div data-slot="glass-object" data-glass-object-options-value="{{ options|json_encode }}" {{ attributes.defaults({class: 'relative h-96 w-full'|tailwind_classes, 'data-controller': 'glass-object'}) }}>
+    <canvas role="img" aria-label="{{ label }}" class="absolute inset-0 block size-full touch-none" data-glass-object-target="canvas"></canvas>
+    <p class="absolute inset-0 m-0 grid place-items-center p-4 text-center text-sm text-muted-foreground" data-glass-object-target="fallback" hidden>{{ label }}: this browser cannot draw 3D.</p>
+</div>
