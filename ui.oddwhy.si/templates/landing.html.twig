@@ -15,9 +15,6 @@
     {% set arrow = 'size-12 rounded-full px-0' %}
 
     <div class="relative isolate overflow-hidden" style="--hero-height: max(100svh, 40rem); --hero-light: url('{{ asset('images/hero-light.svg') }}'); --hero-dark: url('{{ asset('images/hero-dark.svg') }}')">
-        {# The gradient of the hero goes on under the next section: it is mirrored, so that no edge separates them. #}
-        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-(--hero-height) -z-20 h-(--hero-height) -scale-y-100 [mask-image:linear-gradient(to_top,black,transparent_85%)] {{ gradient }}"></div>
-
         <section
             class="relative isolate flex h-(--hero-height) flex-col justify-end overflow-hidden [&_canvas]:opacity-0 [&_canvas]:transition-opacity [&_canvas]:duration-700 [&.is-ready_canvas]:opacity-100 {{ gradient }}"
             data-controller="hero-glass"
@@ -28,20 +25,27 @@
             <twig:GlassObject
                 class="absolute inset-0 -z-10 h-full [&_p]:hidden"
                 data-hero-glass-target="glass"
-                label="The Oddwhy mark as a glass prism"
+                label="The Oddwhy mark in glass"
                 src="{{ asset('images/oddwhy-icon-white.svg') }}"
                 backgroundImage="{{ asset('images/hero-light.svg') }}"
-                depth="{{ 0.34 }}"
-                bevel="{{ 0.5 }}"
-                bevelSegments="{{ 1 }}"
-                studioLight="{{ true }}"
-                roughness="{{ 0 }}"
-                ior="{{ 1.9 }}"
-                thickness="{{ 2 }}"
-                dispersion="{{ 6 }}"
-                floatIntensity="{{ 0 }}"
-                rotationIntensity="{{ 0 }}"
-                highlight="#16e5b3"
+                scale="{{ 3 }}"
+                autoRotate="{{ false }}"
+                ior="{{ 2.2 }}"
+                dispersion="{{ 2 }}"
+                roughness="{{ 0.05 }}"
+                thickness="{{ 4 }}"
+                tintDensity="{{ 2 }}"
+                environmentIntensity="{{ 1 }}"
+                clearcoat="{{ 0.5 }}"
+                highlight="#066aff"
+                depth="{{ 0.1 }}"
+                bevel="{{ 0.1 }}"
+                floatIntensity="{{ 1 }}"
+                rotationIntensity="{{ 1 }}"
+                floatSpeed="{{ 2 }}"
+                zoom="{{ false }}"
+                fov="{{ 55 }}"
+                cameraDistance="{{ 4 }}"
             />
 
             <div class="pointer-events-none {{ container }} pt-32 pb-12 md:pb-20">
@@ -119,7 +123,7 @@
                 {title: 'Forms', text: 'Fields that submit with a plain Symfony form.', url: path('app_components') ~ '#forms'},
                 {title: 'Charts', text: 'Rendered by Twig and colored by your theme.', url: path('app_components') ~ '#charts'},
                 {title: 'Overlays', text: 'Dialogs, drawers and menus on native browser features.', url: path('app_components') ~ '#overlays'},
-                {title: 'Effects', text: 'Moving text, and the prism at the top of this page.', url: path('app_components') ~ '#effects'},
+                {title: 'Effects', text: 'Moving text, and the glass at the top of this page.', url: path('app_components') ~ '#effects'},
             ] %}
                 <li class="grid grid-cols-[1fr_auto] items-center gap-x-8 border-t border-border py-8 md:grid-cols-[1fr_2.2fr_auto]">
                     <span class="{{ label }} max-md:hidden">0{{ loop.index }}</span>
