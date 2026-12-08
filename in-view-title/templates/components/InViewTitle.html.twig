@@ -1,0 +1,14 @@
+{%- props
+    ## string The title.
+    title,
+    ## ?string A small line above it.
+    eyebrow = null,
+    ## ?string A line under it.
+    description = null
+-%}
+<header data-slot="in-view-title" {{ attributes.defaults({class: 'group/title grid justify-items-center gap-2 text-center'|tailwind_classes, 'data-controller': 'in-view-title'}) }}>
+    {% if eyebrow %}<p class="m-0 text-xs font-medium tracking-widest text-muted-foreground uppercase">{{ eyebrow }}</p>{% endif %}
+    <h2 class="m-0 text-3xl font-medium tracking-tight transition-[opacity,translate] duration-700 ease-spring group-data-[waiting]/title:translate-y-4 group-data-[waiting]/title:opacity-0">{{ title }}</h2>
+    <span aria-hidden="true" class="h-0.5 w-12 rounded-full bg-signal transition-[width] delay-200 duration-700 ease-spring group-data-[waiting]/title:w-0"></span>
+    {% if description %}<p class="m-0 max-w-md text-sm text-muted-foreground">{{ description }}</p>{% endif %}
+</header>
