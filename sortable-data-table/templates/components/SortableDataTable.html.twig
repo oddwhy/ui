@@ -1,0 +1,40 @@
+{%- props
+    ## array The columns, as `{key: string, label: string, align?: 'start'|'end', sortable?: boolean}`.
+    columns,
+    ## array The rows, as `{id: string, ...values}`. A value can be `{label, sort}` to sort on another value.
+    rows,
+    ## boolean Whether rows can be selected. Their ids are sent as `selected[]`.
+    selectable = false,
+    ## string The accessible name of the table.
+    label = 'Data'
+-%}
+<div data-slot="sortable-data-table" {{ attributes.defaults({class: 'w-full overflow-x-auto rounded-panel border border-border bg-card'|tailwind_classes, 'data-controller': 'sortable-data-table'}) }}>
+    <table aria-label="{{ label }}" class="w-full border-collapse text-sm">
+        <thead>
+            <tr class="border-b border-border text-xs text-muted-foreground">
+                {% if selectable %}<th class="w-10 ps-4"><input type="checkbox" aria-label="Select all" class="size-4 accent-foreground" data-sortable-data-table-target="all" data-action="sortable-data-table#toggleAll"></th>{% endif %}
+                {% for column in columns %}
+                    <th scope="col" aria-sort="none" class="px-4 py-2.5 font-medium {{ column.align|default == 'end' ? 'text-end' : 'text-start' }}" data-sortable-data-table-target="header">
+                        {% if column.sortable ?? true %}
+                            <button type="button" class="inline-flex items-center gap-1 hover:text-foreground [[aria-sort=ascending]>&>svg]:opacity-100 [[aria-sort=descending]>&>svg]:rotate-180 [[aria-sort=descending]>&>svg]:opacity-100" data-action="sortable-data-table#sort">{{ column.label }}<twig:ux:icon name="lucide:arrow-up" class="size-3 opacity-0" /></button>
+                        {% else %}
+                            {{ column.label }}
+                        {% endif %}
+                    </th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody data-sortable-data-table-target="body">
+            {% for row in rows %}
+                <tr class="border-b border-border/60 last:border-b-0 hover:bg-muted/50 has-checked:bg-muted">
+                    {% if selectable %}<td class="ps-4"><input type="checkbox" name="selected[]" value="{{ row.id }}" aria-label="Select row {{ loop.index }}" class="size-4 accent-foreground" data-action="sortable-data-table#selection"></td>{% endif %}
+                    {% for column in columns %}
+                        {% set cell = row[column.key]|default('') %}
+                        {% set composed = cell is iterable %}
+                        <td class="px-4 py-2.5 {{ column.align|default == 'end' ? 'text-end tabular-nums' }}" data-sort="{{ composed ? cell.sort : cell }}">{{ composed ? cell.label : cell }}</td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
