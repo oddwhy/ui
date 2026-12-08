@@ -2,7 +2,7 @@
 <nav aria-label="Categories" class="mt-6 flex flex-wrap gap-2">
     {% for category, recipes in categories %}
         <a href="#{{ category|lower|replace({' ': '-'}) }}" class="rounded-full border border-border px-3 py-1 text-sm transition-colors hover:bg-surface">
-            {{ category }} <span class="text-muted">{{ recipes|length }}</span>
+            {{ category }} <span class="text-muted-foreground">{{ recipes|length }}</span>
         </a>
     {% endfor %}
 </nav>

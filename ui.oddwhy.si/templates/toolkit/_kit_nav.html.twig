@@ -29,7 +29,7 @@
             <twig:ux:icon name="lucide:chevron-right" class="size-4 opacity-60 transition-transform group-open/section:rotate-90" />
         </summary>
         {% for category, recipes in section.categories %}
-            <div class="mt-3 px-2 text-[.7rem] font-semibold uppercase tracking-wide text-muted">{{ category }}</div>
+            <div class="mt-3 px-2 text-[.7rem] font-semibold uppercase tracking-wide text-muted-foreground">{{ category }}</div>
             <ul class="list-unstyled mt-1 space-y-[.1rem]">
                 {% for recipe in recipes %}
                     <li class="{{ item_class }} {{ route == section.route and attribute(params, section.param) == recipe.name ? 'active' }}">

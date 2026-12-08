@@ -3,8 +3,8 @@
 @source "../../templates/**/*.html.twig";
 @source "../controllers/**/*.js";
 @source "../../src/**/*.php";
-/* The landing page uses this component of the kit. */
-@source "../../../glass-object/templates/**/*.twig";
+/* The landing page uses these components of the kit. */
+@source "../../../{animated-counter,button,copy-button,glass-object,stats-band}/templates/**/*.twig";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -71,7 +71,16 @@
     --color-body: var(--color-body-bg);
     --color-body-text: var(--color-body-text);
     --color-subtle: var(--color-secondary-bg-subtle);
-    --color-muted: var(--color-secondary-text);
+    /* The names of the kit, so that its components fit in the pages of the website. */
+    --color-muted: var(--color-secondary-bg);
+    --color-muted-foreground: var(--color-secondary-text);
+    --color-foreground: var(--color-body-text);
+    --color-background: var(--color-body-bg);
+    --color-card: var(--color-body-bg);
+    --color-ring: var(--color-link);
+    --color-success: var(--color-signal-green);
+    --radius-control: 1.125rem;
+    --ease-cue: cubic-bezier(0.23, 1, 0.32, 1);
     --color-surface: var(--color-secondary-bg);
     --color-border: var(--color-border);
     --color-code: var(--color-code);
