@@ -1,0 +1,58 @@
+{%- props
+    ## string The name of the textarea.
+    name = 'prompt',
+    ## string The initial text.
+    value = '',
+    ## string The placeholder of the textarea.
+    placeholder = 'Ask anything…',
+    ## 'idle'|'streaming' While streaming, the send button becomes "Stop".
+    status = 'idle',
+    ## boolean Whether files can be attached by button, paste and drop.
+    attachments = false,
+    ## boolean Whether the composer is disabled.
+    disabled = false,
+    ## 'form'|'div' Use `div` inside a form that already exists, for example one made with `form_start()`.
+    as = 'form'
+-%}
+{%- set streaming = status == 'streaming' -%}
+<{{ as }}
+    data-slot="prompt-input"
+    data-status="{{ status }}"
+    {% if as == 'form' %}method="{{ attributes.render('method')|default('post') }}"{% endif %}
+    {% if as == 'form' and attachments %}enctype="multipart/form-data"{% endif %}
+    {{ attributes.defaults({
+        class: 'relative grid gap-2 rounded-2xl border border-input bg-card p-2 shadow-raised transition-[border-color,box-shadow] duration-150 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/20 data-[over]:border-ring data-[over]:bg-signal/5 [&_textarea]:max-h-48 [&_textarea]:min-h-11 [&_textarea]:w-full [&_textarea]:resize-none [&_textarea]:bg-transparent [&_textarea]:px-2 [&_textarea]:py-1.5 [&_textarea]:text-sm [&_textarea]:outline-none [&_textarea]:[field-sizing:content]'|tailwind_classes,
+        'data-controller': 'prompt-input',
+        'data-action': 'keydown->prompt-input#submitOnEnter input->prompt-input#refresh keydown.esc@window->prompt-input#stop dragover->prompt-input#dragOver dragleave->prompt-input#dragLeave drop->prompt-input#drop paste->prompt-input#paste',
+    }) }}
+>
+    {% if attachments %}<ul class="flex flex-wrap gap-1.5 px-1 pt-1 empty:hidden" data-prompt-input-target="list"></ul>{% endif %}
+    {##- The text field. Replace it to use a Symfony Form widget: `{{ form_widget(form.prompt) }}`. -#}
+    {%- block field -%}
+        <textarea name="{{ name }}" rows="1" placeholder="{{ placeholder }}" aria-label="Message" {{ disabled ? 'disabled' }}>{{ value }}</textarea>
+    {%- endblock -%}
+    <div class="flex items-center gap-1">
+        {% if attachments %}
+            <button type="button" aria-label="Attach files" class="grid size-8 place-items-center rounded-lg text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50" data-action="prompt-input#pick">
+                <twig:ux:icon name="lucide:paperclip" class="size-4" />
+            </button>
+            <input type="file" name="attachments[]" multiple hidden data-prompt-input-target="files" data-action="change->prompt-input#renderFiles">
+        {% endif %}
+        {##- Extra controls of the toolbar, for example a `ModelSelector`. -#}
+        {%- block toolbar %}{% endblock -%}
+        <span class="ms-auto hidden pe-1 text-[0.6875rem] text-muted-foreground sm:inline">
+            <kbd class="rounded border border-border bg-background px-1 font-mono">{{ streaming ? 'esc' : '⏎' }}</kbd>
+            {{ streaming ? 'to stop' : 'to send' }}
+        </span>
+        {% if streaming %}
+            <button type="button" aria-label="Stop generating" class="relative grid size-8 place-items-center rounded-full bg-primary text-primary-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95" data-prompt-input-target="stopButton" data-action="prompt-input#stop">
+                <span aria-hidden="true" class="absolute inset-0 animate-ping rounded-full bg-signal/40 motion-reduce:hidden"></span>
+                <span class="relative size-2.5 rounded-[2px] bg-current"></span>
+            </button>
+        {% else %}
+            <button type="submit" aria-label="Send message" class="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground outline-none transition-[opacity,scale] duration-150 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 disabled:opacity-30" data-prompt-input-target="send" {{ disabled ? 'disabled' }}>
+                <twig:ux:icon name="lucide:arrow-up" class="size-4" />
+            </button>
+        {% endif %}
+    </div>
+</{{ as }}>
