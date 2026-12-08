@@ -18,10 +18,12 @@ class Kernel extends BaseKernel
     protected function build(ContainerBuilder $container): void
     {
         $kitDir = \dirname($this->getProjectDir());
+        // This application is a directory of the kit too, but it is not a recipe.
+        $site = basename($this->getProjectDir());
 
         $twigPaths = [];
         foreach (glob($kitDir.'/*/templates', \GLOB_ONLYDIR) ?: [] as $dir) {
-            if (basename(dirname($dir)) !== $site) {
+            if (basename(\dirname($dir)) !== $site) {
                 $twigPaths[$dir] = null;
             }
         }
@@ -29,7 +31,7 @@ class Kernel extends BaseKernel
         $controllerPaths = ['%kernel.project_dir%/assets/controllers'];
         $assetPaths = [];
         foreach (glob($kitDir.'/*/assets/controllers', \GLOB_ONLYDIR) ?: [] as $dir) {
-            if (basename(dirname($dir, 2)) !== $site) {
+            if (basename(\dirname($dir, 2)) !== $site) {
                 $controllerPaths[] = $dir;
                 $assetPaths[$dir] = 'kit/'.basename(\dirname($dir, 2));
             }
