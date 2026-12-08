@@ -1,0 +1,32 @@
+{%- props
+    ## array The chips, as `{value: string, label: string}`.
+    options,
+    ## string The accessible name of the group.
+    label,
+    ## array The selected values.
+    value = [],
+    ## boolean Whether several chips can be selected.
+    multiple = true,
+    ## ?int Chips shown before the rest fold. Selected chips stay visible.
+    maxVisible = null,
+    ## ?string The name of the inputs. Built from the label when omitted.
+    name = null
+-%}
+{%- set group = name ?: label|lower|replace({' ': '-'}) -%}
+{%- set folded = 0 -%}
+<div role="group" aria-label="{{ label }}" data-slot="chip-group" {{ attributes.defaults({class: 'flex min-w-0 flex-wrap gap-2'|tailwind_classes, 'data-controller': 'chip-group'}) }}>
+    {% for option in options %}
+        {% set extra = maxVisible is not null and loop.index > maxVisible and option.value not in value %}
+        {% set folded = folded + (extra ? 1 : 0) %}
+        <label class="max-w-full cursor-pointer" {% if extra %}hidden data-chip-group-target="extra"{% endif %}>
+            <input type="{{ multiple ? 'checkbox' : 'radio' }}" name="{{ group }}{{ multiple ? '[]' }}" value="{{ option.value }}" class="peer sr-only" {{ option.value in value ? 'checked' }}>
+            <span class="group/chip flex h-9 items-center rounded-full border border-border bg-card px-3.5 text-sm font-medium text-muted-foreground transition-[background-color,border-color,color,scale] duration-200 hover:border-input hover:text-foreground active:scale-[0.97] peer-checked:border-signal/40 peer-checked:bg-signal/10 peer-checked:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring [.peer:checked~&>svg]:me-1 [.peer:checked~&>svg]:w-3.5 [.peer:checked~&>svg]:opacity-100">
+                <twig:ux:icon name="lucide:check" class="w-0 shrink-0 text-signal opacity-0 transition-[width,margin,opacity] duration-[420ms] ease-spring" />
+                <span class="truncate">{{ option.label }}</span>
+            </span>
+        </label>
+    {% endfor %}
+    {% if folded %}
+        <button type="button" aria-expanded="false" class="h-9 rounded-full border border-dashed border-input px-3.5 text-sm font-medium text-muted-foreground hover:text-foreground" data-chip-group-target="more" data-more="+{{ folded }} more" data-action="chip-group#toggle">+{{ folded }} more</button>
+    {% endif %}
+</div>
