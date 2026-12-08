@@ -1,0 +1,46 @@
+{%- props
+    ## string The name of what the agent made.
+    title,
+    ## ?string The kind of artifact, for example "Document" or "Chart".
+    kind = null,
+    ## ?string A URL that adds a download button.
+    downloadUrl = null,
+    ## boolean Whether a close button is shown.
+    closable = false
+-%}
+{%- set button = 'grid size-7 place-items-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50' -%}
+<section
+    data-slot="artifact"
+    {{ attributes.defaults({
+        class: 'group/artifact flex min-h-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-raised motion-safe:animate-enter data-[fullscreen]:fixed data-[fullscreen]:inset-3 data-[fullscreen]:z-[100] data-[fullscreen]:shadow-[0_0_0_100vmax_rgb(0_0_0/0.45)]'|tailwind_classes,
+        'data-controller': 'artifact',
+        'data-action': 'keydown.esc@window->artifact#exit',
+    }) }}
+>
+    <header class="flex items-center gap-2 border-b border-border px-3 py-2">
+        <div class="grid min-w-0 flex-1">
+            {% if kind %}<span class="ou-label">{{ kind }}</span>{% endif %}
+            <span class="truncate text-sm font-medium">{{ title }}</span>
+        </div>
+        {##- Extra buttons of the header. -#}
+        {%- block actions %}{% endblock -%}
+        {% if downloadUrl %}
+            <a href="{{ downloadUrl }}" download aria-label="Download" class="{{ button }}">
+                <twig:ux:icon name="lucide:download" class="size-3.5" />
+            </a>
+        {% endif %}
+        <button type="button" aria-label="Toggle full screen" aria-pressed="false" class="{{ button }}" data-artifact-target="toggle" data-action="artifact#toggle">
+            <twig:ux:icon name="lucide:maximize-2" class="size-3.5 group-data-[fullscreen]/artifact:hidden" />
+            <twig:ux:icon name="lucide:minimize-2" class="hidden size-3.5 group-data-[fullscreen]/artifact:block" />
+        </button>
+        {% if closable %}
+            <button type="button" aria-label="Close" class="{{ button }}" data-action="artifact#close">
+                <twig:ux:icon name="lucide:x" class="size-3.5" />
+            </button>
+        {% endif %}
+    </header>
+    <div class="min-h-0 flex-1 overflow-auto">
+        {##- The artifact itself. -#}
+        {%- block content %}{% endblock -%}
+    </div>
+</section>
