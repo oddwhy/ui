@@ -1,0 +1,33 @@
+{%- props
+    ## array The groups, as `{label: string, commands: array of {id, label, icon?, url?, keys?}}`.
+    groups,
+    ## string The label of the button that opens the palette.
+    trigger = 'Search commands',
+    ## string The placeholder of the search.
+    placeholder = 'Type a command or search…'
+-%}
+<div data-slot="command-palette" {{ attributes.defaults({class: 'inline-block'|tailwind_classes, 'data-controller': 'command-palette', 'data-action': 'keydown.ctrl+k@window->command-palette#open keydown.meta+k@window->command-palette#open'}) }}>
+    <button type="button" class="flex min-h-11 w-64 max-w-full items-center gap-2 rounded-full border border-border bg-card px-4 text-sm text-muted-foreground hover:bg-muted" data-action="command-palette#open">
+        <twig:ux:icon name="lucide:search" class="size-4" />
+        <span class="flex-1 text-start">{{ trigger }}</span>
+        <kbd class="rounded-lg border border-border px-1.5 font-sans text-xs">⌘K</kbd>
+    </button>
+    <dialog aria-label="Command palette" class="mx-auto mt-[12vh] mb-auto w-[min(calc(100vw-2rem),560px)] overflow-hidden rounded-panel border border-border bg-popover p-0 text-popover-foreground shadow-overlay opacity-0 scale-[0.97] transition-[opacity,scale,overlay,display] transition-discrete duration-150 open:opacity-100 open:scale-100 starting:open:opacity-0 backdrop:bg-black/40" data-command-palette-target="dialog" data-action="click->command-palette#backdrop">
+        <input type="text" role="combobox" aria-expanded="true" aria-label="Search commands" autocomplete="off" placeholder="{{ placeholder }}" class="w-full border-0 border-b border-border bg-transparent px-5 py-4 text-base outline-none" data-command-palette-target="search" data-action="input->command-palette#filter keydown->command-palette#keys">
+        <div role="listbox" class="max-h-80 overflow-y-auto p-2">
+            {% for group in groups %}
+                <div data-command-palette-target="group">
+                    <p class="m-0 px-3 pt-2 pb-1 text-xs text-muted-foreground">{{ group.label }}</p>
+                    {% for command in group.commands %}
+                        <button type="button" role="option" tabindex="-1" class="flex w-full items-center gap-3 rounded-[14px] px-3 py-2.5 text-start text-sm data-[active]:bg-muted" data-command-palette-target="command" data-id="{{ command.id }}" data-url="{{ command.url|default('') matches '~^(https?://|/|[#])~i' ? command.url : '' }}" data-action="command-palette#run pointermove->command-palette#hover">
+                            {% if command.icon|default %}<twig:ux:icon name="{{ command.icon }}" class="size-4 text-muted-foreground" />{% endif %}
+                            <span class="flex-1 truncate">{{ command.label }}</span>
+                            {% if command.keys|default %}<kbd class="font-sans text-xs text-muted-foreground">{{ command.keys }}</kbd>{% endif %}
+                        </button>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <p class="px-3 py-8 text-center text-sm text-muted-foreground" data-command-palette-target="empty" hidden>Nothing matches.</p>
+        </div>
+    </dialog>
+</div>
