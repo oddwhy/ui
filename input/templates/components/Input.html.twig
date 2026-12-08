@@ -1,0 +1,29 @@
+{%- props
+    ## string The label of the field.
+    label,
+    ## ?string A hint shown under the field.
+    description = null,
+    ## ?string An error. It replaces the hint and marks the field invalid.
+    error = null,
+    ## ?string The name sent with the form.
+    name = null,
+    ## ?string The id of the control. Built from the name when omitted.
+    id = null
+-%}
+{%- set controlId = id ?: 'field-' ~ (name ?: label)|lower|replace({' ': '-', '[': '-', ']': ''}) -%}
+<div data-slot="input" {{ attributes.nested('field').defaults({class: 'grid min-w-0'|tailwind_classes}) }}>
+    <label for="{{ controlId }}" class="mb-2 text-sm font-medium">{{ label }}</label>
+    <input
+        id="{{ controlId }}"
+        {% if name %}name="{{ name }}"{% endif %}
+        {% if error %}aria-invalid="true"{% endif %}
+        {% if error or description %}aria-describedby="{{ controlId }}-message"{% endif %}
+        {{ attributes.defaults({
+            type: 'text',
+            class: 'min-h-11 w-full rounded-control border border-input bg-card px-3 text-sm outline-none transition-colors placeholder:text-muted-foreground hover:border-foreground focus-visible:border-foreground aria-invalid:border-destructive aria-invalid:hover:border-destructive disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-50'|tailwind_classes,
+        }) }}
+    >
+    {% if error or description %}
+        <span id="{{ controlId }}-message" class="pt-2 text-xs motion-safe:animate-enter {{ error ? 'text-destructive' : 'text-muted-foreground' }}">{{ error ?: description }}</span>
+    {% endif %}
+</div>
