@@ -1,0 +1,4 @@
+<button type="button" data-slot="dialog-close" {{ attributes.defaults({'data-action': 'dialog#close', class: 'inline-flex min-h-11 cursor-pointer items-center justify-center rounded-control bg-foreground px-4 text-sm font-medium text-background hover:opacity-90'|tailwind_classes}) }}>
+    {##- The label of the button that closes the dialog. -#}
+    {%- block content %}{% endblock -%}
+</button>
