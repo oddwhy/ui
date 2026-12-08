@@ -1,0 +1,37 @@
+{%- props
+    ## string The label of the slider.
+    label,
+    ## float The current value.
+    value = 50,
+    ## float The lowest value.
+    min = 0,
+    ## float The highest value.
+    max = 100,
+    ## float The step between two values.
+    step = 1,
+    ## ?string The name sent with the form.
+    name = null,
+    ## string The icon at the start of the track.
+    startIcon = 'lucide:volume-1',
+    ## string The icon at the end of the track.
+    endIcon = 'lucide:volume-2'
+-%}
+{%- set low = min -%}
+{%- set high = max -%}
+{%- set ratio = high > low ? (value - low) / (high - low) : 0 -%}
+<div data-slot="elastic-slider" {{ attributes.defaults({class: 'grid w-full min-w-0 gap-2 text-sm select-none'|tailwind_classes, 'data-controller': 'elastic-slider'}) }}>
+    <div class="flex items-baseline justify-between gap-4">
+        <span class="font-medium">{{ label }}</span>
+        <output class="text-muted-foreground tabular-nums" data-elastic-slider-target="output">{{ value }}</output>
+    </div>
+    <div class="flex items-center gap-3">
+        <twig:ux:icon name="{{ startIcon }}" class="size-4 shrink-0 text-muted-foreground transition-transform duration-300 ease-spring" data-elastic-slider-target="start" />
+        <div class="relative h-11 flex-1 touch-pan-y" data-elastic-slider-target="area">
+            <span aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 overflow-hidden rounded-full bg-input transition-[scale,height] duration-300 ease-spring" data-elastic-slider-target="track">
+                <span class="absolute inset-y-0 left-0 bg-foreground" style="width: {{ ratio * 100 }}%" data-elastic-slider-target="fill"></span>
+            </span>
+            <input type="range" min="{{ low }}" max="{{ high }}" step="{{ step }}" value="{{ value }}" aria-label="{{ label }}" {% if name %}name="{{ name }}"{% endif %} class="absolute inset-0 m-0 w-full cursor-pointer appearance-none bg-transparent opacity-0" data-elastic-slider-target="input" data-action="input->elastic-slider#update pointerdown->elastic-slider#grab">
+        </div>
+        <twig:ux:icon name="{{ endIcon }}" class="size-4 shrink-0 text-muted-foreground transition-transform duration-300 ease-spring" data-elastic-slider-target="end" />
+    </div>
+</div>
