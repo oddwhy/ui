@@ -1,0 +1,9 @@
+{%- props
+    ## string The current text.
+    text,
+    ## array Texts to cycle through, one after the other.
+    cycle = [],
+    ## int Milliseconds between two texts of the cycle.
+    interval = 2200
+-%}
+<span data-slot="text-morph" data-text-morph-text-value="{{ text }}" data-text-morph-cycle-value="{{ cycle|json_encode }}" data-text-morph-interval-value="{{ interval }}" aria-live="polite" {{ attributes.defaults({class: 'inline-block whitespace-pre'|tailwind_classes, 'data-controller': 'text-morph'}) }}>{{ text }}</span>
