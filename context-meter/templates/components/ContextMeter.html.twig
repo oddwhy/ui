@@ -12,7 +12,7 @@
 {%- set ratio = limit > 0 ? min(1, used / limit) : 0 -%}
 {%- set percent = (ratio * 100)|round -%}
 {%- set color = ratio > 0.9 ? 'var(--destructive)' : (ratio > 0.7 ? 'var(--warning)' : 'var(--foreground)') -%}
-<twig:HoverCard {{ ...attributes }}>
+<twig:HoverCard {{ ...attributes.defaults({class: 'shrink-0'|tailwind_classes}) }}>
     <button type="button" data-slot="context-meter" aria-label="Context {{ percent }}% used" class="flex h-8 items-center gap-1.5 rounded-lg px-2 font-mono text-xs text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
         <svg viewBox="0 0 18 18" class="size-4 -rotate-90" aria-hidden="true">
             <circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-opacity="0.2" stroke-width="2"/>
