@@ -1,6 +1,10 @@
 # yaml-language-server: $schema=../schema.json
 twig:
     file_name_pattern: '*.twig'
+    globals:
+        kit_id: '%app.kit_id%'
+        kit_install_name: '%app.kit_install_name%'
+        repository_url: '%app.repository_url%'
 
 when@test:
     twig:

@@ -3,11 +3,42 @@
 namespace App;
 
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\HttpKernel\Kernel as BaseKernel;
 
 class Kernel extends BaseKernel
 {
     use MicroKernelTrait;
+
+    /**
+     * The kit lives at the root of the repository, one directory above this application.
+     * Each recipe directory is wired as if its files had been installed here, so the
+     * previews run the exact code that "ux:install" copies.
+     */
+    protected function build(ContainerBuilder $container): void
+    {
+        $kitDir = \dirname($this->getProjectDir());
+
+        $twigPaths = [];
+        foreach (glob($kitDir.'/*/templates', \GLOB_ONLYDIR) ?: [] as $dir) {
+            if (!str_starts_with($dir, $this->getProjectDir())) {
+                $twigPaths[$dir] = null;
+            }
+        }
+
+        $controllerPaths = ['%kernel.project_dir%/assets/controllers'];
+        $assetPaths = [];
+        foreach (glob($kitDir.'/*/assets/controllers', \GLOB_ONLYDIR) ?: [] as $dir) {
+            if (!str_starts_with($dir, $this->getProjectDir())) {
+                $controllerPaths[] = $dir;
+                $assetPaths[$dir] = 'kit/'.basename(\dirname($dir, 2));
+            }
+        }
+
+        $container->prependExtensionConfig('twig', ['paths' => $twigPaths]);
+        $container->prependExtensionConfig('stimulus', ['controller_paths' => $controllerPaths]);
+        $container->prependExtensionConfig('asset_mapper', ['paths' => $assetPaths]);
+    }
 
     /**
      * @return list<string> An array of allowed values for APP_ENV
