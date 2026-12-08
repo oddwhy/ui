@@ -78,10 +78,16 @@
             "importmap:install": "symfony-cmd"
         },
         "post-install-cmd": [
-            "@auto-scripts"
+            "@auto-scripts",
+            "@tailwind"
         ],
         "post-update-cmd": [
-            "@auto-scripts"
+            "@auto-scripts",
+            "@tailwind"
+        ],
+        "tailwind": [
+            "@php bin/console tailwind:build assets/styles/app.css",
+            "@php bin/console tailwind:build assets/styles/preview.css"
         ]
     },
     "conflict": {
