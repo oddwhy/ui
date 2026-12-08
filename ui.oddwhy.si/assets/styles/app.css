@@ -3,6 +3,8 @@
 @source "../../templates/**/*.html.twig";
 @source "../controllers/**/*.js";
 @source "../../src/**/*.php";
+/* The landing page uses this component of the kit. */
+@source "../../../glass-object/templates/**/*.twig";
 
 @custom-variant dark (&:is(.dark *));
 

@@ -23,6 +23,25 @@ final class DocsController extends AbstractController
     #[Route('/', name: 'app_homepage')]
     public function home(): Response
     {
+        $components = $this->kitProvider->getComponents();
+        $blocks = $this->kitProvider->getBlocks();
+        // The website has controllers of its own: only the ones of the recipes count.
+        $controllers = array_filter(
+            glob($this->getParameter('kernel.project_dir').'/../*/assets/controllers/*_controller.js') ?: [],
+            fn (string $file): bool => !str_starts_with($file, $this->getParameter('kernel.project_dir').'/../'.basename($this->getParameter('kernel.project_dir'))),
+        );
+
+        return $this->renderKitPage('landing.html.twig', ['stats' => [
+            'components' => \count($components),
+            'blocks' => \count($blocks),
+            'previews' => array_sum(array_map(static fn (Recipe $recipe): int => \count($recipe->getExamples()), [...$components, ...$blocks])),
+            'controllers' => \count($controllers),
+        ]]);
+    }
+
+    #[Route('/getting-started', name: 'app_getting_started')]
+    public function gettingStarted(): Response
+    {
         return $this->renderKitPage('toolkit/kit.html.twig');
     }
 

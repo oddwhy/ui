@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="s0" gradientUnits="userSpaceOnUse" cx="180" cy="80" r="800"><stop offset="0" stop-color="#16e5b3" stop-opacity="0.34"/><stop offset="1" stop-color="#16e5b3" stop-opacity="0"/></radialGradient>
+<radialGradient id="s1" gradientUnits="userSpaceOnUse" cx="1180" cy="260" r="720"><stop offset="0" stop-color="#0084ff" stop-opacity="0.55"/><stop offset="1" stop-color="#0084ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="s2" gradientUnits="userSpaceOnUse" cx="1550" cy="900" r="900"><stop offset="0" stop-color="#1624ff" stop-opacity="0.65"/><stop offset="1" stop-color="#1624ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="s3" gradientUnits="userSpaceOnUse" cx="620" cy="1050" r="700"><stop offset="0" stop-color="#00c8d4" stop-opacity="0.2"/><stop offset="1" stop-color="#00c8d4" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="1000" cy="360" r="520"><stop offset="0" stop-color="#55f79f" stop-opacity="0.75"/><stop offset="0.45" stop-color="#00c8d4" stop-opacity="0.45"/><stop offset="1" stop-color="#0084ff" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="rgb(255 255 255 / 0.18)" stroke-width="2"/></pattern>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.12"/></feComponentTransfer></filter>
+</defs>
+<rect width="1600" height="1000" fill="#0a0d14"/>
+<rect width="1600" height="1000" fill="url(#s0)"/>
+<rect width="1600" height="1000" fill="url(#s1)"/>
+<rect width="1600" height="1000" fill="url(#s2)"/>
+<rect width="1600" height="1000" fill="url(#s3)"/>
+<rect width="1600" height="1000" fill="url(#glow)"/>
+<rect width="1600" height="1000" fill="url(#grid)"/>
+<rect width="1600" height="1000" filter="url(#grain)"/>
+</svg>

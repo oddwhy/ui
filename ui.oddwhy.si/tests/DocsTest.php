@@ -16,7 +16,7 @@ final class DocsTest extends WebTestCase
     {
         $client = static::createClient();
 
-        foreach (['/', '/components', '/blocks'] as $page) {
+        foreach (['/', '/getting-started', '/components', '/blocks'] as $page) {
             $client->request('GET', $page);
             self::assertResponseIsSuccessful($page);
         }
