@@ -16,10 +16,11 @@
 
     <div
         class="relative isolate overflow-hidden [&_canvas]:opacity-0 [&_canvas]:transition-opacity [&_canvas]:duration-700 [&.is-ready_canvas]:opacity-100"
-        style="--hero-height: max(100svh, 40rem); --hero-light: url('{{ asset('images/hero-light.svg') }}'); --hero-dark: url('{{ asset('images/hero-dark.svg') }}')"
+        style="--hero-height: max(100svh, 40rem); --hero-light: url('{{ asset('images/hero-light.svg') }}'); --hero-dark: url('{{ asset('images/hero-dark-flat.svg') }}')"
         data-controller="hero-glass"
         data-hero-glass-light-value="{{ asset('images/hero-light.svg') }}"
         data-hero-glass-dark-value="{{ asset('images/hero-dark.svg') }}"
+        data-hero-glass-dark-flat-value="{{ asset('images/hero-dark-flat.svg') }}"
         data-action="glass-object:load->hero-glass#ready"
     >
         {# The gradient while the canvas loads, or without WebGL. #}
@@ -27,7 +28,7 @@
 
         {# The canvas draws the gradient of the hero, and goes on under the next section. It reaches as far
            above the page as below the hero, so that the object stays at the center of the hero. #}
-        <div class="absolute inset-x-0 top-[calc(var(--hero-height)*-0.5)] -z-10 h-[calc(var(--hero-height)*2)]" style="mask-image: linear-gradient(to bottom, black 75%, transparent)">
+        <div class="absolute inset-x-0 top-[calc(var(--hero-height)*-0.5)] -z-10 h-[calc(var(--hero-height)*2)] bg-[length:100%_100%]" style="mask-image: linear-gradient(to bottom, black 75%, transparent)">
             <twig:GlassObject
                 class="absolute inset-0 h-full [&_p]:hidden"
                 data-hero-glass-target="glass"
