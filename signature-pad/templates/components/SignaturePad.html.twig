@@ -1,0 +1,29 @@
+{%- props
+    ## ?string The name sent with the form.
+    name = null,
+    ## string The hint on the empty pad.
+    hint = 'Sign here',
+    ## ?string The name written under the line.
+    signer = null,
+    ## string The accessible name of the pad.
+    label = 'Signature pad'
+-%}
+<div data-slot="signature-pad" {{ attributes.defaults({class: 'group/pad grid w-full min-w-0 gap-2.5'|tailwind_classes, 'data-controller': 'signature-pad'}) }}>
+    <div class="relative overflow-hidden rounded-panel border border-border bg-white">
+        <canvas role="img" aria-label="{{ label }}" class="block h-44 w-full cursor-crosshair touch-none" data-signature-pad-target="canvas" data-action="pointerdown->signature-pad#start pointermove->signature-pad#draw pointerup->signature-pad#end pointercancel->signature-pad#end"></canvas>
+        <span class="pointer-events-none absolute inset-x-6 bottom-8 border-b border-dashed border-neutral-300"></span>
+        <span class="pointer-events-none absolute inset-x-0 bottom-2.5 text-center text-xs text-neutral-400">{{ signer ?: hint }}</span>
+    </div>
+    {% if name %}<input type="hidden" name="{{ name }}" data-signature-pad-target="input">{% endif %}
+    <div class="flex items-center justify-between gap-3">
+        <span class="flex gap-1.5">
+            {% for ink, color in {'#17181c': 'Black', '#1d4ed8': 'Blue', '#6d28d9': 'Violet'} %}
+                <button type="button" aria-label="{{ color }} ink" aria-pressed="{{ loop.first ? 'true' : 'false' }}" class="size-7 rounded-full border-2 border-transparent aria-pressed:border-foreground" data-action="signature-pad#ink" data-signature-pad-color-param="{{ ink }}"><span class="block size-full rounded-full border-2 border-background" style="background: {{ ink }}"></span></button>
+            {% endfor %}
+        </span>
+        <span class="flex gap-1">
+            <button type="button" class="rounded-full px-3 py-1.5 text-sm hover:bg-muted" data-action="signature-pad#undo">Undo</button>
+            <button type="button" class="rounded-full px-3 py-1.5 text-sm hover:bg-muted" data-action="signature-pad#clear">Clear</button>
+        </span>
+    </div>
+</div>
