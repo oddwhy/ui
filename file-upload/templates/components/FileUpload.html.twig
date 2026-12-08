@@ -1,0 +1,21 @@
+{%- props
+    ## string The title.
+    title = 'Upload documents',
+    ## ?string The URL of the form.
+    action = null,
+    ## string The name of the files field.
+    name = 'files',
+    ## ?string The accepted file types.
+    accept = null,
+    ## ?string The CSRF token, sent in `_token`.
+    csrfToken = null
+-%}
+<form method="post" enctype="multipart/form-data" {% if action %}action="{{ action }}"{% endif %} data-slot="file-upload" {{ attributes.defaults({class: 'grid w-full max-w-lg gap-4 rounded-[2.125rem] border border-border bg-card p-6 shadow-raised'|tailwind_classes}) }}>
+    <div>
+        <h2 class="m-0 text-xl font-medium">{{ title }}</h2>
+        <p class="m-0 text-sm text-muted-foreground">Up to 5 files, 10 MB each.</p>
+    </div>
+    <twig:FileDropzone name="{{ name }}" accept="{{ accept }}" maxSize="{{ 10485760 }}" />
+    {% if csrfToken %}<input type="hidden" name="_token" value="{{ csrfToken }}">{% endif %}
+    <twig:Button type="submit" class="justify-self-end">Upload</twig:Button>
+</form>
