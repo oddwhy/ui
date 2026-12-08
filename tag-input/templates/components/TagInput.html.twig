@@ -1,0 +1,36 @@
+{%- props
+    ## string The label of the field.
+    label,
+    ## array The tags already entered.
+    value = [],
+    ## ?string The name sent with the form, as `name[]`.
+    name = null,
+    ## string The placeholder of the input.
+    placeholder = 'Add a tag',
+    ## ?string A hint shown under the field.
+    description = null
+-%}
+<div data-slot="tag-input" data-tag-input-name-value="{{ name }}" {{ attributes.defaults({class: 'grid w-full min-w-0'|tailwind_classes, 'data-controller': 'tag-input'}) }}>
+    <span class="mb-2 text-sm font-medium">{{ label }}</span>
+    <div class="flex min-h-11 cursor-text flex-wrap items-center gap-1.5 rounded-control border border-border bg-card p-[7px] transition-colors hover:border-input focus-within:border-foreground" data-tag-input-target="list" data-action="click->tag-input#focus">
+        {% for tag in value %}
+            <span class="inline-flex min-h-7 items-center gap-1 rounded-full border border-border bg-muted ps-2.5 pe-1 text-sm whitespace-nowrap data-[picked]:ring-2 data-[picked]:ring-ring" data-tag-input-target="tag">
+                <span data-tag-text>{{ tag }}</span>
+                {% if name %}<input type="hidden" name="{{ name }}[]" value="{{ tag }}">{% endif %}
+                <button type="button" aria-label="Remove {{ tag }}" class="grid size-[22px] place-items-center rounded-full text-muted-foreground hover:bg-card hover:text-foreground" data-action="tag-input#remove">
+                    <twig:ux:icon name="lucide:x" class="size-3" />
+                </button>
+            </span>
+        {% endfor %}
+        <input type="text" aria-label="{{ label }}" placeholder="{{ placeholder }}" class="min-h-7 min-w-20 flex-[1_1_100px] border-0 bg-transparent px-1.5 text-sm outline-none placeholder:text-muted-foreground" data-tag-input-target="input" data-action="keydown->tag-input#key blur->tag-input#add">
+    </div>
+    <template data-tag-input-target="template">
+        <span class="inline-flex min-h-7 items-center gap-1 rounded-full border border-border bg-muted ps-2.5 pe-1 text-sm whitespace-nowrap data-[picked]:ring-2 data-[picked]:ring-ring" data-tag-input-target="tag">
+            <span data-tag-text></span>
+            <button type="button" aria-label="Remove" class="grid size-[22px] place-items-center rounded-full text-muted-foreground hover:bg-card hover:text-foreground" data-action="tag-input#remove">
+                <twig:ux:icon name="lucide:x" class="size-3" />
+            </button>
+        </span>
+    </template>
+    {% if description %}<span class="pt-2 text-xs text-muted-foreground">{{ description }}</span>{% endif %}
+</div>
