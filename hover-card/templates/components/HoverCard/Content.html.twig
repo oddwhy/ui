@@ -1,0 +1,17 @@
+{%- props
+    ## 'top'|'bottom' The side where the card appears.
+    side = 'bottom',
+    ## 'start'|'center'|'end' The horizontal alignment with the trigger.
+    align = 'center'
+-%}
+{%- set sides = {top: 'bottom-full pb-2', bottom: 'top-full pt-2'} -%}
+{%- set aligns = {start: 'left-0', center: 'left-1/2 -translate-x-1/2', end: 'right-0'} -%}
+<span
+    data-slot="hover-card-content"
+    class="invisible absolute z-50 block text-start opacity-0 transition-[opacity,visibility] duration-150 ease-cue group-hover/hover-card:visible group-hover/hover-card:opacity-100 group-hover/hover-card:delay-150 group-focus-within/hover-card:visible group-focus-within/hover-card:opacity-100 {{ sides[side] }} {{ aligns[align] }}"
+>
+    <span {{ attributes.defaults({class: 'block w-64 rounded-xl border border-border bg-popover p-3 text-sm font-normal text-popover-foreground shadow-overlay'|tailwind_classes}) }}>
+        {##- The content of the card. -#}
+        {%- block content %}{% endblock -%}
+    </span>
+</span>
