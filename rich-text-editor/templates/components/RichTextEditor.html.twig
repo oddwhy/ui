@@ -1,0 +1,22 @@
+{%- props
+    ## string The initial HTML. It is cleaned in the browser before it is shown.
+    value = '',
+    ## ?string The name sent with the form.
+    name = null,
+    ## string The placeholder of the empty editor.
+    placeholder = 'Start writing',
+    ## string The accessible name of the editor.
+    label = 'Editor'
+-%}
+{%- set tool = 'grid size-8 place-items-center rounded-[11px] text-muted-foreground hover:bg-muted hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground' -%}
+<div data-slot="rich-text-editor" {{ attributes.defaults({class: 'w-full rounded-panel border border-border bg-card focus-within:border-input'|tailwind_classes, 'data-controller': 'rich-text-editor'}) }}>
+    <div role="toolbar" aria-label="Formatting" class="flex flex-wrap gap-0.5 border-b border-border p-1.5">
+        {% for command, config in {bold: ['lucide:bold', 'Bold'], italic: ['lucide:italic', 'Italic'], h2: ['lucide:heading-2', 'Heading'], insertUnorderedList: ['lucide:list', 'Bulleted list'], insertOrderedList: ['lucide:list-ordered', 'Numbered list'], blockquote: ['lucide:quote', 'Quote'], pre: ['lucide:code', 'Code block'], createLink: ['lucide:link', 'Link'], undo: ['lucide:undo-2', 'Undo']} %}
+            <button type="button" aria-label="{{ config[1] }}" title="{{ config[1] }}" class="{{ tool }}" data-action="mousedown->rich-text-editor#keep rich-text-editor#run" data-rich-text-editor-command-param="{{ command }}">
+                <twig:ux:icon name="{{ config[0] }}" class="size-4" />
+            </button>
+        {% endfor %}
+    </div>
+    <div contenteditable="true" role="textbox" aria-multiline="true" aria-label="{{ label }}" data-placeholder="{{ placeholder }}" class="min-h-32 px-4 py-3 text-base leading-relaxed outline-none empty:before:text-muted-foreground empty:before:content-[attr(data-placeholder)] [&_a]:text-signal [&_a]:underline [&_blockquote]:border-s-2 [&_blockquote]:border-input [&_blockquote]:ps-3 [&_blockquote]:text-muted-foreground [&_h2]:mt-3 [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:mt-2 [&_h3]:font-semibold [&_ol]:list-decimal [&_ol]:ps-6 [&_pre]:rounded-xl [&_pre]:bg-muted [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-sm [&_ul]:list-disc [&_ul]:ps-6" data-rich-text-editor-target="editor" data-action="input->rich-text-editor#sync keyup->rich-text-editor#shortcut paste->rich-text-editor#paste"></div>
+    <textarea hidden {% if name %}name="{{ name }}"{% endif %} data-rich-text-editor-target="input">{{ value }}</textarea>
+</div>
