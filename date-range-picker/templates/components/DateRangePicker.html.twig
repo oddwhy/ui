@@ -1,0 +1,47 @@
+{%- props
+    ## string The label of the field.
+    label = 'Date range',
+    ## ?string The first day, as `YYYY-MM-DD`.
+    start = null,
+    ## ?string The last day, as `YYYY-MM-DD`.
+    end = null,
+    ## ?string Sends `name[start]` and `name[end]` with the form.
+    name = null,
+    ## string The text shown before a range is chosen.
+    placeholder = 'Select dates',
+    ## string The locale of the dates.
+    locale = 'en-US'
+-%}
+<div data-slot="date-range-picker" data-date-range-picker-locale-value="{{ locale }}" data-date-range-picker-placeholder-value="{{ placeholder }}" {{ attributes.defaults({class: 'grid min-w-0 justify-items-start gap-2'|tailwind_classes, 'data-controller': 'date-range-picker'}) }}>
+    <span class="text-sm font-medium">{{ label }}</span>
+    {% if name %}
+        <input type="hidden" name="{{ name }}[start]" value="{{ start }}" data-date-range-picker-target="start">
+        <input type="hidden" name="{{ name }}[end]" value="{{ end }}" data-date-range-picker-target="end">
+    {% else %}
+        <input type="hidden" value="{{ start }}" data-date-range-picker-target="start">
+        <input type="hidden" value="{{ end }}" data-date-range-picker-target="end">
+    {% endif %}
+    <button type="button" aria-haspopup="dialog" aria-expanded="false" class="flex min-h-11 max-w-full cursor-pointer items-center gap-2.5 rounded-control border border-border bg-card ps-3.5 pe-3 text-sm transition-colors hover:border-input hover:bg-muted aria-expanded:border-input" data-date-range-picker-target="trigger">
+        <twig:ux:icon name="lucide:calendar-range" class="size-4 shrink-0 text-muted-foreground" />
+        <span class="truncate tabular-nums" data-date-range-picker-target="label">{{ start and end ? start ~ ' – ' ~ end : placeholder }}</span>
+    </button>
+    <div popover="auto" role="dialog" aria-label="{{ label }}" class="fixed inset-auto m-0 max-w-[calc(100vw-16px)] rounded-panel border border-border bg-popover text-popover-foreground shadow-overlay opacity-0 transition-[opacity,overlay,display] transition-discrete duration-150 open:opacity-100 starting:open:opacity-0" data-date-range-picker-target="panel" data-action="toggle->date-range-picker#toggled">
+        <div class="flex flex-col gap-4 p-4 sm:flex-row">
+            <div class="flex gap-1 overflow-x-auto sm:w-32 sm:flex-col">
+                {% for preset, text in {'6': 'Last 7 days', '29': 'Last 30 days', '89': 'Last 90 days', month: 'This month'} %}
+                    <button type="button" class="shrink-0 rounded-full px-3 py-1.5 text-start text-sm whitespace-nowrap text-muted-foreground hover:bg-muted hover:text-foreground" data-action="date-range-picker#preset" data-date-range-picker-range-param="{{ preset }}">{{ text }}</button>
+                {% endfor %}
+            </div>
+            <div class="w-72 max-w-full">
+                <div class="mb-3 flex items-center justify-between">
+                    <h3 class="m-0 text-base font-medium" aria-live="polite" data-date-range-picker-target="title"></h3>
+                    <span class="flex">
+                        <button type="button" aria-label="Previous month" class="grid size-8 place-items-center rounded-full hover:bg-muted" data-action="date-range-picker#previous"><twig:ux:icon name="lucide:chevron-left" class="size-4" /></button>
+                        <button type="button" aria-label="Next month" class="grid size-8 place-items-center rounded-full hover:bg-muted" data-action="date-range-picker#next"><twig:ux:icon name="lucide:chevron-right" class="size-4" /></button>
+                    </span>
+                </div>
+                <div class="grid grid-cols-7 gap-y-0.5" data-date-range-picker-target="grid"></div>
+            </div>
+        </div>
+    </div>
+</div>
