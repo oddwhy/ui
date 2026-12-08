@@ -1,0 +1,17 @@
+{%- props
+    ## array The entries, as `{title: string, content: string}`.
+    items,
+    ## string The headline.
+    title = 'Questions',
+    ## ?array A link to support, as `{label: string, url: string}`.
+    contact = null
+-%}
+<section data-slot="faq-section" {{ attributes.defaults({class: 'w-full px-5 py-16'|tailwind_classes}) }}>
+    <div class="mx-auto grid max-w-5xl gap-10 md:grid-cols-[1fr_1.6fr]">
+        <div class="grid content-start gap-3">
+            <h2 class="m-0 text-3xl font-semibold tracking-tight">{{ title }}</h2>
+            {% if contact %}<p class="m-0 text-sm text-muted-foreground">Still stuck? <a href="{{ contact.url }}" class="font-medium text-foreground underline underline-offset-4">{{ contact.label }}</a></p>{% endif %}
+        </div>
+        <twig:Accordion items="{{ items }}" size="lg" />
+    </div>
+</section>
