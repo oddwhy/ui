@@ -21,10 +21,6 @@
     depth = null,
     ## ?float Edge rounding of SVG and image assets, from 0 to 1. Defaults to 0.1.
     bevel = null,
-    ## ?float Steps of the edge rounding: 1 cuts flat, sharp facets like a prism. Defaults to 12.
-    bevelSegments = null,
-    ## ?boolean Whether the reflections come from the studio even over a backdrop image, which makes them crisper.
-    studioLight = null,
     ## ?string Color of the ring light of the studio. Defaults to `#066aff`.
     highlight = null,
     ## ?float Brightness of the studio lighting. Defaults to 1.
@@ -62,7 +58,7 @@
 -%}
 {%- set options = {
     src: src, ior: ior, thickness: thickness, roughness: roughness, dispersion: dispersion, clearcoat: clearcoat,
-    tint: tint, tintDensity: tintDensity, depth: depth, bevel: bevel, bevelSegments: bevelSegments, studioLight: studioLight, highlight: highlight,
+    tint: tint, tintDensity: tintDensity, depth: depth, bevel: bevel, highlight: highlight,
     environmentIntensity: environmentIntensity, background: background, backgroundImage: backgroundImage,
     scale: scale, xOffset: xOffset, yOffset: yOffset, floatIntensity: floatIntensity,
     rotationIntensity: rotationIntensity, floatSpeed: floatSpeed, orbit: orbit, zoom: zoom,

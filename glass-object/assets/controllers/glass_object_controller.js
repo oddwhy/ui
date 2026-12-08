@@ -2,7 +2,7 @@
 import { Controller } from '@hotwired/stimulus';
 import { createGlassObject } from './glass_object/renderer.js';
 
-const NUMBERS = ['ior', 'thickness', 'roughness', 'dispersion', 'clearcoat', 'tintDensity', 'depth', 'bevel', 'bevelSegments', 'environmentIntensity', 'scale', 'xOffset', 'yOffset', 'floatIntensity', 'rotationIntensity', 'floatSpeed', 'autoRotateSpeed', 'fov', 'cameraDistance'];
+const NUMBERS = ['ior', 'thickness', 'roughness', 'dispersion', 'clearcoat', 'tintDensity', 'depth', 'bevel', 'environmentIntensity', 'scale', 'xOffset', 'yOffset', 'floatIntensity', 'rotationIntensity', 'floatSpeed', 'autoRotateSpeed', 'fov', 'cameraDistance'];
 
 /**
  * Draws an asset as a piece of glass. Dispatches `glass-object:load` once the asset is shown,
