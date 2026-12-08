@@ -1,6 +1,6 @@
 # Oddwhy UI
 
-A [Symfony UX Toolkit](https://symfony.com/bundles/ux-toolkit/current/index.html) kit of AI agent interface components: reasoning, tool calls, messages, plans, diffs, terminals, traces and a chat block built on a Live Component.
+A [Symfony UX Toolkit](https://symfony.com/bundles/ux-toolkit/current/index.html) kit of components and blocks: forms, navigation, overlays, charts, marketing sections, and AI agent interfaces with a chat block built on a Live Component.
 
 The components are ported from [Cuelark UI](https://github.com/cuelark/ui) and [Arc](https://github.com/kuratlielia/uiarc) to Twig components, Stimulus controllers and Tailwind CSS 4. Icons are [Lucide](https://lucide.dev) through Symfony UX Icons.
 
@@ -44,7 +44,7 @@ composer install
 symfony serve
 ```
 
-Then open <http://127.0.0.1:8000>.
+Then open <http://127.0.0.1:8000>. `symfony serve` also rebuilds the CSS on change; without its workers, run `composer run tailwind`.
 
 ## Test
 
@@ -66,7 +66,7 @@ php ui.oddwhy.si/vendor/bin/ux-toolkit-kit-lint /tmp/ui
 
 ## Add a recipe
 
-Create a directory with a `manifest.json` and a `README.md`. Examples flagged `{"preview":true}` in the README become live previews on the website. Restart the website so that it picks up a new directory.
+Create a directory with a `manifest.json` and a `README.md`. Examples flagged `{"preview":true}` in the README become live previews on the website.
 
 ## License
 
