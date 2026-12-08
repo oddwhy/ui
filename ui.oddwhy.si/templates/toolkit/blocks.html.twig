@@ -13,15 +13,5 @@
         <p>Ready-to-use, copy-paste page sections built from the kit's components.</p>
     </div>
 
-    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-        {% for block in blocks %}
-            {{ include('toolkit/_kit_card.html.twig', {
-                href: path('app_block', {blockName: block.name}),
-                title: block.manifest.name,
-                description: block.description,
-            }) }}
-        {% else %}
-            <p>This kit has no blocks yet.</p>
-        {% endfor %}
-    </div>
+    {{ include('toolkit/_kit_listing.html.twig', {categories: block_categories, route: 'app_block', param: 'blockName'}) }}
 {% endblock %}

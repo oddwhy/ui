@@ -1,0 +1,21 @@
+# Categories of the recipes on the website, in the order they are displayed.
+# Every recipe belongs to one category: add the new ones here.
+parameters:
+    app.categories:
+        component:
+            AI agents: [artifact, branch, chain-of-thought, checkpoint, code-block, confirmation, context-meter, conversation, file-diff, file-tree, inline-citation, message, model-selector, plan, prompt-input, queue, reasoning, sources, stack-trace, streaming-text, subagent, suggestions, task, terminal, test-results, text-shimmer, tool, trace-waterfall, web-preview]
+            Basics: [accordion, avatar, avatar-group, badge, button, card, collapsible, copy-button, expandable-card, expandable-text, scroll-area, skeleton, spinner, theme]
+            Actions: [action-button, action-swap, button-group, confirm-morph, expanding-button-group, floating-button-group, hold-to-confirm, icon-morph, reactions, shortcut-recorder, split-button, swipe-actions]
+            Forms: [billing-toggle, checkbox, chip-group, combobox, file-dropzone, filter-toolbar, inline-edit, input, mention-input, money-input, morph-select, multi-select, number-field, password-field, password-strength, phone-input, radio-cards, radio-group, rating, rich-text-editor, scrub-input, search-field, segmented-control, select, signature-pad, switch, tag-input, textarea, toggle-group]
+            Sliders and pickers: [calendar, color-picker, date-picker, date-range-picker, elastic-slider, range-histogram-slider, ruler-slider, slider, time-picker]
+            Navigation: [breadcrumb, expanding-search, pagination, stepper, tabs, theme-switch, theme-switch-eclipse, theme-switch-rise, theme-switch-split, tree-view, user-menu]
+            Overlays: [bottom-sheet, context-menu, dialog, drawer, dropdown-menu, hover-card, popover, tooltip]
+            Feedback: [alert, announcement-bar, cookie-consent, countdown, empty-state, onboarding-checklist, progress, toast, toast-stack, usage-meter]
+            Data display: [animated-counter, card-stack, carousel, chat-thread, comment-thread, image-compare, json-viewer, metric-card, reorderable-list, resizable-panels, sortable-data-table, timeline, tree-table]
+            Charts: [activity-heatmap, bar-chart, brush-chart, donut-chart, gauge, line-chart, ridgeline, slope-chart, sparkline, streamgraph, treemap, waffle-chart]
+            Text effects: [in-view-title, slot-text, text-morph, text-reveal]
+        block:
+            AI agents: [agent-chat]
+            Marketing: [blog-grid, changelog-feed, comparison-table, contact-section, cta-section, faq-section, hero-section, logo-marquee, newsletter-signup, plan-comparison, site-footer, site-header, stats-band]
+            Authentication: [login-centered, otp-input, sign-in, signup-form]
+            Application: [command-palette, empty-states, file-upload, notification-center, page-header]

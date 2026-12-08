@@ -38,6 +38,22 @@ final class DocsTest extends WebTestCase
         self::assertSame([], array_map(basename(...), array_values($eager)));
     }
 
+    public function testEveryRecipeHasOneCategory(): void
+    {
+        static::bootKernel();
+        $kit = static::getContainer()->get(KitProvider::class)->getKit();
+        $categories = static::getContainer()->getParameter('app.categories');
+
+        foreach (RecipeType::cases() as $type) {
+            $listed = array_merge(...array_values($categories[$type->value] ?? [[]]));
+            $recipes = array_map(static fn ($recipe) => $recipe->name, array_values($kit->getRecipes($type)));
+            sort($listed);
+            sort($recipes);
+
+            self::assertSame($recipes, $listed, \sprintf('Categories of the %ss in config/categories.yaml.', $type->value));
+        }
+    }
+
     /**
      * Renders the page of every recipe and every one of its live previews.
      */

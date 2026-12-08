@@ -113,6 +113,8 @@ final class DocsController extends AbstractController
             'kit' => $this->kitProvider->getKit(),
             'components' => $this->kitProvider->getComponents(),
             'blocks' => $this->kitProvider->getBlocks(),
+            'component_categories' => $this->kitProvider->getCategories(RecipeType::Component),
+            'block_categories' => $this->kitProvider->getCategories(RecipeType::Block),
         ]);
     }
 }

@@ -13,13 +13,5 @@
         <p>The building blocks of the {{ kit.manifest.name }} kit.</p>
     </div>
 
-    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-        {% for component in components %}
-            {{ include('toolkit/_kit_card.html.twig', {
-                href: path('app_component', {componentName: component.name}),
-                title: component.manifest.name,
-                description: component.description,
-            }) }}
-        {% endfor %}
-    </div>
+    {{ include('toolkit/_kit_listing.html.twig', {categories: component_categories, route: 'app_component', param: 'componentName'}) }}
 {% endblock %}

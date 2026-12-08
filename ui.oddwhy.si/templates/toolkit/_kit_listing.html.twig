@@ -1,0 +1,25 @@
+{# The cards of the Components and Blocks index pages, one section per category. #}
+<nav aria-label="Categories" class="mt-6 flex flex-wrap gap-2">
+    {% for category, recipes in categories %}
+        <a href="#{{ category|lower|replace({' ': '-'}) }}" class="rounded-full border border-border px-3 py-1 text-sm transition-colors hover:bg-surface">
+            {{ category }} <span class="text-muted">{{ recipes|length }}</span>
+        </a>
+    {% endfor %}
+</nav>
+
+{% for category, recipes in categories %}
+    <section id="{{ category|lower|replace({' ': '-'}) }}" class="mt-10 scroll-mt-20">
+        <h2 class="mb-4 text-xl font-semibold">{{ category }}</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+            {% for recipe in recipes %}
+                {{ include('toolkit/_kit_card.html.twig', {
+                    href: path(route, {(param): recipe.name}),
+                    title: recipe.manifest.name,
+                    description: recipe.description,
+                }) }}
+            {% endfor %}
+        </div>
+    </section>
+{% else %}
+    <p>This kit has no recipes yet.</p>
+{% endfor %}
