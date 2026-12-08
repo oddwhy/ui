@@ -1,0 +1,43 @@
+{%- props
+    ## array The series, as `{name: string, values: array}`. All have the same length.
+    series,
+    ## array The labels of the horizontal axis.
+    labels,
+    ## string The accessible name of the chart.
+    label
+-%}
+{%- set colors = ['var(--signal)', 'var(--success)', 'var(--warning)', 'var(--destructive)', 'var(--muted-foreground)'] -%}
+{%- set count = labels|length -%}
+{%- set totals = [] -%}
+{%- for i in 0..(count - 1) -%}
+    {%- set totals = totals|merge([series|reduce((sum, s) => sum + s.values[i], 0)]) -%}
+{%- endfor -%}
+{%- set top = max(1, max(totals)) -%}
+{%- set step = count > 1 ? 600 / (count - 1) : 0 -%}
+{%- set base = [] -%}
+{%- for total in totals -%}
+    {%- set base = base|merge([(top - total) / 2]) -%}
+{%- endfor -%}
+<figure data-slot="streamgraph" {{ attributes.defaults({class: 'm-0 grid w-full gap-3'|tailwind_classes}) }}>
+    <figcaption class="flex flex-wrap items-center justify-between gap-3 text-sm">
+        <span class="font-medium">{{ label }}</span>
+        <span class="flex flex-wrap gap-4 text-xs">{% for layer in series %}<span class="flex items-center gap-1.5"><span class="size-2 rounded-full" style="background: {{ colors[loop.index0 % 5] }}"></span>{{ layer.name }}</span>{% endfor %}</span>
+    </figcaption>
+    <svg viewBox="0 0 600 200" role="img" aria-label="{{ label }}" class="h-auto w-full">
+        {% for layer in series %}
+            {% set lower = [] %}
+            {% set upper = [] %}
+            {% set next = [] %}
+            {% for i in 0..(count - 1) %}
+                {% set low = base[i] %}
+                {% set high = low + layer.values[i] %}
+                {% set lower = [(i * step) ~ ',' ~ (low / top * 200)]|merge(lower) %}
+                {% set upper = upper|merge([(i * step) ~ ',' ~ (high / top * 200)]) %}
+                {% set next = next|merge([high]) %}
+            {% endfor %}
+            {% set base = next %}
+            <polygon points="{{ upper|join(' ') }} {{ lower|join(' ') }}" fill="{{ colors[loop.index0 % 5] }}" stroke="var(--card)" stroke-width="1" class="opacity-85 transition-opacity hover:opacity-100"><title>{{ layer.name }}</title></polygon>
+        {% endfor %}
+    </svg>
+    <div aria-hidden="true" class="flex justify-between text-xs text-muted-foreground">{% for text in labels %}<span>{{ text }}</span>{% endfor %}</div>
+</figure>
