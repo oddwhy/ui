@@ -1,0 +1,42 @@
+{%- props
+    ## string The name of the sub-agent.
+    name,
+    ## string What it was asked to do.
+    task,
+    ## 'running'|'done'|'error' The state of the work.
+    status = 'running',
+    ## ?string The latest activity, shown while running.
+    activity = null,
+    ## ?float Seconds the work took.
+    duration = null,
+    ## boolean Whether the transcript is visible.
+    open = false
+-%}
+{%- set transcript -%}
+    {##- The transcript of the sub-agent, for example `Tool` calls. -#}
+    {%- block content %}{% endblock -%}
+{%- endset -%}
+<twig:Collapsible open="{{ open }}" data-status="{{ status }}" {{ ...attributes.defaults({class: 'rounded-xl border border-border bg-card data-[status=error]:border-destructive/40'|tailwind_classes}) }}>
+    <twig:Collapsible:Trigger class="group/trigger flex w-full items-start gap-2.5 p-3 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset">
+        <span class="grid size-7 shrink-0 place-items-center rounded-lg bg-muted"><twig:ux:icon name="lucide:bot" class="size-3.5" /></span>
+        <span class="grid min-w-0 flex-1 gap-0.5">
+            <span class="flex items-center gap-2 text-sm">
+                <span class="font-mono text-[0.8125rem] font-medium">{{ name }}</span>
+                {% if status == 'running' %}
+                    <twig:Spinner size="sm" label="Running" />
+                {% elseif status == 'error' %}
+                    <twig:ux:icon name="lucide:triangle-alert" class="size-4 text-destructive" aria-label="Failed" />
+                {% else %}
+                    <span class="grid size-4 place-items-center rounded-full bg-signal text-signal-foreground" role="img" aria-label="Done"><twig:ux:icon name="lucide:check" class="size-2.5" /></span>
+                {% endif %}
+                {% if duration is not null and status != 'running' %}<span class="font-mono text-xs text-muted-foreground">{{ duration|number_format(1) }}s</span>{% endif %}
+            </span>
+            <span class="truncate text-sm text-muted-foreground">{{ task }}</span>
+            {% if status == 'running' and activity %}<span class="truncate text-xs"><twig:TextShimmer>{{ activity }}</twig:TextShimmer></span>{% endif %}
+        </span>
+        <twig:ux:icon name="lucide:chevron-down" class="mt-1 size-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-cue group-data-[state=open]/trigger:rotate-180" />
+    </twig:Collapsible:Trigger>
+    <twig:Collapsible:Content class="ms-6 grid gap-3 border-s-2 border-dashed border-border py-1 ps-4 pe-3 mb-3 text-sm">
+        {{ transcript }}
+    </twig:Collapsible:Content>
+</twig:Collapsible>
