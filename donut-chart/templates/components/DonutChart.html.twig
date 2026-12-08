@@ -1,0 +1,30 @@
+{%- props
+    ## array The parts, as `{label: string, value: float}`.
+    data,
+    ## string The accessible name of the chart.
+    label,
+    ## string Text after the values.
+    suffix = ''
+-%}
+{%- set colors = ['var(--signal)', 'var(--success)', 'var(--warning)', 'var(--destructive)', 'var(--muted-foreground)'] -%}
+{%- set total = data|reduce((sum, d) => sum + d.value, 0) -%}
+{%- set offset = 0 -%}
+<figure data-slot="donut-chart" {{ attributes.defaults({class: 'm-0 flex w-full flex-wrap items-center justify-center gap-6'|tailwind_classes}) }}>
+    <svg viewBox="0 0 120 120" role="img" aria-label="{{ label }}" class="size-40">
+        <g transform="rotate(-90 60 60)">
+            {% for part in data %}
+                {% set share = total > 0 ? part.value / total * 100 : 0 %}
+                <circle cx="60" cy="60" r="46" fill="none" stroke="{{ colors[loop.index0 % 5] }}" stroke-width="16" pathLength="100" stroke-dasharray="{{ max(0, share - 0.8) }} 100" stroke-dashoffset="{{ -offset }}" class="transition-[stroke-width] hover:[stroke-width:20]"><title>{{ part.label }}: {{ part.value }}{{ suffix }}</title></circle>
+                {% set offset = offset + share %}
+            {% endfor %}
+        </g>
+        <text x="60" y="62" text-anchor="middle" fill="currentColor" font-size="18" font-weight="500">{{ total }}</text>
+        <text x="60" y="76" text-anchor="middle" fill="var(--muted-foreground)" font-size="9">{{ suffix|trim ?: 'total' }}</text>
+    </svg>
+    <figcaption class="grid gap-1.5 text-sm">
+        <span class="font-medium">{{ label }}</span>
+        {% for part in data %}
+            <span class="flex items-center gap-2"><span class="size-2.5 rounded-full" style="background: {{ colors[loop.index0 % 5] }}"></span>{{ part.label }} <span class="ms-auto ps-4 text-muted-foreground tabular-nums">{{ total > 0 ? (part.value / total * 100)|round : 0 }}%</span></span>
+        {% endfor %}
+    </figcaption>
+</figure>
