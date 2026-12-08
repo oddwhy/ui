@@ -1,0 +1,20 @@
+{%- props
+    ## array The entries, as `{label, value?, icon?, disabled?, destructive?}`.
+    items,
+    ## string The accessible name of the menu.
+    label = 'Context menu'
+-%}
+<div data-slot="context-menu" {{ attributes.defaults({class: 'block'|tailwind_classes, 'data-controller': 'context-menu'}) }}>
+    <div tabindex="0" class="block rounded-panel outline-none focus-visible:ring-2 focus-visible:ring-ring" data-context-menu-target="area" data-action="contextmenu->context-menu#open keydown->context-menu#openFromKeys">
+        {##- The area that opens the menu. -#}
+        {%- block content %}{% endblock -%}
+    </div>
+    <div popover="auto" role="menu" aria-label="{{ label }}" class="fixed inset-auto m-0 min-w-52 rounded-panel border border-border bg-popover p-1.5 text-sm text-popover-foreground shadow-overlay opacity-0 scale-[0.97] transition-[opacity,scale,overlay,display] transition-discrete duration-150 open:opacity-100 open:scale-100 starting:open:opacity-0" data-context-menu-target="menu" data-action="keydown->context-menu#navigate contextmenu->context-menu#swallow">
+        {% for item in items %}
+            <button type="button" role="menuitem" tabindex="-1" class="flex w-full cursor-pointer items-center gap-2.5 rounded-[14px] px-3 py-2 text-start outline-none hover:bg-muted focus:bg-muted disabled:opacity-45 {{ item.destructive|default(false) ? 'text-destructive' }}" data-context-menu-target="item" data-action="context-menu#select" data-context-menu-value-param="{{ item.value|default(item.label) }}" {{ item.disabled|default(false) ? 'disabled' }}>
+                {% if item.icon|default %}<twig:ux:icon name="{{ item.icon }}" class="size-4 shrink-0" />{% endif %}
+                {{ item.label }}
+            </button>
+        {% endfor %}
+    </div>
+</div>
