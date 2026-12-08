@@ -1,0 +1,54 @@
+{%- props
+    ## string The label of the slider.
+    label,
+    ## float The current value.
+    value = 50,
+    ## float The lowest value.
+    min = 0,
+    ## float The highest value.
+    max = 100,
+    ## float The step between two values.
+    step = 1,
+    ## ?string The name sent with the form.
+    name = null,
+    ## string Text before the number, for example a currency.
+    prefix = '',
+    ## string Text after the number, for example a unit.
+    suffix = '',
+    ## array Labelled marks, as `{value: float, label: string}`.
+    marks = []
+-%}
+{%- set low = min -%}
+{%- set high = max -%}
+{%- set ratio = high > low ? (value - low) / (high - low) : 0 -%}
+<div data-slot="slider" data-slider-prefix-value="{{ prefix }}" data-slider-suffix-value="{{ suffix }}" {{ attributes.defaults({class: 'group/slider grid w-full min-w-0 text-sm select-none'|tailwind_classes, 'data-controller': 'slider'}) }}>
+    <div class="flex items-baseline justify-between gap-4">
+        <label class="min-w-0 font-medium">{{ label }}</label>
+        <output class="shrink-0 whitespace-nowrap text-muted-foreground tabular-nums" data-slider-target="output">{{ prefix }}{{ value }}{{ suffix }}</output>
+    </div>
+    <div class="relative h-11">
+        <span aria-hidden="true" class="pointer-events-none absolute inset-x-[11px] top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-input">
+            <span class="absolute inset-y-0 left-0 rounded-full bg-foreground" style="width: {{ ratio * 100 }}%" data-slider-target="fill"></span>
+        </span>
+        <input
+            type="range"
+            min="{{ low }}"
+            max="{{ high }}"
+            step="{{ step }}"
+            value="{{ value }}"
+            aria-label="{{ label }}"
+            {% if name %}name="{{ name }}"{% endif %}
+            data-slider-target="input"
+            data-action="input->slider#update"
+            class="absolute inset-0 m-0 w-full cursor-pointer appearance-none bg-transparent outline-none [&::-moz-range-thumb]:size-[22px] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-border [&::-moz-range-thumb]:bg-card [&::-moz-range-thumb]:shadow-raised [&::-webkit-slider-thumb]:size-[22px] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-border [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-raised [&::-webkit-slider-thumb]:transition-[scale] active:[&::-webkit-slider-thumb]:scale-110 focus-visible:[&::-webkit-slider-thumb]:ring-2 focus-visible:[&::-webkit-slider-thumb]:ring-ring"
+        >
+        <span aria-hidden="true" class="pointer-events-none absolute bottom-full -translate-x-1/2 rounded-full bg-foreground px-2 py-0.5 text-xs whitespace-nowrap text-background opacity-0 transition-opacity group-focus-within/slider:opacity-100 group-active/slider:opacity-100" style="left: calc({{ ratio * 100 }}% + {{ 11 - ratio * 22 }}px)" data-slider-target="bubble">{{ prefix }}{{ value }}{{ suffix }}</span>
+    </div>
+    {% if marks %}
+        <div class="relative mx-[11px] h-4 text-xs text-muted-foreground">
+            {% for mark in marks %}
+                <button type="button" class="absolute -translate-x-1/2 whitespace-nowrap hover:text-foreground" style="left: {{ high > low ? (mark.value - low) / (high - low) * 100 : 0 }}%" data-action="slider#jump" data-slider-value-param="{{ mark.value }}">{{ mark.label }}</button>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
