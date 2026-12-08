@@ -1,0 +1,20 @@
+{%- set versions -%}
+    {##- A list of `Branch:Version`. The last one is shown first. -#}
+    {%- block content %}{% endblock -%}
+{%- endset -%}
+{%- set total = versions|split('data-slot="branch-version"')|length - 1 -%}
+{%- set button = 'grid size-6 place-items-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-30' -%}
+<div data-slot="branch" {{ attributes.defaults({class: 'grid gap-2'|tailwind_classes, 'data-controller': 'branch'}) }}>
+    <div aria-live="polite" class="[&>*:not(:last-child)]:hidden" data-branch-target="viewport">{{ versions }}</div>
+    {% if total > 1 %}
+        <div class="flex items-center gap-1 text-xs text-muted-foreground">
+            <button type="button" aria-label="Previous version" class="{{ button }}" data-branch-target="previous" data-action="branch#previous">
+                <twig:ux:icon name="lucide:chevron-left" class="size-3.5" />
+            </button>
+            <span class="font-mono tabular-nums" data-branch-target="count">{{ total }} / {{ total }}</span>
+            <button type="button" aria-label="Next version" class="{{ button }}" disabled data-branch-target="next" data-action="branch#next">
+                <twig:ux:icon name="lucide:chevron-right" class="size-3.5" />
+            </button>
+        </div>
+    {% endif %}
+</div>
