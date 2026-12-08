@@ -30,6 +30,15 @@ export default class extends Controller {
         }
     }
 
+    clear() {
+        const textarea = this.element.querySelector('textarea');
+        textarea.value = '';
+        textarea.dispatchEvent(new Event('input', { bubbles: true }));
+        if (this.hasFilesTarget) {
+            this.#setFiles([]);
+        }
+    }
+
     stop() {
         if (this.hasStopButtonTarget) {
             this.dispatch('stop');
