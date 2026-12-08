@@ -1,0 +1,46 @@
+{%- props
+    ## string The label of the field.
+    label,
+    ## array The entries, as `{value, label, meta?, icon?}` or `{label, options: [...]}` for a group.
+    items,
+    ## ?string The selected value.
+    value = null,
+    ## ?string The name sent with the form.
+    name = null,
+    ## string The text shown before a choice is made.
+    placeholder = 'Select'
+-%}
+{%- set groups = [] -%}
+{%- for item in items -%}
+    {%- set groups = groups|merge([item.options is defined ? item : {label: null, options: [item]}]) -%}
+{%- endfor -%}
+{%- set current = null -%}
+{%- for group in groups -%}
+    {%- set current = current ?: group.options|find(o => o.value == value) -%}
+{%- endfor -%}
+<div data-slot="morph-select" {{ attributes.defaults({class: 'inline-grid justify-items-start gap-2 text-sm'|tailwind_classes, 'data-controller': 'morph-select'}) }}>
+    <span class="text-muted-foreground">{{ label }}</span>
+    {% if name %}<input type="hidden" name="{{ name }}" value="{{ value }}" data-morph-select-target="input">{% endif %}
+    <button type="button" aria-haspopup="listbox" aria-expanded="false" class="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-4 font-medium transition-[border-radius,background-color] hover:bg-muted" data-morph-select-target="trigger">
+        <span data-morph-select-target="label">{{ current ? current.label : placeholder }}</span>
+        <twig:ux:icon name="lucide:chevrons-up-down" class="size-4 text-muted-foreground" />
+    </button>
+    <div popover="auto" class="fixed inset-auto m-0 w-[272px] origin-top-left rounded-panel border border-border bg-popover p-1.5 text-popover-foreground shadow-overlay opacity-0 scale-75 transition-[opacity,scale,overlay,display] transition-discrete duration-300 ease-spring open:opacity-100 open:scale-100 starting:open:opacity-0 starting:open:scale-75" data-morph-select-target="panel" data-action="toggle->morph-select#toggled keydown->morph-select#navigate">
+        <input type="search" aria-label="Search {{ label }}" placeholder="Search…" autocomplete="off" class="mb-1 w-full rounded-[14px] border-0 bg-muted px-3 py-2 outline-none" data-morph-select-target="search" data-action="input->morph-select#filter">
+        <div role="listbox" aria-label="{{ label }}" class="max-h-[296px] overflow-y-auto">
+            {% for group in groups %}
+                <div data-morph-select-target="group">
+                    {% if group.label %}<p class="m-0 px-3 pt-2 pb-1 text-xs text-muted-foreground">{{ group.label }}</p>{% endif %}
+                    {% for option in group.options %}
+                        <button type="button" role="option" aria-selected="{{ option.value == value ? 'true' : 'false' }}" class="group/option flex w-full items-center gap-2.5 rounded-[14px] px-3 py-2 text-start outline-none hover:bg-muted focus:bg-muted" data-morph-select-target="option" data-value="{{ option.value }}" data-action="morph-select#choose">
+                            {% if option.icon|default %}<twig:ux:icon name="{{ option.icon }}" class="size-4 shrink-0 text-muted-foreground" />{% endif %}
+                            <span class="min-w-0 flex-1 truncate" data-text>{{ option.label }}</span>
+                            {% if option.meta|default %}<span class="shrink-0 text-xs text-muted-foreground">{{ option.meta }}</span>{% endif %}
+                            <twig:ux:icon name="lucide:check" class="invisible size-4 shrink-0 group-aria-selected/option:visible" />
+                        </button>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
