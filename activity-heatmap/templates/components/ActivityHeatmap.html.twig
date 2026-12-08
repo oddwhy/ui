@@ -1,0 +1,31 @@
+{%- props
+    ## array The activity, as `{'YYYY-MM-DD': count}`.
+    data,
+    ## string The accessible name of the chart.
+    label,
+    ## int The number of weeks shown.
+    weeks = 26,
+    ## ?string The last day shown. Defaults to today.
+    until = null,
+    ## string What is counted.
+    unit = 'events'
+-%}
+{%- set end = (until ?: 'now')|date('U') -%}
+{%- set endDay = end|date('N') - 1 -%}
+{%- set start = end - ((weeks - 1) * 7 + endDay) * 86400 -%}
+{%- set top = data is empty ? 1 : max(1, max(data)) -%}
+<figure data-slot="activity-heatmap" {{ attributes.defaults({class: 'm-0 grid w-full gap-2'|tailwind_classes}) }}>
+    <figcaption class="text-sm font-medium">{{ label }}</figcaption>
+    <div class="overflow-x-auto">
+        <div class="grid w-max grid-flow-col grid-rows-7 gap-[3px]">
+            {% for i in 0..(weeks * 7 - 1) %}
+                {% set stamp = start + i * 86400 + 43200 %}
+                {% set day = stamp|date('Y-m-d') %}
+                {% set count = data[day] ?? 0 %}
+                {% set level = count == 0 ? 0 : min(4, (count / top * 4)|round(0, 'ceil')) %}
+                <span class="size-3 rounded-[3px] {{ stamp > end + 43200 ? 'invisible' }} {{ ['bg-muted', 'bg-signal/30', 'bg-signal/50', 'bg-signal/75', 'bg-signal'][level] }}" title="{{ count }} {{ unit }} on {{ stamp|date('M j') }}"></span>
+            {% endfor %}
+        </div>
+    </div>
+    <p class="m-0 flex items-center justify-end gap-1 text-xs text-muted-foreground">Less {% for shade in ['bg-muted', 'bg-signal/30', 'bg-signal/50', 'bg-signal/75', 'bg-signal'] %}<span class="size-3 rounded-[3px] {{ shade }}"></span>{% endfor %} More</p>
+</figure>
