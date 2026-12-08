@@ -13,7 +13,7 @@
         <span class="font-mono text-xs text-muted-foreground tabular-nums">{{ done }}/{{ items|length }}</span>
         <twig:ux:icon name="lucide:chevron-down" class="size-4 text-muted-foreground transition-transform duration-200 ease-cue group-data-[state=open]/trigger:rotate-180" />
     </twig:Collapsible:Trigger>
-    <twig:Progress value="{{ done }}" max="{{ items|length }}" label="Task progress" class="h-1" />
+    <twig:Progress value="{{ done }}" max="{{ items|length }}" aria-label="Task progress" />
     <twig:Collapsible:Content>
         <ul class="grid gap-1.5 pt-1">
             {% for item in items %}
