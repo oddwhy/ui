@@ -29,6 +29,8 @@
     background = null,
     ## ?string URL of an image behind the glass, which the glass refracts.
     backgroundImage = null,
+    ## ?boolean Whether the backdrop image gets the film-like color curve of the scene. Set it to false to show the colors of the file, the same as in CSS. Defaults to true.
+    backgroundToneMapped = null,
     ## ?float Size of the longest side of the asset, in scene units. Defaults to 3.
     scale = null,
     ## ?float Horizontal offset, in scene units.
@@ -59,7 +61,7 @@
 {%- set options = {
     src: src, ior: ior, thickness: thickness, roughness: roughness, dispersion: dispersion, clearcoat: clearcoat,
     tint: tint, tintDensity: tintDensity, depth: depth, bevel: bevel, highlight: highlight,
-    environmentIntensity: environmentIntensity, background: background, backgroundImage: backgroundImage,
+    environmentIntensity: environmentIntensity, background: background, backgroundImage: backgroundImage, backgroundToneMapped: backgroundToneMapped,
     scale: scale, xOffset: xOffset, yOffset: yOffset, floatIntensity: floatIntensity,
     rotationIntensity: rotationIntensity, floatSpeed: floatSpeed, orbit: orbit, zoom: zoom,
     autoRotate: autoRotate, autoRotateSpeed: autoRotateSpeed, fov: fov, cameraDistance: cameraDistance,
