@@ -1,0 +1,13 @@
+{%- props
+    ## 'user'|'assistant' Who wrote the message.
+    from = 'assistant'
+-%}
+{%- do provide('message.from', from) -%}
+<div
+    data-slot="message"
+    data-from="{{ from }}"
+    {{ attributes.defaults({class: ('group/message flex w-full gap-3 motion-safe:animate-enter ' ~ (from == 'user' ? 'flex-row-reverse' : 'flex-row'))|tailwind_classes}) }}
+>
+    {##- A `Message:Avatar` and a `Message:Content`. -#}
+    {%- block content %}{% endblock -%}
+</div>

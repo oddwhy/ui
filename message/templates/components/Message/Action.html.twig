@@ -1,0 +1,15 @@
+{%- props
+    ## string The accessible name, also shown as a tooltip.
+    label
+-%}
+<twig:Tooltip content="{{ label }}">
+    <button
+        type="button"
+        aria-label="{{ label }}"
+        data-slot="message-action"
+        {{ attributes.defaults({class: 'grid size-7 place-items-center rounded-md text-muted-foreground outline-none transition-[background-color,color,scale] duration-150 hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-90 [&_svg]:size-3.5'|tailwind_classes}) }}
+    >
+        {##- The icon of the action. -#}
+        {%- block content %}{% endblock -%}
+    </button>
+</twig:Tooltip>
