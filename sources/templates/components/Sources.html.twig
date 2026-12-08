@@ -1,0 +1,41 @@
+{%- props
+    ## array The sources, as `{title: string, url: string}`.
+    sources,
+    ## boolean Whether the list is open.
+    open = false
+-%}
+{#- Sources often come from a model: only web links are followed. -#}
+{%- set items = [] -%}
+{%- for source in sources -%}
+    {%- set safe = source.url matches '~^(https?://|/|[#])~i' -%}
+    {%- set items = items|merge([{
+        title: source.title,
+        href: safe ? source.url : '#',
+        host: source.url|split('//')|last|split('/')|first|replace({'www.': ''}),
+        hue: (loop.index0 * 77 + 250) % 360,
+    }]) -%}
+{%- endfor -%}
+<twig:Collapsible open="{{ open }}" {{ ...attributes.defaults({class: 'grid w-full'|tailwind_classes}) }}>
+    <twig:Collapsible:Trigger class="group/trigger flex w-fit items-center gap-2 rounded-full border border-border bg-card py-1 ps-1 pe-2.5 text-xs font-medium outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50">
+        <span class="flex -space-x-1.5">
+            {% for item in items|slice(0, 4) %}
+                <span class="grid size-5 place-items-center rounded-md border-2 border-card text-[0.625rem] font-semibold uppercase" style="background: oklch(0.92 0.05 {{ item.hue }}); color: oklch(0.38 0.1 {{ item.hue }})">{{ item.host|first }}</span>
+            {% endfor %}
+        </span>
+        Used {{ items|length }} {{ items|length == 1 ? 'source' : 'sources' }}
+        <twig:ux:icon name="lucide:chevron-down" class="size-3.5 text-muted-foreground transition-transform duration-200 ease-cue group-data-[state=open]/trigger:rotate-180" />
+    </twig:Collapsible:Trigger>
+    <twig:Collapsible:Content class="grid gap-1 pt-2 sm:grid-cols-2">
+        {% for item in items %}
+            <a href="{{ item.href }}" target="_blank" rel="noopener noreferrer" class="group/source flex items-center gap-2.5 rounded-lg border border-border bg-card p-2 text-sm outline-none transition-colors hover:bg-muted/60 focus-visible:ring-3 focus-visible:ring-ring/50">
+                <span class="font-mono text-[0.6875rem] text-muted-foreground tabular-nums">{{ loop.index }}</span>
+                <span class="grid size-5 shrink-0 place-items-center rounded-md text-[0.625rem] font-semibold uppercase" style="background: oklch(0.92 0.05 {{ item.hue }}); color: oklch(0.38 0.1 {{ item.hue }})">{{ item.host|first }}</span>
+                <span class="grid min-w-0 flex-1">
+                    <span class="truncate font-medium">{{ item.title }}</span>
+                    <span class="truncate font-mono text-[0.6875rem] text-muted-foreground">{{ item.host }}</span>
+                </span>
+                <twig:ux:icon name="lucide:arrow-up-right" class="size-3.5 shrink-0 text-muted-foreground transition-transform group-hover/source:translate-x-0.5 group-hover/source:-translate-y-0.5" />
+            </a>
+        {% endfor %}
+    </twig:Collapsible:Content>
+</twig:Collapsible>
