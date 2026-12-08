@@ -1,0 +1,60 @@
+{%- props
+    ## string The question asked to the user.
+    title,
+    ## ?string Why the agent asks.
+    description = null,
+    ## ?string The exact command or action, shown verbatim.
+    command = null,
+    ## 'low'|'high' High risk actions must be held to approve.
+    risk = 'low',
+    ## ?string A URL that receives the decision with a POST, in the `decision` field.
+    action = null,
+    ## ?string The CSRF token sent with that POST, in the `_token` field.
+    csrfToken = null,
+    ## ?string `approved` or `denied` to render a past decision.
+    decision = null
+-%}
+{%- set tag = action ? 'form' : 'div' -%}
+{%- set high = risk == 'high' -%}
+<{{ tag }}
+    {% if action %}method="post" action="{{ action }}"{% endif %}
+    data-slot="confirmation"
+    data-risk="{{ risk }}"
+    {% if decision %}data-decision="{{ decision }}"{% endif %}
+    {{ attributes.defaults({class: 'group/confirmation block motion-safe:animate-enter'|tailwind_classes, 'data-controller': 'confirmation'}) }}
+>
+    {% if csrfToken %}<input type="hidden" name="_token" value="{{ csrfToken }}">{% endif %}
+
+    <div class="hidden items-center gap-2 text-sm text-muted-foreground group-data-[decision]/confirmation:flex">
+        <span class="hidden size-4 place-items-center rounded-full bg-signal text-signal-foreground group-data-[decision=approved]/confirmation:grid">
+            <twig:ux:icon name="lucide:check" class="size-2.5" />
+        </span>
+        <span class="hidden size-4 place-items-center rounded-full bg-muted group-data-[decision=denied]/confirmation:grid">
+            <twig:ux:icon name="lucide:x" class="size-2.5" />
+        </span>
+        <span class="hidden text-foreground group-data-[decision=approved]/confirmation:inline">Approved</span>
+        <span class="hidden text-foreground group-data-[decision=denied]/confirmation:inline">Denied</span>
+        {% if command %}<code class="truncate font-mono text-xs">{{ command }}</code>{% endif %}
+    </div>
+
+    <div role="group" aria-label="Permission request" class="grid gap-3 rounded-2xl border bg-card p-4 shadow-raised group-data-[decision]/confirmation:hidden {{ high ? 'border-destructive/30' : 'border-border' }}">
+        <div class="flex gap-3">
+            <span class="grid size-8 shrink-0 place-items-center rounded-lg {{ high ? 'bg-destructive/10 text-destructive' : 'bg-muted' }}">
+                <twig:ux:icon name="{{ high ? 'lucide:shield-alert' : 'lucide:shield-question' }}" class="size-4" />
+            </span>
+            <div class="grid gap-0.5">
+                <p class="text-sm font-medium">{{ title }}</p>
+                {% if description %}<p class="text-sm text-muted-foreground">{{ description }}</p>{% endif %}
+            </div>
+        </div>
+        {% if command %}<pre class="overflow-x-auto rounded-lg border border-border bg-muted/60 px-3 py-2 font-mono text-xs">{{ command }}</pre>{% endif %}
+        <div class="flex justify-end gap-2">
+            <twig:Button variant="ghost" size="sm" type="{{ action ? 'submit' : 'button' }}" name="decision" value="denied" data-action="confirmation#deny">Deny</twig:Button>
+            {% if high %}
+                <twig:HoldToConfirm class="h-7" duration="{{ 1000 }}" type="{{ action ? 'submit' : 'button' }}" name="decision" value="approved" data-action="hold-to-confirm:confirm->confirmation#approve">Hold to allow</twig:HoldToConfirm>
+            {% else %}
+                <twig:Button size="sm" type="{{ action ? 'submit' : 'button' }}" name="decision" value="approved" data-action="confirmation#approve">Allow</twig:Button>
+            {% endif %}
+        </div>
+    </div>
+</{{ tag }}>
