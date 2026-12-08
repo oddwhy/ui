@@ -1,0 +1,30 @@
+{%- props
+    ## array The filters, as `{name: string, label: string, options: array of {value, label}, value?: string}`.
+    filters = [],
+    ## string The current search.
+    query = '',
+    ## ?string The URL of the form. Defaults to the current page.
+    action = null,
+    ## string The placeholder of the search.
+    placeholder = 'Search…'
+-%}
+{%- set active = filters|filter(f => f.value|default)|length + (query ? 1 : 0) -%}
+<form method="get" {% if action %}action="{{ action }}"{% endif %} role="search" data-slot="filter-toolbar" {{ attributes.defaults({class: 'flex w-full flex-wrap items-center gap-2 text-sm'|tailwind_classes, 'data-controller': 'filter-toolbar', 'data-action': 'change->filter-toolbar#submit'}) }}>
+    <label class="flex min-h-9 min-w-44 flex-1 items-center gap-2 rounded-full border border-border bg-card px-3 focus-within:border-foreground">
+        <twig:ux:icon name="lucide:search" class="size-4 text-muted-foreground" />
+        <input type="search" name="q" value="{{ query }}" aria-label="Search" placeholder="{{ placeholder }}" class="w-full min-w-0 border-0 bg-transparent outline-none" data-action="input->filter-toolbar#debounce">
+    </label>
+    {% for filter in filters %}
+        <label class="flex min-h-9 items-center gap-1.5 rounded-full border ps-3 pe-1 {{ filter.value|default ? 'border-foreground' : 'border-border' }} bg-card">
+            <span class="text-muted-foreground">{{ filter.label }}</span>
+            <select name="{{ filter.name }}" class="cursor-pointer border-0 bg-transparent py-1 font-medium outline-none">
+                <option value="">All</option>
+                {% for option in filter.options %}<option value="{{ option.value }}" {{ option.value == filter.value|default('') ? 'selected' }}>{{ option.label }}</option>{% endfor %}
+            </select>
+        </label>
+    {% endfor %}
+    {% if active %}
+        <button type="button" class="min-h-9 rounded-full px-3 text-muted-foreground hover:bg-muted hover:text-foreground" data-action="filter-toolbar#reset">Reset ({{ active }})</button>
+    {% endif %}
+    <noscript><button type="submit" class="rounded-full border border-border px-3 py-1.5">Apply</button></noscript>
+</form>
