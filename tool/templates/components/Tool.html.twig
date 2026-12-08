@@ -1,0 +1,65 @@
+{%- props
+    ## string The name of the tool.
+    name,
+    ## 'pending'|'running'|'success'|'error' The state of the call.
+    status = 'success',
+    ## mixed The arguments of the call. Arrays are printed as JSON.
+    input = null,
+    ## mixed What the tool returned, or the error. Arrays are printed as JSON.
+    output = null,
+    ## ?float Seconds the call took.
+    duration = null,
+    ## string The icon of the tool.
+    icon = 'lucide:wrench',
+    ## ?boolean Whether the details are open. Errors open by default.
+    open = null
+-%}
+{%- set json = constant('JSON_PRETTY_PRINT') b-or constant('JSON_UNESCAPED_SLASHES') -%}
+{%- set isError = status == 'error' -%}
+<twig:Collapsible
+    open="{{ open is null ? isError : open }}"
+    data-status="{{ status }}"
+    {{ ...attributes.defaults({class: 'overflow-hidden rounded-xl border border-border bg-card text-sm data-[status=error]:border-destructive/40'|tailwind_classes}) }}
+>
+    <twig:Collapsible:Trigger class="group/trigger flex w-full items-center gap-2.5 px-3 py-2.5 text-left outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset">
+        <span class="grid size-6 shrink-0 place-items-center rounded-md bg-muted text-muted-foreground">
+            <twig:ux:icon name="{{ icon }}" class="size-3.5" />
+        </span>
+        <span class="truncate font-mono text-[0.8125rem]">
+            {%- if status == 'running' %}<twig:TextShimmer>{{ name }}</twig:TextShimmer>{% else %}{{ name }}{% endif -%}
+        </span>
+        <span class="ms-auto flex items-center gap-2 text-xs text-muted-foreground">
+            {% if duration is not null and status != 'running' %}
+                <span class="font-mono tabular-nums">{{ duration|number_format(1) }}s</span>
+            {% endif %}
+            {% if status == 'running' %}
+                <twig:Spinner size="sm" label="Running" class="text-foreground" />
+            {% elseif status == 'pending' %}
+                <twig:ux:icon name="lucide:circle-dashed" class="size-4" aria-label="Pending" />
+            {% elseif isError %}
+                <twig:ux:icon name="lucide:triangle-alert" class="size-4 text-destructive" aria-label="Failed" />
+            {% else %}
+                <span class="grid size-4 place-items-center rounded-full bg-signal text-signal-foreground" role="img" aria-label="Done">
+                    <twig:ux:icon name="lucide:check" class="size-2.5" />
+                </span>
+            {% endif %}
+            <twig:ux:icon name="lucide:chevron-down" class="size-4 transition-transform duration-200 ease-cue group-data-[state=open]/trigger:rotate-180" />
+        </span>
+    </twig:Collapsible:Trigger>
+    <twig:Collapsible:Content class="grid gap-3 border-t border-border bg-muted/30 p-3">
+        {% if input is not null %}
+            <section class="grid gap-1.5">
+                <h4 class="ou-label">Parameters</h4>
+                <pre class="max-h-48 overflow-auto rounded-lg border border-border bg-background p-3 font-mono text-xs leading-relaxed">{{ input is iterable ? input|json_encode(json) : input }}</pre>
+            </section>
+        {% endif %}
+        {% if output is not null %}
+            <section class="grid gap-1.5">
+                <h4 class="ou-label {{ isError ? 'text-destructive' }}">{{ isError ? 'Error' : 'Result' }}</h4>
+                <pre class="max-h-48 overflow-auto rounded-lg border bg-background p-3 font-mono text-xs leading-relaxed {{ isError ? 'border-destructive/30 text-destructive' : 'border-border' }}">{{ output is iterable ? output|json_encode(json) : output }}</pre>
+            </section>
+        {% endif %}
+        {##- Extra details shown under the parameters and the result. -#}
+        {%- block content %}{% endblock -%}
+    </twig:Collapsible:Content>
+</twig:Collapsible>
