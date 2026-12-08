@@ -1,0 +1,30 @@
+{%- props
+    ## array The articles, as `{title: string, url: string, excerpt?: string, category?: string, date?: string, image?: string}`.
+    posts,
+    ## string The headline.
+    title = 'From the blog'
+-%}
+<section data-slot="blog-grid" {{ attributes.defaults({class: 'w-full px-5 py-14'|tailwind_classes}) }}>
+    <div class="mx-auto grid max-w-5xl gap-8">
+        <h2 class="m-0 text-3xl font-semibold tracking-tight">{{ title }}</h2>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {% for post in posts %}
+                <article class="group/post relative flex flex-col overflow-hidden rounded-panel border border-border bg-card transition-shadow hover:shadow-raised {{ loop.first ? 'lg:col-span-2' }}">
+                    {% if post.image|default %}
+                        <img src="{{ post.image }}" alt="" loading="lazy" class="aspect-video w-full object-cover">
+                    {% else %}
+                        <div class="aspect-video w-full bg-muted"></div>
+                    {% endif %}
+                    <div class="grid gap-2 p-5">
+                        <p class="m-0 flex items-center gap-2 text-xs text-muted-foreground">
+                            {% if post.category|default %}<twig:Badge size="sm">{{ post.category }}</twig:Badge>{% endif %}
+                            {% if post.date|default %}<time datetime="{{ post.date|date('Y-m-d') }}">{{ post.date|date('M j, Y') }}</time>{% endif %}
+                        </p>
+                        <h3 class="m-0 text-lg font-medium"><a href="{{ post.url }}" class="after:absolute after:inset-0 group-hover/post:underline underline-offset-4">{{ post.title }}</a></h3>
+                        {% if post.excerpt|default %}<p class="m-0 text-sm text-muted-foreground">{{ post.excerpt }}</p>{% endif %}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
