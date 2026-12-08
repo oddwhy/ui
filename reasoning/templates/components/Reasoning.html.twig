@@ -8,6 +8,10 @@
     ## ?boolean Whether the trace is open. Follows `streaming` when omitted.
     open = null
 -%}
+{%- set trace -%}
+    {##- The thinking trace, for example a list of paragraphs. -#}
+    {%- block content %}{% endblock -%}
+{%- endset -%}
 {%- set isOpen = open is null ? streaming : open -%}
 {%- do provide('collapsible.open', isOpen) -%}
 <div
@@ -30,8 +34,7 @@
     </twig:Collapsible:Trigger>
     <twig:Collapsible:Content class="pt-2">
         <div data-reasoning-target="trace" class="max-h-48 overflow-y-auto border-s-2 border-dashed border-border py-1 ps-4 text-sm leading-relaxed text-muted-foreground [&>*+*]:mt-2">
-            {##- The thinking trace, for example a list of paragraphs. -#}
-            {%- block content %}{% endblock -%}
+            {{ trace }}
         </div>
     </twig:Collapsible:Content>
 </div>
