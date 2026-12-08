@@ -21,7 +21,7 @@ class Kernel extends BaseKernel
 
         $twigPaths = [];
         foreach (glob($kitDir.'/*/templates', \GLOB_ONLYDIR) ?: [] as $dir) {
-            if (!str_starts_with($dir, $this->getProjectDir())) {
+            if (basename(dirname($dir)) !== $site) {
                 $twigPaths[$dir] = null;
             }
         }
@@ -29,7 +29,7 @@ class Kernel extends BaseKernel
         $controllerPaths = ['%kernel.project_dir%/assets/controllers'];
         $assetPaths = [];
         foreach (glob($kitDir.'/*/assets/controllers', \GLOB_ONLYDIR) ?: [] as $dir) {
-            if (!str_starts_with($dir, $this->getProjectDir())) {
+            if (basename(dirname($dir, 2)) !== $site) {
                 $controllerPaths[] = $dir;
                 $assetPaths[$dir] = 'kit/'.basename(\dirname($dir, 2));
             }
