@@ -1,0 +1,33 @@
+{%- props
+    ## array The output lines. Lines that start with `$ ` are prompts.
+    lines,
+    ## string The title of the window.
+    title = 'Terminal',
+    ## boolean Whether the command still runs.
+    streaming = false
+-%}
+<div data-slot="terminal" {{ attributes.defaults({class: 'overflow-hidden rounded-xl bg-[oklch(0.16_0.005_80)] text-[oklch(0.85_0_0)] shadow-raised ring-1 ring-black/20'|tailwind_classes, 'data-controller': 'terminal'}) }}>
+    <div class="flex items-center gap-1.5 border-b border-white/10 px-3 py-2">
+        <span class="size-2.5 rounded-full bg-white/15"></span>
+        <span class="size-2.5 rounded-full bg-white/15"></span>
+        <span class="size-2.5 rounded-full bg-white/15"></span>
+        <span class="ms-2 font-mono text-[0.6875rem] text-white/50">{{ title }}</span>
+        {% if streaming %}<span class="ms-auto size-1.5 animate-pulse rounded-full bg-[oklch(0.9_0.18_127)]" role="img" aria-label="Running"></span>{% endif %}
+    </div>
+    <div role="log" aria-live="polite" class="max-h-64 overflow-y-auto p-3 font-mono text-xs leading-relaxed" data-terminal-target="body">
+        {%- for line in lines -%}
+            {%- set tone = '' -%}
+            {%- if line starts with '$ ' -%}
+                {%- set tone = 'text-[oklch(0.9_0.18_127)]' -%}
+            {%- elseif line matches '/^(✓|✔|done|ok)/iu' -%}
+                {%- set tone = 'text-[oklch(0.78_0.15_150)]' -%}
+            {%- elseif line matches '/^(✗|✘|error|fail)/iu' -%}
+                {%- set tone = 'text-[oklch(0.72_0.18_25)]' -%}
+            {%- elseif line matches '/^(warn|!)/i' -%}
+                {%- set tone = 'text-[oklch(0.82_0.14_80)]' -%}
+            {%- endif -%}
+            <div class="whitespace-pre-wrap {{ tone }}">{{ line ?: ' ' }}</div>
+        {%- endfor -%}
+        {% if streaming %}<span aria-hidden="true" class="inline-block h-3.5 w-1.5 bg-[oklch(0.9_0.18_127)] motion-safe:animate-caret"></span>{% endif %}
+    </div>
+</div>
