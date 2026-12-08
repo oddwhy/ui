@@ -1,0 +1,27 @@
+{%- props
+    ## string The headline.
+    title = 'One email a month',
+    ## string The text under it.
+    description = 'What changed, and why. Unsubscribe in one click.',
+    ## ?string The URL of the form.
+    action = null,
+    ## ?string The CSRF token, sent in `_token`.
+    csrfToken = null,
+    ## boolean Whether the subscription already succeeded.
+    subscribed = false
+-%}
+<section data-slot="newsletter-signup" {{ attributes.defaults({class: 'w-full px-5 py-12'|tailwind_classes}) }}>
+    <div class="mx-auto grid max-w-md justify-items-center gap-4 text-center">
+        <h2 class="m-0 text-2xl font-medium tracking-tight">{{ title }}</h2>
+        <p class="m-0 text-sm text-muted-foreground">{{ description }}</p>
+        {% if subscribed %}
+            <twig:Alert tone="success" title="You are subscribed" class="text-start">Check your inbox to confirm.</twig:Alert>
+        {% else %}
+            <form method="post" {% if action %}action="{{ action }}"{% endif %} class="flex w-full flex-wrap gap-2">
+                <input type="email" name="email" required aria-label="Email" placeholder="you@company.com" class="min-h-11 min-w-52 flex-1 rounded-control border border-input bg-card px-4 text-sm outline-none focus:border-foreground">
+                {% if csrfToken %}<input type="hidden" name="_token" value="{{ csrfToken }}">{% endif %}
+                <twig:Button type="submit">Subscribe</twig:Button>
+            </form>
+        {% endif %}
+    </div>
+</section>
