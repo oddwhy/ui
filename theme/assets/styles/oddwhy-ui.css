@@ -9,7 +9,7 @@
     --card-foreground: #282a30;
     --popover: #ffffff;
     --popover-foreground: #282a30;
-    --primary: #5e6ad2;
+    --primary: #095eff;
     --primary-foreground: #ffffff;
     --secondary: #f1f0f2;
     --secondary-foreground: #282a30;
@@ -20,11 +20,11 @@
     --destructive: oklch(0.577 0.215 27);
     --success: oklch(0.56 0.14 150);
     --warning: oklch(0.66 0.15 65);
-    --signal: #5e6ad2;
+    --signal: #095eff;
     --signal-foreground: #ffffff;
     --border: #e9e8ea;
     --input: #dcdbdd;
-    --ring: #7170ff;
+    --ring: #0084ff;
     --radius: 0.5rem;
     --shade: rgb(0 0 0 / 0.07);
 }
@@ -36,7 +36,7 @@
     --card-foreground: #f7f8f8;
     --popover: #141516;
     --popover-foreground: #f7f8f8;
-    --primary: #5e6ad2;
+    --primary: #095eff;
     --primary-foreground: #ffffff;
     --secondary: #1c1c1f;
     --secondary-foreground: #f7f8f8;
@@ -47,11 +47,11 @@
     --destructive: oklch(0.7 0.19 22);
     --success: oklch(0.74 0.15 150);
     --warning: oklch(0.8 0.14 80);
-    --signal: #7170ff;
+    --signal: #0084ff;
     --signal-foreground: #ffffff;
     --border: #23252a;
     --input: #34343a;
-    --ring: #7170ff;
+    --ring: #0084ff;
     --shade: rgb(0 0 0 / 0.5);
 }
 
