@@ -1,0 +1,25 @@
+{%- props
+    ## array The reactions, as `{emoji: string, count: int, mine?: boolean}`.
+    reactions = [],
+    ## array The emojis offered by the picker.
+    choices = ['👍', '❤️', '🎉', '😄', '👀', '🚀']
+-%}
+{%- set chip = 'inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-card px-2.5 text-sm tabular-nums transition-[background-color,border-color,scale] hover:border-input active:scale-90 aria-pressed:border-signal/40 aria-pressed:bg-signal/10' -%}
+<div data-slot="reactions" {{ attributes.defaults({class: 'flex flex-wrap items-center gap-1.5'|tailwind_classes, 'data-controller': 'reactions'}) }}>
+    <span class="contents" data-reactions-target="list">
+        {% for reaction in reactions %}
+            <button type="button" class="{{ chip }}" aria-pressed="{{ reaction.mine|default(false) ? 'true' : 'false' }}" data-emoji="{{ reaction.emoji }}" data-action="reactions#toggle">
+                <span>{{ reaction.emoji }}</span><span data-count>{{ reaction.count }}</span>
+            </button>
+        {% endfor %}
+    </span>
+    <button type="button" aria-label="Add a reaction" aria-haspopup="true" class="grid size-8 place-items-center rounded-full border border-dashed border-input text-muted-foreground hover:text-foreground" data-reactions-target="add">
+        <twig:ux:icon name="lucide:smile-plus" class="size-4" />
+    </button>
+    <div popover="auto" class="fixed inset-auto m-0 flex-wrap gap-0.5 rounded-full border border-border bg-popover p-1 shadow-overlay open:flex" data-reactions-target="picker" data-action="toggle->reactions#toggled">
+        {% for emoji in choices %}
+            <button type="button" aria-label="React with {{ emoji }}" class="grid size-9 place-items-center rounded-full text-lg transition-transform hover:scale-125 hover:bg-muted" data-action="reactions#pick" data-reactions-emoji-param="{{ emoji }}">{{ emoji }}</button>
+        {% endfor %}
+    </div>
+    <template data-reactions-target="chip"><button type="button" class="{{ chip }}" aria-pressed="false" data-action="reactions#toggle"><span></span><span data-count>0</span></button></template>
+</div>
