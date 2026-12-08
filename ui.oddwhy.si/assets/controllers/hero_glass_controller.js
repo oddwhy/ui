@@ -2,11 +2,12 @@
 import { Controller } from '@hotwired/stimulus';
 
 /**
- * Gives the glass of the landing page the backdrop of the current theme, and a place that fits the screen:
- * beside the text on a wide screen, large behind it on a small one.
+ * The canvas of the landing page is taller than the hero, so that its gradient goes on under the next
+ * section without an edge. This draws the backdrop and sets the view so that the hero looks as if the
+ * canvas had its size, and places the object: beside the text on a wide screen, large behind it on a small one.
  */
 export default class extends Controller {
-    static targets = ['glass'];
+    static targets = ['hero', 'glass'];
 
     static values = {
         light: String,
@@ -14,10 +15,11 @@ export default class extends Controller {
     };
 
     connect() {
+        this.drawings = new Map();
         this.themeObserver = new MutationObserver(this.update);
         this.themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
         this.sizeObserver = new ResizeObserver(this.update);
-        this.sizeObserver.observe(this.element);
+        this.sizeObserver.observe(this.heroTarget);
         // Never leave the glass hidden if it was ready before this controller.
         this.timeout = setTimeout(() => this.ready(), 4000);
     }
@@ -26,24 +28,40 @@ export default class extends Controller {
         this.themeObserver.disconnect();
         this.sizeObserver.disconnect();
         clearTimeout(this.timeout);
+        URL.revokeObjectURL(this.backdrop);
+        this.backdrop = this.key = null;
     }
 
     ready() {
         this.element.classList.add('is-ready');
     }
 
-    update = () => {
-        const aspect = this.element.clientWidth / this.element.clientHeight;
-        const wide = this.element.clientWidth >= 768;
-        // Height seen at the distance of the object, in scene units. The renderer widens the view
-        // of a canvas that is taller than wide.
-        const height = 8 * Math.tan((55 * Math.PI) / 360) * (aspect < 1 ? (1 + 0.25 * (1 - aspect)) / aspect : 1);
+    update = async () => {
+        const width = this.heroTarget.clientWidth;
+        const heroHeight = this.heroTarget.clientHeight;
+        const canvasHeight = this.glassTarget.clientHeight;
+        const aspect = width / heroHeight;
+        const wide = width >= 768;
+        // The renderer widens the view of a canvas that is taller than wide.
+        const widening = (ratio) => (ratio < 1 ? (1 + 0.25 * (1 - ratio)) / ratio : 1);
+        // Half of the height of the hero seen from one unit away, with 55° of view.
+        const half = Math.tan((55 * Math.PI) / 360) * widening(aspect);
+        // Height of the hero at the distance of the object, in scene units.
+        const height = 8 * half;
         const round = (value) => Math.round(value * 100) / 100;
         // On a small screen the object is a little wider than the screen.
         const scale = wide ? 3 : round(height * aspect * 1.05);
+
+        const dark = document.documentElement.classList.contains('dark');
+        const backgroundImage = await this.#draw(dark ? this.darkValue : this.lightValue, width, heroHeight, canvasHeight);
+        if (!backgroundImage) {
+            return;
+        }
+
         const options = JSON.stringify({
             ...JSON.parse(this.glassTarget.dataset.glassObjectOptionsValue),
-            backgroundImage: document.documentElement.classList.contains('dark') ? this.darkValue : this.lightValue,
+            backgroundImage,
+            fov: round((360 / Math.PI) * Math.atan((half * canvasHeight) / heroHeight / widening(width / canvasHeight))),
             scale,
             xOffset: wide ? round(Math.max(0, Math.min(1.8, (height * aspect) / 2 - scale / 2 - 0.25))) : 0,
             // The renderer lifts the object by 0.3: on a small screen it goes down, behind the headline.
@@ -54,4 +72,34 @@ export default class extends Controller {
             this.glassTarget.dataset.glassObjectOptionsValue = options;
         }
     };
+
+    /**
+     * Frames the drawing of 1600×1000 as CSS "cover" does in the hero, and shows more of it above and below.
+     * Returns null when a later call replaced this one.
+     */
+    async #draw(url, width, heroHeight, canvasHeight) {
+        const key = [url, width, heroHeight, canvasHeight].join(' ');
+        if (key === this.key) {
+            return this.backdrop;
+        }
+        this.wanted = key;
+
+        if (!this.drawings.has(url)) {
+            this.drawings.set(url, await (await fetch(url)).text());
+        }
+        if (this.wanted !== key) {
+            return null;
+        }
+
+        const unit = Math.max(width / 1600, heroHeight / 1000);
+        const viewBox = [(1600 - width / unit) / 2, 500 - canvasHeight / unit / 2, width / unit, canvasHeight / unit];
+        const size = Math.min(1, 1600 / width);
+        const svg = this.drawings.get(url).replace(/<svg[^>]*>/, `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(width * size)}" height="${Math.round(canvasHeight * size)}" viewBox="${viewBox.join(' ')}">`);
+
+        URL.revokeObjectURL(this.backdrop);
+        this.key = key;
+        this.backdrop = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+
+        return this.backdrop;
+    }
 }

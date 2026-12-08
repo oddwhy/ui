@@ -14,20 +14,25 @@
     {% set gradient = 'bg-cover bg-center bg-[image:var(--hero-light)] dark:bg-[image:var(--hero-dark)]' %}
     {% set arrow = 'size-12 rounded-full px-0' %}
 
-    <div class="relative isolate overflow-hidden" style="--hero-height: max(100svh, 40rem); --hero-light: url('{{ asset('images/hero-light.svg') }}'); --hero-dark: url('{{ asset('images/hero-dark.svg') }}')">
-        <section
-            class="relative isolate flex h-(--hero-height) flex-col justify-end overflow-hidden [&_canvas]:opacity-0 [&_canvas]:transition-opacity [&_canvas]:duration-700 [&.is-ready_canvas]:opacity-100 {{ gradient }}"
-            data-controller="hero-glass"
-            data-hero-glass-light-value="{{ asset('images/hero-light.svg') }}"
-            data-hero-glass-dark-value="{{ asset('images/hero-dark.svg') }}"
-            data-action="glass-object:load->hero-glass#ready"
-        >
+    <div
+        class="relative isolate overflow-hidden [&_canvas]:opacity-0 [&_canvas]:transition-opacity [&_canvas]:duration-700 [&.is-ready_canvas]:opacity-100"
+        style="--hero-height: max(100svh, 40rem); --hero-light: url('{{ asset('images/hero-light.svg') }}'); --hero-dark: url('{{ asset('images/hero-dark.svg') }}')"
+        data-controller="hero-glass"
+        data-hero-glass-light-value="{{ asset('images/hero-light.svg') }}"
+        data-hero-glass-dark-value="{{ asset('images/hero-dark.svg') }}"
+        data-action="glass-object:load->hero-glass#ready"
+    >
+        {# The gradient while the canvas loads, or without WebGL. #}
+        <div aria-hidden="true" class="absolute inset-x-0 top-0 -z-20 h-(--hero-height) {{ gradient }}"></div>
+
+        {# The canvas draws the gradient of the hero, and goes on under the next section. It reaches as far
+           above the page as below the hero, so that the object stays at the center of the hero. #}
+        <div class="absolute inset-x-0 top-[calc(var(--hero-height)*-0.5)] -z-10 h-[calc(var(--hero-height)*2)]" style="mask-image: linear-gradient(to bottom, black 75%, transparent)">
             <twig:GlassObject
-                class="absolute inset-0 -z-10 h-full [&_p]:hidden"
+                class="absolute inset-0 h-full [&_p]:hidden"
                 data-hero-glass-target="glass"
                 label="The Oddwhy mark in glass"
                 src="{{ asset('images/oddwhy-icon-white.svg') }}"
-                backgroundImage="{{ asset('images/hero-light.svg') }}"
                 scale="{{ 3 }}"
                 autoRotate="{{ false }}"
                 ior="{{ 2.2 }}"
@@ -47,7 +52,9 @@
                 fov="{{ 55 }}"
                 cameraDistance="{{ 4 }}"
             />
+        </div>
 
+        <section class="pointer-events-none flex h-(--hero-height) flex-col justify-end" data-hero-glass-target="hero">
             <div class="pointer-events-none {{ container }} pt-32 pb-12 md:pb-20">
                 <p class="mb-4 font-mono text-xs uppercase tracking-wider opacity-70">Oddwhy UI for Symfony UX</p>
                 <h1 class="{{ title }} mb-6 max-w-[14ch] text-[clamp(2.75rem,min(8vw,11svh),6.75rem)] leading-[0.95]">Agent interfaces, written in Twig.</h1>
