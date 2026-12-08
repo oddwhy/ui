@@ -1,0 +1,34 @@
+{%- props
+    ## string The label of the field.
+    label = 'Color',
+    ## string The color, as `#RRGGBB`.
+    value = '#2F6BFF',
+    ## ?string The name sent with the form.
+    name = null,
+    ## array Colors offered as swatches.
+    swatches = ['#2F6BFF', '#7747FF', '#0DB879', '#F3AD20', '#F15F55', '#ED4E9D', '#17181C']
+-%}
+<div data-slot="color-picker" data-color-picker-color-value="{{ value }}" {{ attributes.defaults({class: 'inline-grid gap-2'|tailwind_classes, 'data-controller': 'color-picker'}) }}>
+    <span class="text-sm font-medium">{{ label }}</span>
+    {% if name %}<input type="hidden" name="{{ name }}" value="{{ value }}" data-color-picker-target="input">{% endif %}
+    <button type="button" aria-haspopup="dialog" aria-expanded="false" class="flex min-h-11 items-center gap-2.5 rounded-control border border-border bg-card ps-1.5 pe-3.5 text-sm hover:border-input hover:bg-muted" data-color-picker-target="trigger">
+        <span class="size-8 rounded-[13px] border border-black/10" style="background: {{ value }}" data-color-picker-target="preview"></span>
+        <span class="font-mono tabular-nums" data-color-picker-target="code">{{ value|upper }}</span>
+    </button>
+    <div popover="auto" role="dialog" aria-label="{{ label }}" class="fixed inset-auto m-0 rounded-panel border border-border bg-popover p-3 text-popover-foreground shadow-overlay opacity-0 transition-[opacity,overlay,display] transition-discrete duration-150 open:opacity-100 starting:open:opacity-0" data-color-picker-target="panel" data-action="toggle->color-picker#toggled">
+        <div class="grid w-64 gap-3">
+            <div class="relative h-40 cursor-crosshair touch-none rounded-2xl" tabindex="0" role="slider" aria-label="Saturation and brightness" aria-valuetext="" data-color-picker-target="area" data-action="pointerdown->color-picker#start pointermove->color-picker#drag keydown->color-picker#keys">
+                <span class="pointer-events-none absolute inset-0 rounded-2xl bg-linear-to-r from-white to-transparent"></span>
+                <span class="pointer-events-none absolute inset-0 rounded-2xl bg-linear-to-t from-black to-transparent"></span>
+                <span class="pointer-events-none absolute size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-raised" data-color-picker-target="thumb"></span>
+            </div>
+            <input type="range" min="0" max="359" aria-label="Hue" class="h-3 w-full cursor-pointer appearance-none rounded-full bg-[linear-gradient(to_right,red,yellow,lime,cyan,blue,magenta,red)] [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-transparent [&::-webkit-slider-thumb]:shadow-raised" data-color-picker-target="hue" data-action="input->color-picker#turn">
+            <input type="text" aria-label="Hex value" spellcheck="false" class="min-h-9 w-full rounded-[13px] border border-border bg-card px-3 font-mono text-sm uppercase outline-none focus:border-foreground" data-color-picker-target="hex" data-action="change->color-picker#type">
+            <div class="flex flex-wrap gap-1.5">
+                {% for swatch in swatches %}
+                    <button type="button" aria-label="Use {{ swatch }}" class="size-7 rounded-full border border-black/10 transition-transform hover:scale-110" style="background: {{ swatch }}" data-action="color-picker#swatch" data-color-picker-hex-param="{{ swatch }}"></button>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
