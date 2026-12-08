@@ -1,0 +1,49 @@
+{%- props
+    ## string The label of the slider.
+    label,
+    ## array The values to count, for example every price.
+    data,
+    ## ?float The lowest value kept. Defaults to the lowest of the data.
+    start = null,
+    ## ?float The highest value kept. Defaults to the highest of the data.
+    end = null,
+    ## float The step between two values.
+    step = 1,
+    ## int The number of bars.
+    bins = 32,
+    ## ?string Sends `name[min]` and `name[max]` with the form.
+    name = null,
+    ## string Text before the numbers.
+    prefix = '',
+    ## string Text after the numbers.
+    suffix = ''
+-%}
+{%- set low = min(data) -%}
+{%- set high = max(data) -%}
+{%- set span = high > low ? high - low : 1 -%}
+{%- set from = start ?? low -%}
+{%- set to = end ?? high -%}
+{%- set counts = [] -%}
+{%- for i in 0..(bins - 1) -%}
+    {%- set bottom = low + i * span / bins -%}
+    {%- set top = low + (i + 1) * span / bins -%}
+    {%- set counts = counts|merge([data|filter(v => v >= bottom and (v < top or (i == bins - 1 and v <= high)))|length]) -%}
+{%- endfor -%}
+{%- set tallest = max(1, max(counts)) -%}
+<div data-slot="range-histogram-slider" data-range-histogram-slider-prefix-value="{{ prefix }}" data-range-histogram-slider-suffix-value="{{ suffix }}" {{ attributes.defaults({class: 'grid w-full min-w-0 gap-3 text-sm select-none'|tailwind_classes, 'data-controller': 'range-histogram-slider'}) }}>
+    <div class="flex items-baseline justify-between gap-4">
+        <span class="font-medium">{{ label }}</span>
+        <output class="text-muted-foreground tabular-nums" data-range-histogram-slider-target="output">{{ prefix }}{{ from }}{{ suffix }} – {{ prefix }}{{ to }}{{ suffix }}</output>
+    </div>
+    <div aria-hidden="true" class="mx-[11px] flex h-[76px] items-end gap-0.5">
+        {% for count in counts %}
+            <span class="min-h-0.5 flex-1 rounded-t-[3px] bg-input transition-colors data-[in]:bg-foreground" style="height: {{ count / tallest * 100 }}%" data-range-histogram-slider-target="bar" data-from="{{ low + loop.index0 * span / bins }}" {% if low + loop.index0 * span / bins >= from and low + loop.index * span / bins <= to + 0.0001 %}data-in{% endif %}></span>
+        {% endfor %}
+    </div>
+    <div class="relative -mt-3 h-6">
+        <span aria-hidden="true" class="absolute inset-x-[11px] top-1/2 h-1 -translate-y-1/2 rounded-full bg-input"></span>
+        {% for key, current in {min: from, max: to} %}
+            <input type="range" min="{{ low }}" max="{{ high }}" step="{{ step }}" value="{{ current }}" aria-label="{{ key == 'min' ? 'Lowest' : 'Highest' }} {{ label }}" {% if name %}name="{{ name }}[{{ key }}]"{% endif %} class="pointer-events-none absolute inset-0 m-0 w-full appearance-none bg-transparent [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:size-[22px] [&::-moz-range-thumb]:rounded-full [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:size-[22px] [&::-webkit-slider-thumb]:cursor-grab [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-border [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow-raised" data-range-histogram-slider-target="{{ key }}" data-action="input->range-histogram-slider#update">
+        {% endfor %}
+    </div>
+</div>
