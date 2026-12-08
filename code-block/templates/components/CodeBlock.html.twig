@@ -23,9 +23,13 @@
     </div>
     <pre class="overflow-x-auto py-2.5 font-mono text-xs leading-6 group-data-[wrap]/code:whitespace-pre-wrap"><code>
         {%- for line in code|trim("\n", 'right')|split("\n") -%}
+            {#- No white space between the tags: the <pre> would show it. -#}
             <span class="block pe-4 {{ loop.index in highlight ? 'bg-signal/15 shadow-[inset_2px_0_0_var(--signal)]' }}">
-                {%- if lineNumbers %}<span class="inline-block w-10 pe-3 text-right text-muted-foreground/60 select-none">{{ loop.index }}</span>{% endif -%}
+                {%- if lineNumbers -%}
+                    <span class="inline-block w-10 pe-3 text-right text-muted-foreground/60 select-none">{{ loop.index }}</span>
+                {%- endif -%}
                 <span class="{{ lineNumbers ? '' : 'ps-4' }}">{{ line ?: ' ' }}</span>
+            {#- -#}
             </span>
         {%- endfor -%}
     </code></pre>
