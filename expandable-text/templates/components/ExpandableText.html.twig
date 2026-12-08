@@ -1,0 +1,15 @@
+{%- props
+    ## int Lines shown before the text is cut.
+    lines = 3,
+    ## string The label of the button that opens the text.
+    moreLabel = 'Read more',
+    ## string The label of the button that closes it.
+    lessLabel = 'Show less'
+-%}
+<div data-slot="expandable-text" data-expandable-text-more-value="{{ moreLabel }}" data-expandable-text-less-value="{{ lessLabel }}" {{ attributes.defaults({class: 'grid w-full justify-items-start gap-1 text-sm'|tailwind_classes, 'data-controller': 'expandable-text'}) }}>
+    <div class="line-clamp-(--lines) leading-relaxed" style="--lines: {{ lines }}" data-expandable-text-target="text">
+        {##- The long text. -#}
+        {%- block content %}{% endblock -%}
+    </div>
+    <button type="button" aria-expanded="false" class="font-medium underline-offset-4 hover:underline" data-expandable-text-target="button" data-action="expandable-text#toggle">{{ moreLabel }}</button>
+</div>
