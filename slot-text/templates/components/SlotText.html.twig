@@ -1,0 +1,5 @@
+{%- props
+    ## string The text.
+    text
+-%}
+<span data-slot="slot-text" data-slot-text-text-value="{{ text }}" {{ attributes.defaults({class: 'inline-block whitespace-pre tabular-nums'|tailwind_classes, 'data-controller': 'slot-text', 'aria-label': text}) }}>{{ text }}</span>
