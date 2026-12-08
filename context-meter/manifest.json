@@ -1,0 +1,17 @@
+{
+    "$schema": "../ui.oddwhy.si/vendor/symfony/ux-toolkit/schema-kit-recipe-v1.json",
+    "type": "component",
+    "name": "Context Meter",
+    "copy-files": {
+        "templates/components/": "%COMPONENTS_DIR%/"
+    },
+    "dependencies": {
+        "recipe": [
+            "hover-card",
+            "theme"
+        ],
+        "composer": [
+            "symfony/ux-twig-component:^3.5"
+        ]
+    }
+}
