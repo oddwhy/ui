@@ -1,0 +1,19 @@
+<div class="flex gap-8 items-start">
+    <div class="flex-1 min-w-0 Wysiwyg">
+        {% if markdown_url|default(null) %}
+            <a href="{{ markdown_url }}" data-turbo="false" class="float-right ml-4 mt-1 inline-flex items-center gap-2 text-sm text-body-text/80 no-underline hover:underline underline-offset-4 shrink-0" title="View this page as Markdown (useful for LLMs)">
+                <twig:ux:icon name="material-symbols:markdown-outline" class="size-6" />
+                <span>View as Markdown</span>
+            </a>
+        {% endif %}
+
+        {{ html|raw }}
+    </div>
+
+    {% if toc_items %}
+        <nav data-controller="toolkit-recipe-toc" class="hidden xl:block w-52 shrink-0 sticky top-4 max-h-[calc(100vh-2rem)] overflow-y-auto text-sm" aria-label="On this page">
+            <strong class="font-semibold px-2 mb-2 block">On this page</strong>
+            {{ include('toolkit/_toc_list.html.twig', {spy: true}) }}
+        </nav>
+    {% endif %}
+</div>

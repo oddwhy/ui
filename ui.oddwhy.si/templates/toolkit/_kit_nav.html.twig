@@ -1,0 +1,38 @@
+{% set route = app.current_route %}
+{% set params = app.current_route_parameters %}
+{% set item_class = 'rounded transition-colors duration-100 ease-in-out hover:bg-surface [&.active]:bg-surface' %}
+
+<div class="px-2 font-semibold">Kit</div>
+<ul class="list-unstyled mb-4 space-y-[.1rem]">
+    <li class="{{ item_class }} {{ route == 'app_kit' ? 'active' }}">
+        <a class="block px-2 py-[.1rem] text-[.9rem]" href="{{ path('app_kit', {kitId: kit_id}) }}">Getting started</a>
+    </li>
+    {% if blocks is not empty %}
+        <li class="{{ item_class }} {{ route in ['app_blocks', 'app_block'] ? 'active' }}">
+            <a class="block px-2 py-[.1rem] text-[.9rem]" href="{{ path('app_blocks', {kitId: kit_id}) }}">Blocks</a>
+        </li>
+    {% endif %}
+    <li class="{{ item_class }} {{ route in ['app_components', 'app_component'] ? 'active' }}">
+        <a class="block px-2 py-[.1rem] text-[.9rem]" href="{{ path('app_components', {kitId: kit_id}) }}">Components</a>
+    </li>
+</ul>
+
+{% if blocks is not empty %}
+    <div class="px-2 font-semibold">Blocks</div>
+    <ul class="list-unstyled mb-4 space-y-[.1rem]">
+        {% for block in blocks %}
+            <li class="{{ item_class }} {{ route == 'app_block' and params.blockName == block.name ? 'active' }}">
+                <a class="block px-2 py-0.5 text-[.9rem]" href="{{ path('app_block', {kitId: kit_id, blockName: block.name}) }}">{{ block.manifest.name }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+<div class="px-2 font-semibold">Components</div>
+<ul class="list-unstyled mb-4 space-y-[.1rem]">
+    {% for item in components %}
+        <li class="{{ item_class }} {{ route == 'app_component' and params.componentName == item.name ? 'active' }}">
+            <a class="block px-2 py-0.5 text-[.9rem]" href="{{ path('app_component', {kitId: kit_id, componentName: item.name}) }}">{{ item.manifest.name }}</a>
+        </li>
+    {% endfor %}
+</ul>

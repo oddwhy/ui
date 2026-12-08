@@ -1,0 +1,16 @@
+{% extends 'toolkit/kit_page.html.twig' %}
+
+{% block title %}Block {{ block.manifest.name }} - {{ kit.manifest.name }} Kit{% endblock %}
+{% block description %}{{ block.description }}{% endblock %}
+
+{% block kit_toolbar %}{{ include('toolkit/_toc_popover.html.twig') }}{% endblock %}
+
+{% block kit_main %}
+    {{ include('toolkit/_kit_breadcrumb.html.twig', {trail: [
+        {label: kit.manifest.name, href: path('app_kit', {kitId: kit_id})},
+        {label: 'Blocks', href: path('app_blocks', {kitId: kit_id})},
+        {label: block.manifest.name},
+    ]}) }}
+
+    {{ include('toolkit/_doc.html.twig') }}
+{% endblock %}

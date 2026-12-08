@@ -1,0 +1,27 @@
+{% extends 'toolkit/kit_page.html.twig' %}
+
+{% block title %}Blocks - {{ kit.manifest.name }} Kit{% endblock %}
+
+{% block kit_main %}
+    {{ include('toolkit/_kit_breadcrumb.html.twig', {trail: [
+        {label: kit.manifest.name, href: path('app_kit', {kitId: kit_id})},
+        {label: 'Blocks'},
+    ]}) }}
+
+    <div class="Wysiwyg">
+        <h1>Blocks</h1>
+        <p>Ready-to-use, copy-paste page sections built from the kit's components.</p>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+        {% for block in blocks %}
+            {{ include('toolkit/_kit_card.html.twig', {
+                href: path('app_block', {kitId: kit_id, blockName: block.name}),
+                title: block.manifest.name,
+                description: block.description,
+            }) }}
+        {% else %}
+            <p>This kit has no blocks yet.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

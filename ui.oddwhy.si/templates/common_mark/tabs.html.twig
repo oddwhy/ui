@@ -1,0 +1,15 @@
+<div data-controller="site-tabs">
+    <div role="tablist" class="mb-4 flex w-full border-b border-border">
+        {% for tab in tabs %}
+            <button
+                type="button" role="tab" id="tab-{{ tab.id }}" aria-controls="panel-{{ tab.id }}"
+                aria-selected="{{ tab.id == active_tab_id ? 'true' : 'false' }}"
+                class="-mb-px cursor-pointer border-b-[3px] border-transparent px-4 text-[.9rem] leading-[2] text-body-text/70 hover:text-body-text aria-selected:border-muted aria-selected:text-body-text"
+                data-site-tabs-target="tab" data-action="site-tabs#select keydown.left->site-tabs#previous keydown.right->site-tabs#next"
+            >{{ tab.title }}</button>
+        {% endfor %}
+    </div>
+    {% for tab in tabs %}
+        <div role="tabpanel" id="panel-{{ tab.id }}" aria-labelledby="tab-{{ tab.id }}" data-site-tabs-target="panel" {{ tab.id != active_tab_id ? 'hidden' }}>{{ tab.content|raw }}</div>
+    {% endfor %}
+</div>

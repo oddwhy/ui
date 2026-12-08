@@ -1,0 +1,28 @@
+{%- props variant = 'note' -%}
+{%- set style = html_cva(
+    base: 'flex gap-2 rounded-md p-2.5 my-1',
+    variants: {
+        variant: {
+            note: 'border-sky-500 bg-sky-50 text-sky-900 dark:bg-sky-950 dark:text-sky-300',
+            tip: 'border-green-500 bg-green-50 text-green-900 dark:bg-green-950 dark:text-green-300',
+            important: 'border-purple-500 bg-purple-50 text-purple-900 dark:bg-purple-950 dark:text-purple-300',
+            warning: 'border-amber-500 bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-300',
+            caution: 'border-red-500 bg-red-50 text-red-900 dark:bg-red-950 dark:text-red-300',
+        },
+    },
+) -%}
+{%- set icons = {note: 'lucide:info', tip: 'lucide:lightbulb', important: 'lucide:message-square-warning', warning: 'lucide:triangle-alert', caution: 'lucide:octagon-alert'} -%}
+{%- set labels = {note: 'Note', tip: 'Tip', important: 'Important', warning: 'Warning', caution: 'Caution'} -%}
+
+<div
+    class="{{ style.apply({variant: variant}, attributes.render('class'))|tailwind_merge }}"
+    {{ attributes.defaults({}).without('class') }}
+>
+    <twig:ux:icon name="{{ icons[variant] }}" class="size-5 shrink-0 mt-0.5" />
+    <div class="flex-1">
+        <span class="font-semibold">{{ labels[variant] }}</span>
+        <div class="mt-1 [&_p]:my-3 [&>:first-child]:mt-0 [&>:last-child]:mb-0">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</div>
