@@ -1,0 +1,30 @@
+{%- props
+    ## array The segments, as `{value: string, label: string, icon?: string}`.
+    options,
+    ## ?string The selected value.
+    value = null,
+    ## string The accessible name of the group.
+    label = 'View',
+    ## ?string The name of the radios. Built from the label when omitted.
+    name = null
+-%}
+{%- set group = name ?: label|lower|replace({' ': '-'}) -%}
+<div
+    role="radiogroup"
+    aria-label="{{ label }}"
+    data-slot="segmented-control"
+    {{ attributes.defaults({class: 'inline-flex max-w-full rounded-control border border-border bg-muted'|tailwind_classes, 'data-controller': 'segmented-control', 'data-action': 'change->segmented-control#move'}) }}
+>
+    <div class="relative isolate flex min-w-0 gap-0.5 overflow-x-auto p-[3px] [scrollbar-width:none]">
+        <span aria-hidden="true" class="absolute top-[3px] left-0 -z-10 hidden h-9 rounded-[14px] border border-border bg-card shadow-sm transition-[translate,width] duration-[420ms] ease-spring motion-reduce:transition-none" data-segmented-control-target="pill"></span>
+        {% for option in options %}
+            <label class="shrink-0 cursor-pointer" data-segmented-control-target="item">
+                <input type="radio" name="{{ group }}" value="{{ option.value }}" class="peer sr-only" {{ option.value == value ? 'checked' }}>
+                <span class="flex min-h-9 items-center gap-1.5 rounded-[14px] px-3 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground peer-checked:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring">
+                    {% if option.icon|default %}<twig:ux:icon name="{{ option.icon }}" class="size-4" />{% endif %}
+                    {{ option.label }}
+                </span>
+            </label>
+        {% endfor %}
+    </div>
+</div>
