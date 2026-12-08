@@ -29,6 +29,18 @@ export default class extends Controller {
         pill.style.transition = animate ? '' : 'none';
         pill.style.translate = `${item.offsetLeft}px 0`;
         pill.style.width = `${item.offsetWidth}px`;
-        item.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        this.#reveal(item);
+    }
+
+    // Scrolls the row of segments only: scrollIntoView() would also scroll the page to the control.
+    #reveal(item) {
+        const row = item.parentElement;
+        const hidden = item.offsetLeft + item.offsetWidth - row.scrollLeft - row.clientWidth;
+
+        if (item.offsetLeft < row.scrollLeft) {
+            row.scrollLeft = item.offsetLeft;
+        } else if (hidden > 0) {
+            row.scrollLeft += hidden;
+        }
     }
 }
