@@ -1,0 +1,19 @@
+{%- props
+    ## string The title.
+    title = 'Create your account',
+    ## ?string The URL of the form.
+    action = null,
+    ## ?string The CSRF token, sent in `_token`.
+    csrfToken = null,
+    ## array Errors by field name, for example `{email: 'Already used.'}`.
+    errors = {}
+-%}
+<form method="post" {% if action %}action="{{ action }}"{% endif %} data-slot="signup-form" {{ attributes.defaults({class: 'grid w-full max-w-md gap-4 rounded-[2.125rem] border border-border bg-card p-8 shadow-raised'|tailwind_classes}) }}>
+    <h2 class="m-0 text-2xl font-medium tracking-tight">{{ title }}</h2>
+    <twig:Input label="Full name" name="name" autocomplete="name" required error="{{ errors.name|default(null) }}" />
+    <twig:Input label="Work email" name="email" type="email" autocomplete="email" required error="{{ errors.email|default(null) }}" />
+    <twig:PasswordStrength label="Password" name="password" error="{{ errors.password|default(null) }}" />
+    <twig:Checkbox label="I accept the terms of service" name="terms" value="1" required field:class="-ms-3" />
+    {% if csrfToken %}<input type="hidden" name="_token" value="{{ csrfToken }}">{% endif %}
+    <twig:Button type="submit">Create account</twig:Button>
+</form>
