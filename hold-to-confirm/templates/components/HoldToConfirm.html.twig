@@ -1,0 +1,24 @@
+{%- props
+    ## int Milliseconds the button must stay pressed.
+    duration = 900,
+    ## 'button'|'submit' With `submit`, the form of the button is submitted after the hold.
+    type = 'button'
+-%}
+<button
+    type="button"
+    data-slot="hold-to-confirm"
+    data-hold-to-confirm-duration-value="{{ duration }}"
+    data-hold-to-confirm-submit-value="{{ type == 'submit' ? 'true' : 'false' }}"
+    style="--hold-duration: {{ duration }}ms"
+    {{ attributes.defaults({
+        class: 'group/hold relative inline-flex h-8 items-center justify-center gap-1.5 overflow-hidden rounded-lg border border-destructive/30 px-3 text-sm font-medium text-destructive select-none touch-none outline-none focus-visible:ring-3 focus-visible:ring-destructive/30 [&_svg]:size-4'|tailwind_classes,
+        'data-controller': 'hold-to-confirm',
+        'data-action': 'pointerdown->hold-to-confirm#start pointerup->hold-to-confirm#cancel pointerleave->hold-to-confirm#cancel keydown->hold-to-confirm#start keyup->hold-to-confirm#cancel blur->hold-to-confirm#cancel contextmenu->hold-to-confirm#prevent',
+    }) }}
+>
+    <span aria-hidden="true" class="absolute inset-0 origin-left scale-x-0 bg-destructive/15 transition-transform duration-200 group-data-[holding]/hold:scale-x-100 group-data-[holding]/hold:duration-[var(--hold-duration)] group-data-[holding]/hold:ease-linear"></span>
+    <span class="relative inline-flex items-center gap-1.5">
+        {##- The button label, for example "Hold to delete". -#}
+        {%- block content %}{% endblock -%}
+    </span>
+</button>
