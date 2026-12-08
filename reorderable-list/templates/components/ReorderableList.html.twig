@@ -1,0 +1,20 @@
+{%- props
+    ## array The items, as `{id: string, label: string, meta?: string}`.
+    items,
+    ## ?string The name sent with the form, as `name[]` in order.
+    name = null,
+    ## string The accessible name of the list.
+    label = 'Reorderable list'
+-%}
+<ol aria-label="{{ label }}" data-slot="reorderable-list" {{ attributes.defaults({class: 'm-0 grid w-full list-none gap-1.5 p-0 text-sm'|tailwind_classes, 'data-controller': 'reorderable-list'}) }}>
+    {% for item in items %}
+        <li draggable="true" class="flex items-center gap-2.5 rounded-control border border-border bg-card py-2 ps-2 pe-3 transition-shadow data-[dragging]:opacity-50 data-[dragging]:shadow-overlay" data-reorderable-list-target="item" data-id="{{ item.id }}" data-action="dragstart->reorderable-list#start dragover->reorderable-list#over dragend->reorderable-list#end">
+            <button type="button" aria-label="Move {{ item.label }}. Use the up and down arrows." class="grid size-7 cursor-grab place-items-center rounded-full text-muted-foreground hover:bg-muted" data-action="keydown->reorderable-list#keys">
+                <twig:ux:icon name="lucide:grip-vertical" class="size-4" />
+            </button>
+            <span class="min-w-0 flex-1 truncate">{{ item.label }}</span>
+            {% if item.meta|default %}<span class="shrink-0 text-xs text-muted-foreground">{{ item.meta }}</span>{% endif %}
+            {% if name %}<input type="hidden" name="{{ name }}[]" value="{{ item.id }}">{% endif %}
+        </li>
+    {% endfor %}
+</ol>
