@@ -1,0 +1,8 @@
+{%- props
+    ## string The accessible name of the group.
+    label = 'Resizable panels'
+-%}
+<div role="group" aria-label="{{ label }}" data-slot="resizable-panels" {{ attributes.defaults({class: 'flex size-full min-h-0 min-w-0 overflow-hidden'|tailwind_classes, 'data-controller': 'resizable-panels'}) }}>
+    {##- A list of `ResizablePanels:Panel`. -#}
+    {%- block content %}{% endblock -%}
+</div>

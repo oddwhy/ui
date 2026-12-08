@@ -1,0 +1,10 @@
+{%- props
+    ## float The share of the width at first, in percent.
+    size = 50,
+    ## float The smallest share, in percent.
+    min = 15
+-%}
+<div data-slot="resizable-panel" data-resizable-panels-target="panel" data-min="{{ min }}" style="flex: {{ size }} 1 0" {{ attributes.defaults({class: 'relative min-h-0 min-w-0 overflow-auto'|tailwind_classes}) }}>
+    {##- The content of the panel. -#}
+    {%- block content %}{% endblock -%}
+</div>
