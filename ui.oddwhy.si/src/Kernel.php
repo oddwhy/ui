@@ -5,6 +5,7 @@ namespace App;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Component\Config\Resource\GlobResource;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpKernel\Kernel as BaseKernel;
 
 class Kernel extends BaseKernel
@@ -25,6 +26,8 @@ class Kernel extends BaseKernel
         // In dev, rebuild the container when a recipe gets its first template or controller.
         $container->addResource(new GlobResource($kitDir, '/*/templates/components/*.twig', false));
         $container->addResource(new GlobResource($kitDir, '/*/assets/controllers/*.js', false));
+        // AssetMapper caches the list of Stimulus controllers and does not notice new directories.
+        (new Filesystem())->remove($container->getParameter('kernel.cache_dir').'/asset_mapper');
 
         $twigPaths = [];
         foreach (glob($kitDir.'/*/templates', \GLOB_ONLYDIR) ?: [] as $dir) {
