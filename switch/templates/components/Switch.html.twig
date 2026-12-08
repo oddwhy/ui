@@ -1,0 +1,15 @@
+{%- props
+    ## ?string The label next to the switch.
+    label = null
+-%}
+<label data-slot="switch" {{ attributes.nested('field').defaults({class: 'inline-flex min-h-11 cursor-pointer items-center gap-3 text-sm has-disabled:cursor-not-allowed has-disabled:opacity-50'|tailwind_classes}) }}>
+    <span class="relative inline-block h-6 w-[42px] shrink-0">
+        <input
+            type="checkbox"
+            role="switch"
+            {{ attributes.defaults({class: 'peer absolute inset-0 m-0 size-full cursor-pointer appearance-none rounded-full bg-input transition-colors duration-200 checked:bg-foreground disabled:cursor-not-allowed'|tailwind_classes}) }}
+        >
+        <span aria-hidden="true" class="pointer-events-none absolute top-[3px] left-[3px] size-[18px] rounded-full bg-card shadow-sm transition-[translate,scale] duration-[580ms] ease-spring peer-checked:translate-x-[18px] peer-active:scale-x-110"></span>
+    </span>
+    {% if label %}<span>{{ label }}</span>{% endif %}
+</label>
