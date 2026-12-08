@@ -30,4 +30,10 @@ return [
     '@symfony/ux-live-component' => ['path' => './vendor/symfony/ux-live-component/assets/dist/live_controller.js'],
     'app' => ['path' => './assets/app.js', 'entrypoint' => true],
     'preview' => ['path' => './assets/preview.js', 'entrypoint' => true],
+    'three' => ['version' => '0.187.0'],
+    'three/addons/controls/OrbitControls.js' => ['version' => '0.187.0'],
+    'three/addons/loaders/DRACOLoader.js' => ['version' => '0.187.0'],
+    'three/addons/loaders/GLTFLoader.js' => ['version' => '0.187.0'],
+    'three/addons/loaders/SVGLoader.js' => ['version' => '0.187.0'],
+    'three/addons/utils/BufferGeometryUtils.js' => ['version' => '0.187.0'],
 ];

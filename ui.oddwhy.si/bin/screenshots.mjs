@@ -26,6 +26,8 @@ const OPEN = {
     'context-menu': { contextmenu: '[data-action*="contextmenu"]' },
     'date-picker': { click: 'button' },
     'date-range-picker': { click: 'button' },
+    // The glass needs a moment to load its asset and to light the scene.
+    'glass-object': { wait: 3000 },
     dialog: { click: '[data-action="dialog#open"]' },
     drawer: { click: '[data-action="drawer#open"]' },
     'dropdown-menu': { click: 'button' },
@@ -129,6 +131,10 @@ const visit = async (address) => {
 };
 
 const use = async ({ click, hover, contextmenu }) => {
+    if (!(click ?? hover ?? contextmenu)) {
+        return;
+    }
+
     const point = await evaluate(`(() => {
         const element = document.querySelector(${JSON.stringify(click ?? hover ?? contextmenu)});
         if (!element) return null;
@@ -205,7 +211,7 @@ for (const { name, block } of recipes) {
         await visit(`${url}/preview/${name}/1`);
         if (OPEN[name]) {
             await use(OPEN[name]);
-            await sleep(700);
+            await sleep(OPEN[name].wait ?? 700);
         }
         const clip = frame(await evaluate(CONTENT), view, block ? 960 : 360, block ? 0 : 24);
         const { data } = await send('Page.captureScreenshot', { format: 'webp', quality: 82, clip });
