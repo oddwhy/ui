@@ -1,0 +1,33 @@
+{%- props
+    ## array The messages, as `{author: string, body: string, at: string, mine?: boolean}`.
+    messages,
+    ## ?string The URL that receives a new message with a POST, in `body`.
+    action = null,
+    ## ?string The CSRF token sent with that POST, in the `_token` field.
+    csrfToken = null,
+    ## string The accessible name of the conversation.
+    label = 'Conversation'
+-%}
+<section aria-label="{{ label }}" data-slot="chat-thread" {{ attributes.defaults({class: 'flex h-96 w-full flex-col overflow-hidden rounded-panel border border-border bg-card text-sm'|tailwind_classes, 'data-controller': 'chat-thread'}) }}>
+    <div role="log" aria-live="polite" class="flex-1 overflow-y-auto p-4" data-chat-thread-target="log">
+        {% set day = null %}
+        {% set author = null %}
+        {% for message in messages %}
+            {% if message.at|date('Y-m-d') != day %}
+                {% set day = message.at|date('Y-m-d') %}
+                {% set author = null %}
+                <p class="my-3 text-center text-xs text-muted-foreground">{{ message.at|date('l, F j') }}</p>
+            {% endif %}
+            <div class="flex flex-col {{ message.mine|default(false) ? 'items-end' : 'items-start' }} {{ message.author == author ? 'mt-0.5' : 'mt-3' }}">
+                {% if message.author != author and not message.mine|default(false) %}<span class="mb-1 ps-3 text-xs font-medium text-muted-foreground">{{ message.author }}</span>{% endif %}
+                <p class="m-0 max-w-[80%] rounded-[20px] px-3.5 py-2 whitespace-pre-wrap {{ message.mine|default(false) ? 'bg-foreground text-background' : 'bg-muted' }}" title="{{ message.at|date('H:i') }}">{{ message.body }}</p>
+            </div>
+            {% set author = message.author %}
+        {% endfor %}
+    </div>
+    <form method="post" {% if action %}action="{{ action }}"{% endif %} class="flex items-end gap-2 border-t border-border p-2" data-chat-thread-target="form">
+        {% if csrfToken %}<input type="hidden" name="_token" value="{{ csrfToken }}">{% endif %}
+        <textarea name="body" required rows="1" aria-label="Message" placeholder="Message…" class="max-h-32 min-h-9 w-full resize-none rounded-[18px] border-0 bg-muted px-3.5 py-2 outline-none [field-sizing:content]" data-action="keydown->chat-thread#send"></textarea>
+        <button type="submit" aria-label="Send" class="grid size-9 shrink-0 place-items-center rounded-full bg-foreground text-background"><twig:ux:icon name="lucide:arrow-up" class="size-4" /></button>
+    </form>
+</section>
