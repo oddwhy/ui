@@ -1,0 +1,26 @@
+{%- props
+    ## array The people, as `{id: string, name: string, role?: string}`.
+    people = [],
+    ## array The channels, as `{id: string, name: string, description?: string}`.
+    channels = [],
+    ## ?string The name of the textarea. The ids are sent in `name_encoded`, as `<@id>` and `<#id>`.
+    name = null,
+    ## string The placeholder of the field.
+    placeholder = 'Write a message. @ mentions a person, # a channel.',
+    ## string The initial text.
+    value = ''
+-%}
+<div data-slot="mention-input" {{ attributes.defaults({class: 'relative w-full'|tailwind_classes, 'data-controller': 'mention-input', 'data-action': 'focusout->mention-input#blur'}) }}>
+    <textarea rows="2" aria-label="Message" placeholder="{{ placeholder }}" {% if name %}name="{{ name }}"{% endif %} class="w-full resize-none rounded-control border border-border bg-card px-3.5 py-2.5 text-sm leading-relaxed outline-none [field-sizing:content] focus:border-foreground" data-mention-input-target="field" data-action="input->mention-input#search keydown->mention-input#keys click->mention-input#search">{{ value }}</textarea>
+    {% if name %}<input type="hidden" name="{{ name }}_encoded" data-mention-input-target="encoded">{% endif %}
+    <ul hidden role="listbox" aria-label="Suggestions" class="absolute top-full left-0 z-40 mt-2 max-h-60 w-64 max-w-full overflow-y-auto rounded-panel border border-border bg-popover p-1.5 text-sm shadow-overlay" data-mention-input-target="list">
+        {% for kind, entries in {'@': people, '#': channels} %}
+            {% for entry in entries %}
+                <li role="option" tabindex="-1" class="flex cursor-pointer items-center justify-between gap-3 rounded-[14px] px-3 py-2 data-[active]:bg-muted" data-mention-input-target="option" data-kind="{{ kind }}" data-id="{{ entry.id }}" data-name="{{ entry.name }}" data-action="mousedown->mention-input#choose">
+                    <span class="truncate">{{ kind }}{{ entry.name }}</span>
+                    <span class="shrink-0 text-xs text-muted-foreground">{{ entry.role|default(entry.description|default('')) }}</span>
+                </li>
+            {% endfor %}
+        {% endfor %}
+    </ul>
+</div>
