@@ -1,0 +1,44 @@
+{%- props
+    ## string The label of the rating.
+    label,
+    ## float The current score.
+    value = 0,
+    ## int The number of stars.
+    max = 5,
+    ## ?string The name of the radios. Built from the label when omitted.
+    name = null,
+    ## boolean Shows a score that cannot change. It accepts halves.
+    readOnly = false,
+    ## 'sm'|'md'|'lg' The size of the stars.
+    size = 'md',
+    ## array One word per star.
+    valueLabels = ['Poor', 'Fair', 'Good', 'Very good', 'Excellent'],
+    ## string The word shown without a score.
+    emptyLabel = 'Not rated'
+-%}
+{%- set group = name ?: label|lower|replace({' ': '-'}) -%}
+{%- set cells = {sm: ['size-7', 'size-[18px]'], md: ['size-9', 'size-6'], lg: ['size-11', 'size-[30px]']} -%}
+{%- set total = max -%}
+{%- set word = value > 0 ? (valueLabels|length == total ? valueLabels[value|round(0, 'ceil') - 1] : value ~ ' out of ' ~ total) : emptyLabel -%}
+<fieldset data-slot="rating" data-rating-labels-value="{{ (valueLabels|length == total ? valueLabels : [])|json_encode }}" data-rating-empty-value="{{ emptyLabel }}" {{ attributes.defaults({class: 'grid min-w-0 justify-items-start gap-1.5'|tailwind_classes, 'data-controller': readOnly ? '' : 'rating'}) }}>
+    <legend class="mb-1.5 text-sm font-medium">{{ label }}</legend>
+    <div class="flex flex-wrap items-center gap-x-2">
+        <span class="inline-flex gap-0.5" {% if readOnly %}role="img" aria-label="{{ value }} out of {{ total }}"{% else %}data-action="pointerleave->rating#paint"{% endif %}>
+            {% for star in 1..total %}
+                {% set fill = value >= star ? 100 : (value > star - 1 ? (value - star + 1) * 100 : 0) %}
+                {% if readOnly %}
+                    <span class="relative grid place-items-center {{ cells[size][0] }}">
+                        <twig:ux:icon name="lucide:star" class="text-input {{ cells[size][1] }}" />
+                        <span class="absolute inset-0 grid place-items-center" style="clip-path: inset(0 {{ 100 - fill }}% 0 0)"><twig:ux:icon name="lucide:star" class="fill-warning text-warning {{ cells[size][1] }}" /></span>
+                    </span>
+                {% else %}
+                    <label class="grid cursor-pointer place-items-center rounded-xl has-focus-visible:ring-2 has-focus-visible:ring-ring {{ cells[size][0] }}" data-rating-target="star" data-action="pointerenter->rating#preview">
+                        <input type="radio" class="sr-only" name="{{ group }}" value="{{ star }}" aria-label="{{ star }} out of {{ total }}" {{ star == value ? 'checked' }} data-action="click->rating#clear change->rating#paint">
+                        <twig:ux:icon name="lucide:star" class="text-input transition-[color,fill,scale] duration-200 ease-spring {{ cells[size][1] }} {{ star <= value ? 'fill-warning !text-warning' }}" />
+                    </label>
+                {% endif %}
+            {% endfor %}
+        </span>
+        <span class="text-sm text-muted-foreground" data-rating-target="word">{{ word }}</span>
+    </div>
+</fieldset>
