@@ -34,14 +34,13 @@ export default class extends Controller {
     update = () => {
         const aspect = this.element.clientWidth / this.element.clientHeight;
         const wide = this.element.clientWidth >= 768;
-        const scale = wide ? 2.7 : 2.4;
+        const scale = wide ? 1.8 : 2.3;
         const dark = document.documentElement.classList.contains('dark');
         // The camera sees about 2.08 scene units on each side of the center, times the aspect ratio.
         const options = JSON.stringify({
             ...JSON.parse(this.glassTarget.dataset.glassObjectOptionsValue),
             backgroundImage: dark ? this.darkValue : this.lightValue,
-            // The reflections come from the backdrop: a dark one needs to be brightened.
-            environmentIntensity: dark ? 3 : 1,
+            environmentIntensity: dark ? 1.4 : 1,
             scale,
             xOffset: wide ? Math.round(Math.max(0, Math.min(1.8, 2.08 * aspect - scale / 2 - 0.25)) * 100) / 100 : 0,
             yOffset: wide ? 0.15 : 1.9,

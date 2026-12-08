@@ -1,192 +1,172 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Oddwhy UI - Copy-paste components for Symfony{% endblock %}
-{% block description %}{{ stats.components }} components and {{ stats.blocks }} blocks for Symfony, built with Twig, Stimulus and Tailwind CSS 4.{% endblock %}
+{% block title %}Oddwhy UI - Agent interfaces written in Twig{% endblock %}
+{% block description %}Components for AI agents and the rest of your Symfony app, built with Twig, Stimulus and Tailwind CSS 4.{% endblock %}
 
 {# The footer closes the black section at the end of the page. #}
 {% block footer %}{% endblock %}
 
 {% block content %}
     {% set container = 'mx-auto w-full max-w-[1400px] px-6 md:px-12' %}
-    {% set label = 'font-mono text-xs uppercase tracking-wider text-muted' %}
+    {% set label = 'font-mono text-xs uppercase tracking-wider text-muted-foreground' %}
     {% set title = 'font-title font-semibold tracking-[-0.035em] text-balance' %}
-    {% set button = 'pointer-events-auto inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-transform hover:scale-[1.03]' %}
+    {% set heading = title ~ ' text-[clamp(2.25rem,5vw,4.5rem)] leading-none' %}
+    {% set gradient = 'bg-cover bg-center bg-[image:var(--hero-light)] dark:bg-[image:var(--hero-dark)]' %}
+    {% set arrow = 'size-12 rounded-full px-0' %}
 
-    <section
-        class="relative isolate flex min-h-[min(52rem,100svh)] flex-col justify-end overflow-hidden bg-cover bg-center bg-[image:var(--hero-light)] dark:bg-[image:var(--hero-dark)] [&_canvas]:opacity-0 [&_canvas]:transition-opacity [&_canvas]:duration-700 [&.is-ready_canvas]:opacity-100"
-        style="--hero-light: url('{{ asset('images/hero-light.svg') }}'); --hero-dark: url('{{ asset('images/hero-dark.svg') }}')"
-        data-controller="hero-glass"
-        data-hero-glass-light-value="{{ asset('images/hero-light.svg') }}"
-        data-hero-glass-dark-value="{{ asset('images/hero-dark.svg') }}"
-        data-action="glass-object:load->hero-glass#ready"
-    >
-        {# On small screens the glass lets touches through, so that the page can be scrolled. #}
-        <twig:GlassObject
-            class="absolute inset-0 -z-10 h-full max-md:[&_canvas]:pointer-events-none [&_p]:hidden"
-            data-hero-glass-target="glass"
-            label="The Oddwhy mark in glass"
-            src="{{ asset('images/oddwhy-icon-black.svg') }}"
-            backgroundImage="{{ asset('images/hero-light.svg') }}"
-            depth="{{ 0.24 }}"
-            bevel="{{ 0.75 }}"
-            roughness="{{ 0.08 }}"
-            highlight="#16e5b3"
-        />
+    <div class="relative isolate overflow-hidden" style="--hero-height: max(100svh, 40rem); --hero-light: url('{{ asset('images/hero-light.svg') }}'); --hero-dark: url('{{ asset('images/hero-dark.svg') }}')">
+        {# The gradient of the hero goes on under the next section: it is mirrored, so that no edge separates them. #}
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-(--hero-height) -z-20 h-(--hero-height) -scale-y-100 [mask-image:linear-gradient(to_top,black,transparent_85%)] {{ gradient }}"></div>
 
-        <div class="pointer-events-none {{ container }} pt-32 pb-14 md:pb-20">
-            <p class="mb-4 font-mono text-xs uppercase tracking-wider opacity-70">Symfony UX Toolkit kit</p>
-            <h1 class="{{ title }} mb-6 max-w-[13ch] text-[clamp(2.75rem,8vw,6.75rem)] leading-[0.95]">Copy-paste components for Symfony.</h1>
-            <p class="mb-8 max-w-md text-base opacity-80">{{ stats.components }} components and {{ stats.blocks }} blocks built with Twig, Stimulus and Tailwind CSS 4. Yours to read and change.</p>
-            <div class="flex flex-wrap gap-3">
-                <a href="{{ path('app_components') }}" class="{{ button }} bg-n-900 text-white dark:bg-white dark:text-n-900">Browse components</a>
-                <a href="{{ path('app_getting_started') }}" class="{{ button }} border border-current/25 backdrop-blur">Get started</a>
+        <section
+            class="relative isolate flex h-(--hero-height) flex-col justify-end overflow-hidden [&_canvas]:opacity-0 [&_canvas]:transition-opacity [&_canvas]:duration-700 [&.is-ready_canvas]:opacity-100 {{ gradient }}"
+            data-controller="hero-glass"
+            data-hero-glass-light-value="{{ asset('images/hero-light.svg') }}"
+            data-hero-glass-dark-value="{{ asset('images/hero-dark.svg') }}"
+            data-action="glass-object:load->hero-glass#ready"
+        >
+            <twig:GlassObject
+                class="absolute inset-0 -z-10 h-full [&_p]:hidden"
+                data-hero-glass-target="glass"
+                label="The Oddwhy mark as a glass prism"
+                src="{{ asset('images/oddwhy-icon-white.svg') }}"
+                backgroundImage="{{ asset('images/hero-light.svg') }}"
+                depth="{{ 0.34 }}"
+                bevel="{{ 0.5 }}"
+                bevelSegments="{{ 1 }}"
+                studioLight="{{ true }}"
+                roughness="{{ 0 }}"
+                ior="{{ 1.9 }}"
+                thickness="{{ 2 }}"
+                dispersion="{{ 6 }}"
+                floatIntensity="{{ 0 }}"
+                rotationIntensity="{{ 0 }}"
+                highlight="#16e5b3"
+            />
+
+            <div class="pointer-events-none {{ container }} pt-32 pb-12 md:pb-20">
+                <p class="mb-4 font-mono text-xs uppercase tracking-wider opacity-70">Oddwhy UI for Symfony UX</p>
+                <h1 class="{{ title }} mb-6 max-w-[14ch] text-[clamp(2.75rem,min(8vw,11svh),6.75rem)] leading-[0.95]">Agent interfaces, written in Twig.</h1>
+                <p class="mb-8 max-w-md text-base opacity-80">Reasoning, tool calls and prompts for your AI features, plus forms, charts and page sections. One command copies the source into your project.</p>
+                <div class="flex flex-wrap gap-3">
+                    <twig:Button as="a" href="{{ path('app_components') }}" class="pointer-events-auto">Explore the kit</twig:Button>
+                    <twig:Button as="a" href="{{ path('app_getting_started') }}" variant="secondary" class="pointer-events-auto hover:bg-surface">Installation</twig:Button>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="{{ container }} grid gap-8 py-28 md:grid-cols-[1fr_2.6fr] md:py-44">
-        <p class="{{ label }}">(01) Approach</p>
-        <p class="{{ title }} m-0 text-[clamp(1.75rem,4vw,3.25rem)] leading-[1.1] text-muted">
-            <span class="text-body-text">Components you own.</span> The source is copied into your application, so you can change anything you like.
-            <span class="text-body-text">Made for Symfony.</span> Twig components, Stimulus controllers and AssetMapper, without React and without Node.js.
-        </p>
-    </section>
+        <section class="{{ container }} grid gap-8 py-28 md:grid-cols-[1fr_2.6fr] md:py-44">
+            <p class="{{ label }}">(01) The idea</p>
+            <p class="{{ title }} m-0 text-[clamp(1.75rem,4vw,3.25rem)] leading-[1.1] text-muted-foreground">
+                <span class="text-body-text">No package to keep up with.</span> <code class="bg-transparent text-[0.85em] text-current">ux:install</code> writes templates and controllers into your repository.
+                <span class="text-body-text">Made for server rendering.</span> Twig draws the page, Stimulus adds what has to move, AssetMapper serves it without Node.js.
+            </p>
+        </section>
+    </div>
 
     <section class="{{ container }} pb-28 md:pb-44">
         <div class="grid gap-8 md:grid-cols-[1fr_2.6fr]">
-            <p class="{{ label }}">(02) Interface</p>
+            <p class="{{ label }}">(02) Agents</p>
             <div>
-                <h2 class="{{ title }} mb-4 text-[clamp(2.25rem,5vw,4.5rem)] leading-none">Every piece is live.</h2>
-                <p class="mb-0 max-w-md text-muted">No screenshots. These are the Twig components themselves, running on this page. Try them.</p>
+                <h2 class="{{ heading }} mb-4">Show people what the model is doing.</h2>
+                <p class="mb-0 max-w-md text-muted-foreground">Five components cover most of a conversation with an agent. These are the components themselves: type, open, expand.</p>
             </div>
         </div>
 
         {# The background of the cards is the one of the previews, in both themes. #}
-        {% set card = 'relative flex flex-col overflow-hidden rounded-[2rem] border border-n-900/5 bg-[#f9f8f9] dark:border-white/10 dark:bg-[#08090a]' %}
-        <div class="mt-12 grid gap-4 md:grid-cols-6">
-            <div class="{{ card }} justify-between p-8 md:col-span-3">
-                <p class="{{ title }} mb-6 text-[clamp(4rem,9vw,7rem)] leading-none">{{ stats.components + stats.blocks }}</p>
-                <div>
-                    <p class="mb-4 text-muted">pieces in the kit</p>
-                    <ul class="list-unstyled grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
-                        {% for category, recipes in component_categories %}
-                            <li class="flex justify-between gap-3"><a href="{{ path('app_components') }}#{{ category|lower|replace({' ': '-'}) }}" class="hover:underline">{{ category }}</a><span class="text-muted">{{ recipes|length }}</span></li>
-                        {% endfor %}
-                        <li class="flex justify-between gap-3"><a href="{{ path('app_blocks') }}" class="hover:underline">Blocks</a><span class="text-muted">{{ stats.blocks }}</span></li>
-                    </ul>
-                </div>
-            </div>
-
+        <div class="mt-12 grid gap-4 lg:grid-cols-6">
             {% for piece in [
-                {name: 'donut-chart', span: 'md:col-span-3', height: 'h-96'},
-                {name: 'switch', span: 'md:col-span-2', height: 'h-64'},
-                {name: 'segmented-control', span: 'md:col-span-2', height: 'h-64'},
-                {name: 'avatar-group', span: 'md:col-span-2', height: 'h-64'},
-                {name: 'chain-of-thought', span: 'md:col-span-3', height: 'h-96'},
-                {name: 'prompt-input', span: 'md:col-span-3', height: 'h-96'},
-                {name: 'slider', span: 'md:col-span-3', height: 'h-72'},
+                {name: 'reasoning', title: 'Reasoning', span: 'lg:col-span-2', height: 'h-[23rem] lg:h-[30rem]'},
+                {name: 'tool', title: 'Tool calls', span: 'lg:col-span-2', height: 'h-[30rem]'},
+                {name: 'message', title: 'Messages', span: 'lg:col-span-2', height: 'h-[23rem] lg:h-[30rem]'},
+                {name: 'plan', title: 'Plan approval', span: 'lg:col-span-3', height: 'h-[25rem]'},
+                {name: 'prompt-input', title: 'Prompt box', span: 'lg:col-span-3', height: 'h-[25rem]'},
             ] %}
-                <figure class="{{ card }} m-0 {{ piece.span }}">
-                    <figcaption class="absolute top-4 left-6 z-1">
-                        <a href="{{ path('app_component', {componentName: piece.name}) }}" class="font-mono text-xs text-muted hover:underline">{{ piece.name }}</a>
+                <figure class="m-0 flex flex-col overflow-hidden rounded-[2rem] border border-border bg-[#f9f8f9] dark:bg-[#08090a] {{ piece.span }}">
+                    <figcaption class="flex items-center justify-between gap-3 px-6 pt-5">
+                        <span class="font-title font-medium">{{ piece.title }}</span>
+                        <a href="{{ path('app_component', {componentName: piece.name}) }}" class="font-mono text-xs text-muted-foreground hover:underline">{{ piece.name }}</a>
                     </figcaption>
                     <iframe src="{{ path('app_preview', {recipeName: piece.name, number: 1}) }}" title="Live preview of {{ piece.name }}" loading="lazy" class="w-full border-0 {{ piece.height }}"></iframe>
                 </figure>
             {% endfor %}
-
-            <div class="{{ card }} items-start justify-between gap-6 p-8 md:col-span-3">
-                <div>
-                    <h3 class="{{ title }} mb-2 text-3xl">Light and dark.</h3>
-                    <p class="mb-0 text-muted">Every token has a dark twin. Try it: this switches the whole page.</p>
-                </div>
-                <button type="button" class="{{ button }} cursor-pointer border border-current/25 bg-transparent text-current" data-controller="theme-switcher" data-action="theme-switcher#switch">
-                    <twig:ux:icon name="theme-light" class="hidden size-4 dark:block" />
-                    <twig:ux:icon name="theme-dark" class="size-4 dark:hidden" />
-                    Switch theme
-                </button>
-            </div>
         </div>
 
-        {% set command = 'php bin/console ux:install button --kit=' ~ kit_install_name %}
-        <div class="mt-16 text-center">
-            <p class="{{ label }} mb-3">Start in one line</p>
-            <div class="inline-flex max-w-full items-center gap-3 rounded-full border border-n-900/10 py-2 pr-2 pl-5 dark:border-white/15" data-controller="clipboarder" data-clipboarder-source-value="{{ command }}">
-                <code class="overflow-x-auto whitespace-nowrap bg-transparent font-mono text-sm text-body-text">{{ command }}</code>
-                <button type="button" class="{{ button }} shrink-0 cursor-pointer border-0 bg-n-900 py-1.5 text-white dark:bg-white dark:text-n-900" data-action="clipboarder#copy" data-clipboarder-target="button">Copy</button>
+        {% set command = 'php bin/console ux:install reasoning --kit=' ~ kit_install_name %}
+        <div class="mt-16 flex flex-col items-center gap-4">
+            <p class="{{ label }} mb-0">One command per component</p>
+            <div class="flex max-w-full items-center gap-2 rounded-control border border-border py-1 pr-1 pl-4">
+                <code class="overflow-x-auto bg-transparent font-mono text-sm whitespace-nowrap text-body-text [scrollbar-width:none]">{{ command }}</code>
+                <twig:CopyButton value="{{ command }}" label="Copy the install command" class="hover:bg-surface" />
+            </div>
+            <div class="flex flex-wrap justify-center gap-3">
+                <twig:Button as="a" href="{{ path('app_components') }}#ai-agents">All agent components</twig:Button>
+                <twig:Button as="a" href="{{ path('app_block', {blockName: 'agent-chat'}) }}" variant="secondary" class="hover:bg-surface">Start from the chat block</twig:Button>
             </div>
         </div>
     </section>
 
     <section class="{{ container }} pb-28 md:pb-44">
         <div class="grid gap-8 md:grid-cols-[1fr_2.6fr]">
-            <p class="{{ label }}">(03) Library</p>
-            <h2 class="{{ title }} m-0 text-[clamp(2.25rem,5vw,4.5rem)] leading-none">Six collections. One design language.</h2>
+            <p class="{{ label }}">(03) Catalogue</p>
+            <h2 class="{{ heading }} m-0">The screens around the conversation.</h2>
         </div>
 
         <ol class="list-unstyled mt-14">
-            {% for collection in [
-                {title: 'Components', text: 'From buttons and fields to pickers, tables and menus.', url: path('app_components')},
-                {title: 'Blocks', text: 'Complete page sections, from sign in to pricing and footers.', url: path('app_blocks')},
-                {title: 'AI agents', text: 'Messages, reasoning, tool calls and prompts for chat interfaces.', url: path('app_components') ~ '#ai-agents'},
-                {title: 'Forms', text: 'Fields that send their value with a plain Symfony form.', url: path('app_components') ~ '#forms'},
-                {title: 'Charts', text: 'Bar, line, donut, heatmap and more, drawn with your theme.', url: path('app_components') ~ '#charts'},
-                {title: 'Effects', text: 'Moving text and a 3D glass object.', url: path('app_components') ~ '#effects'},
+            {% for group in [
+                {title: 'Components', text: 'The whole shelf, from a badge to a data table.', url: path('app_components')},
+                {title: 'Page blocks', text: 'Sign in, pricing, headers, footers: ready to fill with your data.', url: path('app_blocks')},
+                {title: 'Forms', text: 'Fields that submit with a plain Symfony form.', url: path('app_components') ~ '#forms'},
+                {title: 'Charts', text: 'Rendered by Twig and colored by your theme.', url: path('app_components') ~ '#charts'},
+                {title: 'Overlays', text: 'Dialogs, drawers and menus on native browser features.', url: path('app_components') ~ '#overlays'},
+                {title: 'Effects', text: 'Moving text, and the prism at the top of this page.', url: path('app_components') ~ '#effects'},
             ] %}
-                <li class="border-t border-n-900/10 dark:border-white/15">
-                    <a href="{{ collection.url }}" class="group grid grid-cols-[1fr_auto] items-center gap-x-8 py-8 md:grid-cols-[1fr_2.2fr_auto]">
-                        <span class="{{ label }} max-md:hidden">0{{ loop.index }}</span>
-                        <span>
-                            <span class="{{ title }} block text-[clamp(1.75rem,3.5vw,3rem)] leading-tight">{{ collection.title }}</span>
-                            <span class="block text-muted">{{ collection.text }}</span>
-                        </span>
-                        <span class="grid size-12 place-items-center rounded-full border border-current/20 transition-colors group-hover:bg-n-900 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-n-900">
-                            <twig:ux:icon name="lucide:arrow-up-right" class="size-5" />
-                        </span>
-                    </a>
+                <li class="grid grid-cols-[1fr_auto] items-center gap-x-8 border-t border-border py-8 md:grid-cols-[1fr_2.2fr_auto]">
+                    <span class="{{ label }} max-md:hidden">0{{ loop.index }}</span>
+                    <div>
+                        <a href="{{ group.url }}" class="{{ title }} block text-[clamp(1.75rem,3.5vw,3rem)] leading-tight hover:underline underline-offset-4">{{ group.title }}</a>
+                        <span class="block text-muted-foreground">{{ group.text }}</span>
+                    </div>
+                    <twig:Button as="a" href="{{ group.url }}" variant="secondary" class="{{ arrow }} hover:bg-surface" aria-label="Open {{ group.title }}">
+                        <twig:ux:icon name="lucide:arrow-up-right" />
+                    </twig:Button>
                 </li>
             {% endfor %}
         </ol>
     </section>
 
-    <section class="{{ container }} pb-28 md:pb-44">
+    <section class="{{ container }} pb-20 md:pb-32">
         <div class="grid gap-8 md:grid-cols-[1fr_2.6fr]">
-            <p class="{{ label }}">(04) Coverage</p>
-            <h2 class="{{ title }} m-0 text-[clamp(2.25rem,5vw,4.5rem)] leading-none">Checked on every change.</h2>
+            <p class="{{ label }}">(04) By the numbers</p>
+            <h2 class="{{ heading }} m-0">Every example runs in the tests.</h2>
         </div>
 
-        <dl class="mt-14 mb-0 grid grid-cols-2 gap-x-6 border-t border-n-900/10 md:grid-cols-4 dark:border-white/15">
-            {% for number in [
-                {value: stats.components, text: 'Components to copy into your application'},
-                {value: stats.blocks, text: 'Blocks that assemble them into page sections'},
-                {value: stats.previews, text: 'Live examples rendered by the tests'},
-                {value: stats.controllers, text: 'Stimulus controllers, downloaded only by the pages that use them'},
-            ] %}
-                <div class="flex flex-col-reverse justify-end pt-8">
-                    <dt class="font-normal text-muted">{{ number.text }}</dt>
-                    <dd class="{{ title }} m-0 mb-2 text-[clamp(2.5rem,5vw,4.5rem)] leading-none">{{ number.value }}</dd>
-                </div>
-            {% endfor %}
-        </dl>
+        <twig:StatsBand class="px-0 pb-0" stats="{{ [
+            {label: 'components', value: stats.components},
+            {label: 'blocks', value: stats.blocks},
+            {label: 'live examples', value: stats.previews},
+            {label: 'controllers, loaded only where used', value: stats.controllers},
+        ] }}" />
     </section>
 
     <section class="overflow-hidden bg-n-900 pt-28 text-white md:pt-36">
         <div class="{{ container }} grid gap-12 pb-20 md:grid-cols-2">
             <div>
-                <p class="mb-4 font-mono text-xs uppercase tracking-wider opacity-60">(05) Start</p>
-                <h2 class="{{ title }} m-0 text-[clamp(3rem,8vw,6.5rem)] leading-[0.95]">Start building.</h2>
+                <p class="mb-4 font-mono text-xs uppercase tracking-wider opacity-60">(05) Your turn</p>
+                <h2 class="{{ title }} m-0 text-[clamp(3rem,7vw,6rem)] leading-[0.95]">Ship your first screen today.</h2>
             </div>
             <ul class="list-unstyled self-end">
                 {% for link in [
-                    {title: 'Install', url: path('app_getting_started')},
-                    {title: 'Browse components', url: path('app_components')},
-                    {title: 'Browse blocks', url: path('app_blocks')},
-                    {title: 'Read the source', url: repository_url},
+                    {title: 'Set up the theme', url: path('app_getting_started')},
+                    {title: 'Pick a component', url: path('app_components')},
+                    {title: 'Pick a block', url: path('app_blocks')},
+                    {title: 'Source on GitHub', url: repository_url},
                 ] %}
-                    <li class="border-t border-white/15">
-                        <a href="{{ link.url }}" class="group flex items-center justify-between gap-4 py-5 font-title text-2xl font-medium">
-                            {{ link.title }}
-                            <span class="grid size-10 place-items-center rounded-full bg-white/10 transition-colors group-hover:bg-white group-hover:text-n-900"><twig:ux:icon name="lucide:arrow-up-right" class="size-4" /></span>
-                        </a>
+                    <li class="flex items-center justify-between gap-4 border-t border-white/15 py-5">
+                        <a href="{{ link.url }}" class="font-title text-2xl font-medium hover:underline underline-offset-4">{{ link.title }}</a>
+                        <twig:Button as="a" href="{{ link.url }}" variant="ghost" size="sm" class="size-10 rounded-full bg-white/10 px-0 text-white hover:bg-white hover:text-n-900" aria-label="{{ link.title }}">
+                            <twig:ux:icon name="lucide:arrow-up-right" />
+                        </twig:Button>
                     </li>
                 {% endfor %}
             </ul>
