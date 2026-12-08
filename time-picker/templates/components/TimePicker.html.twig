@@ -1,0 +1,31 @@
+{%- props
+    ## string The label of the field.
+    label,
+    ## ?string The selected time, as `HH:MM`.
+    value = '09:00',
+    ## ?string The name sent with the form.
+    name = null,
+    ## int Minutes between two choices.
+    minuteStep = 15,
+    ## '12h'|'24h' How the times are written.
+    format = '12h',
+    ## ?string A hint shown under the field.
+    description = null
+-%}
+{%- set options = [] -%}
+{%- for minutes in range(0, 1439, minuteStep) -%}
+    {%- set hour = minutes // 60 -%}
+    {%- set minute = '%02d'|format(minutes % 60) -%}
+    {%- set time = '%02d'|format(hour) ~ ':' ~ minute -%}
+    {%- set text = format == '24h' ? time : ((hour % 12 == 0 ? 12 : hour % 12) ~ ':' ~ minute ~ (hour < 12 ? ' AM' : ' PM')) -%}
+    {%- set options = options|merge([{value: time, label: text}]) -%}
+{%- endfor -%}
+<twig:Select
+    label="{{ label }}"
+    value="{{ value }}"
+    name="{{ name }}"
+    options="{{ options }}"
+    placeholder="Select a time"
+    description="{{ description }}"
+    {{ ...attributes.defaults({class: 'tabular-nums'|tailwind_classes}) }}
+/>
