@@ -17,22 +17,26 @@
     </li>
 </ul>
 
-{% if blocks is not empty %}
-    <div class="px-2 font-semibold">Blocks</div>
-    <ul class="list-unstyled mb-4 space-y-[.1rem]">
-        {% for block in blocks %}
-            <li class="{{ item_class }} {{ route == 'app_block' and params.blockName == block.name ? 'active' }}">
-                <a class="block px-2 py-0.5 text-[.9rem]" href="{{ path('app_block', {blockName: block.name}) }}">{{ block.manifest.name }}</a>
-            </li>
+{# On a block page the components are folded, and the other way round. #}
+{% set sections = [
+    {title: 'Blocks', categories: block_categories, route: 'app_block', param: 'blockName', open: route not in ['app_components', 'app_component']},
+    {title: 'Components', categories: component_categories, route: 'app_component', param: 'componentName', open: route not in ['app_blocks', 'app_block']},
+] %}
+{% for section in sections|filter(section => section.categories is not empty) %}
+    <details class="group/section mb-4" {{ section.open ? 'open' }}>
+        <summary class="flex cursor-pointer list-none items-center justify-between rounded px-2 font-semibold hover:bg-surface [&::-webkit-details-marker]:hidden">
+            {{ section.title }}
+            <twig:ux:icon name="lucide:chevron-right" class="size-4 opacity-60 transition-transform group-open/section:rotate-90" />
+        </summary>
+        {% for category, recipes in section.categories %}
+            <div class="mt-3 px-2 text-[.7rem] font-semibold uppercase tracking-wide text-muted">{{ category }}</div>
+            <ul class="list-unstyled mt-1 space-y-[.1rem]">
+                {% for recipe in recipes %}
+                    <li class="{{ item_class }} {{ route == section.route and attribute(params, section.param) == recipe.name ? 'active' }}">
+                        <a class="block px-2 py-0.5 text-[.9rem]" href="{{ path(section.route, {(section.param): recipe.name}) }}">{{ recipe.manifest.name }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
         {% endfor %}
-    </ul>
-{% endif %}
-
-<div class="px-2 font-semibold">Components</div>
-<ul class="list-unstyled mb-4 space-y-[.1rem]">
-    {% for item in components %}
-        <li class="{{ item_class }} {{ route == 'app_component' and params.componentName == item.name ? 'active' }}">
-            <a class="block px-2 py-0.5 text-[.9rem]" href="{{ path('app_component', {componentName: item.name}) }}">{{ item.manifest.name }}</a>
-        </li>
-    {% endfor %}
-</ul>
+    </details>
+{% endfor %}
