@@ -20,7 +20,7 @@
         <span class="font-medium" data-model-selector-target="label">{{ current.name }}</span>
         <twig:ux:icon name="lucide:chevron-down" class="size-3.5" />
     </twig:Popover:Trigger>
-    <twig:Popover:Content side="{{ side }}" class="w-80 p-0">
+    <twig:Popover:Content side="{{ side }}" class="w-80 overflow-hidden p-0">
         <div class="flex items-center gap-2 border-b border-border px-3">
             <twig:ux:icon name="lucide:search" class="size-4 shrink-0 text-muted-foreground" />
             <input type="search" aria-label="Search models" placeholder="Search models…" autocomplete="off" class="h-9 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground" data-model-selector-target="search" data-action="input->model-selector#filter keydown.enter->model-selector#selectFirst">

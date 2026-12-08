@@ -1,15 +1,20 @@
 # Popover
 
-Floating content that opens from a button and closes on Escape or on an outside click.
+A floating panel opened by a button. It closes on Escape or on an outside click, and returns the focus.
 
 ```twig {"preview":true}
-<twig:Popover>
-    <twig:Popover:Trigger class="rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-medium">Open popover</twig:Popover:Trigger>
-    <twig:Popover:Content class="p-3">
-        <p class="font-medium">Dimensions</p>
-        <p class="text-muted-foreground">Set the dimensions of the layer.</p>
-    </twig:Popover:Content>
-</twig:Popover>
+<div class="flex min-h-64 items-start justify-center">
+    <twig:Popover>
+        <twig:Popover:Trigger class="rounded-control border border-border bg-card px-4 py-2.5 text-sm font-medium">Open popover</twig:Popover:Trigger>
+        <twig:Popover:Content class="grid w-72 gap-3">
+            <div>
+                <p class="font-medium">Notifications</p>
+                <p class="text-muted-foreground">You get an email when a run ends.</p>
+            </div>
+            <twig:Popover:Close class="justify-self-end rounded-control bg-foreground px-4 py-2 text-sm font-medium text-background">Done</twig:Popover:Close>
+        </twig:Popover:Content>
+    </twig:Popover>
+</div>
 ```
 
 ## Installation

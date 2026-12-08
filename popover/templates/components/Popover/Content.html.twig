@@ -1,18 +1,21 @@
 {%- props
-    ## 'top'|'bottom' The side where the popover appears.
+    ## 'top'|'bottom' The preferred side. The popover flips when there is no room.
     side = 'bottom',
-    ## 'start'|'end' The horizontal alignment with the trigger.
+    ## 'start'|'center'|'end' The horizontal alignment with the trigger.
     align = 'start'
 -%}
 <div
-    data-popover-target="content"
-    data-slot="popover-content"
+    popover="auto"
     role="dialog"
-    hidden
-    {{ attributes.defaults({
-        class: ('absolute z-50 w-64 rounded-xl border border-border bg-popover p-1 text-sm text-popover-foreground shadow-overlay motion-safe:animate-enter ' ~ (side == 'top' ? 'bottom-full mb-1.5 ' : 'top-full mt-1.5 ') ~ (align == 'end' ? 'right-0' : 'left-0'))|tailwind_classes,
-    }) }}
+    data-slot="popover-content"
+    data-popover-target="content"
+    data-side="{{ side }}"
+    data-align="{{ align }}"
+    data-action="beforetoggle->popover#beforeToggle toggle->popover#toggled"
+    class="fixed inset-auto m-0 overflow-visible border-0 bg-transparent p-0 text-start opacity-0 scale-[0.98] transition-[opacity,scale,overlay,display] transition-discrete duration-150 ease-enter open:opacity-100 open:scale-100 starting:open:opacity-0 starting:open:scale-[0.97]"
 >
-    {##- The content of the popover. -#}
-    {%- block content %}{% endblock -%}
+    <div {{ attributes.defaults({class: 'w-max min-w-48 max-w-[min(22rem,calc(100vw-20px))] rounded-panel border border-border bg-popover p-4 text-sm text-popover-foreground shadow-overlay'|tailwind_classes}) }}>
+        {##- The content of the popover. -#}
+        {%- block content %}{% endblock -%}
+    </div>
 </div>

@@ -1,10 +1,10 @@
 <button
     type="button"
+    data-slot="popover-trigger"
     data-popover-target="trigger"
     aria-expanded="false"
     aria-haspopup="dialog"
-    data-slot="popover-trigger"
-    {{ attributes.defaults({'data-action': 'popover#toggle'}) }}
+    {{ attributes }}
 >
     {##- The label of the button that opens the popover. -#}
     {%- block content %}{% endblock -%}
