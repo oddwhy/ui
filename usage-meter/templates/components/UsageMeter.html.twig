@@ -1,0 +1,35 @@
+{%- props
+    ## string The name of the quota.
+    label,
+    ## array What uses it, as `{label: string, value: float}`.
+    segments,
+    ## float The size of the quota.
+    limit,
+    ## string The unit.
+    unit = '',
+    ## int Decimals shown.
+    decimals = 1,
+    ## float The share from which the meter warns.
+    warnAt = 0.9
+-%}
+{%- set used = segments|reduce((sum, s) => sum + s.value, 0) -%}
+{%- set over = used > limit -%}
+{%- set scale = over ? used : limit -%}
+{%- set colors = ['bg-foreground', 'bg-signal', 'bg-success', 'bg-warning', 'bg-muted-foreground'] -%}
+<div data-slot="usage-meter" {{ attributes.defaults({class: 'grid w-full min-w-0 gap-3 text-sm'|tailwind_classes}) }}>
+    <div class="flex items-baseline justify-between gap-3">
+        <span class="font-medium">{{ label }}</span>
+        <span class="tabular-nums {{ over ? 'text-destructive' : (used >= limit * warnAt ? 'text-warning' : 'text-muted-foreground') }}">{{ used|number_format(decimals) }} {{ unit }} of {{ limit|number_format(decimals) }} {{ unit }}</span>
+    </div>
+    <div role="meter" aria-label="{{ label }}" aria-valuemin="0" aria-valuemax="{{ limit }}" aria-valuenow="{{ used }}" class="flex h-3 gap-0.5 overflow-hidden rounded-full bg-muted">
+        {% for segment in segments %}
+            <span class="h-full first:rounded-s-full {{ over ? 'bg-destructive' : colors[loop.index0 % 5] }}" style="width: {{ segment.value / scale * 100 }}%" title="{{ segment.label }}: {{ segment.value }} {{ unit }}"></span>
+        {% endfor %}
+    </div>
+    <ul class="m-0 flex list-none flex-wrap gap-x-5 gap-y-1.5 p-0 text-xs">
+        {% for segment in segments %}
+            <li class="flex items-center gap-1.5"><span class="size-2 rounded-full {{ colors[loop.index0 % 5] }}"></span>{{ segment.label }} <span class="text-muted-foreground tabular-nums">{{ segment.value|number_format(decimals) }}</span></li>
+        {% endfor %}
+        <li class="ms-auto text-muted-foreground tabular-nums">{{ over ? 'Over limit by ' ~ (used - limit)|number_format(decimals) : 'Free ' ~ (limit - used)|number_format(decimals) }} {{ unit }}</li>
+    </ul>
+</div>
