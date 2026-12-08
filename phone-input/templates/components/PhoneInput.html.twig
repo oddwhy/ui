@@ -1,0 +1,40 @@
+{%- props
+    ## string The label of the field.
+    label,
+    ## ?string The name sent with the form. It receives the number in E.164 form.
+    name = null,
+    ## string The ISO code of the first country.
+    defaultCountry = 'FR',
+    ## string The national number.
+    value = '',
+    ## ?string A hint shown under the field.
+    description = null,
+    ## ?string An error. It replaces the hint.
+    error = null
+-%}
+{%- set countries = [
+    {iso: 'FR', name: 'France', dial: '33', pattern: '# ## ## ## ##', trunk: '0'},
+    {iso: 'BE', name: 'Belgium', dial: '32', pattern: '### ## ## ##', trunk: '0'},
+    {iso: 'CH', name: 'Switzerland', dial: '41', pattern: '## ### ## ##', trunk: '0'},
+    {iso: 'DE', name: 'Germany', dial: '49', pattern: '### ########', trunk: '0'},
+    {iso: 'GB', name: 'United Kingdom', dial: '44', pattern: '#### ######', trunk: '0'},
+    {iso: 'ES', name: 'Spain', dial: '34', pattern: '### ### ###', trunk: ''},
+    {iso: 'IT', name: 'Italy', dial: '39', pattern: '### ### ####', trunk: ''},
+    {iso: 'SI', name: 'Slovenia', dial: '386', pattern: '## ### ###', trunk: '0'},
+    {iso: 'US', name: 'United States', dial: '1', pattern: '(###) ###-####', trunk: ''},
+    {iso: 'CA', name: 'Canada', dial: '1', pattern: '(###) ###-####', trunk: ''},
+] -%}
+<div data-slot="phone-input" {{ attributes.defaults({class: 'grid w-full min-w-0'|tailwind_classes, 'data-controller': 'phone-input'}) }}>
+    <span class="mb-2 text-sm font-medium">{{ label }}</span>
+    {% if name %}<input type="hidden" name="{{ name }}" data-phone-input-target="value">{% endif %}
+    <div class="flex min-h-11 items-center gap-1 rounded-control border bg-card ps-1 pe-3 focus-within:border-foreground {{ error ? 'border-destructive' : 'border-border hover:border-input' }}">
+        <select aria-label="Country" class="h-9 shrink-0 cursor-pointer rounded-[15px] border-0 bg-transparent px-2 text-sm outline-none hover:bg-muted" data-phone-input-target="country" data-action="change->phone-input#format">
+            {% for country in countries %}
+                <option value="{{ country.iso }}" data-dial="{{ country.dial }}" data-pattern="{{ country.pattern }}" data-trunk="{{ country.trunk }}" {{ country.iso == defaultCountry ? 'selected' }}>{{ country.iso }} +{{ country.dial }}</option>
+            {% endfor %}
+        </select>
+        <input type="tel" autocomplete="tel-national" aria-label="{{ label }}" value="{{ value }}" class="w-full min-w-0 border-0 bg-transparent text-sm tabular-nums outline-none" data-phone-input-target="input" data-action="input->phone-input#format">
+        <twig:ux:icon name="lucide:check" class="size-4 shrink-0 text-success opacity-0 transition-opacity" data-phone-input-target="check" />
+    </div>
+    {% if error or description %}<span class="pt-2 text-xs {{ error ? 'text-destructive' : 'text-muted-foreground' }}">{{ error ?: description }}</span>{% endif %}
+</div>
