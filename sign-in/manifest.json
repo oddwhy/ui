@@ -1,0 +1,23 @@
+{
+    "$schema": "../ui.oddwhy.si/vendor/symfony/ux-toolkit/schema-kit-recipe-v1.json",
+    "type": "block",
+    "name": "Sign In",
+    "copy-files": {
+        "templates/components/": "%COMPONENTS_DIR%/"
+    },
+    "dependencies": {
+        "recipe": [
+            "alert",
+            "button",
+            "checkbox",
+            "input",
+            "password-field",
+            "theme"
+        ],
+        "composer": [
+            "twig/html-extra:^3.24.0",
+            "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
+            "symfony/ux-twig-component:^3.5"
+        ]
+    }
+}

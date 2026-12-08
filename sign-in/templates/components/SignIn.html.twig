@@ -1,0 +1,29 @@
+{%- props
+    ## string The title of the card.
+    title = 'Welcome back',
+    ## ?string The URL of the form. Defaults to the current page, as `form_login` expects.
+    action = null,
+    ## string The last identifier typed.
+    lastUsername = '',
+    ## ?string The authentication error to show.
+    error = null,
+    ## ?string The CSRF token, sent in `_csrf_token`.
+    csrfToken = null,
+    ## ?string The URL of the password reset page.
+    forgotUrl = null,
+    ## ?string The URL of the sign up page.
+    signUpUrl = null
+-%}
+<form method="post" {% if action %}action="{{ action }}"{% endif %} data-slot="sign-in" {{ attributes.defaults({class: 'grid w-full max-w-sm gap-4 rounded-[2.125rem] border border-border bg-card p-8 shadow-raised'|tailwind_classes}) }}>
+    <h2 class="m-0 text-2xl font-medium tracking-tight">{{ title }}</h2>
+    {% if error %}<twig:Alert tone="danger" title="{{ error }}" />{% endif %}
+    <twig:Input label="Email" name="_username" type="email" value="{{ lastUsername }}" autocomplete="username" required />
+    <twig:PasswordField label="Password" name="_password" autocomplete="current-password" required />
+    {% if csrfToken %}<input type="hidden" name="_csrf_token" value="{{ csrfToken }}">{% endif %}
+    <div class="flex items-center justify-between gap-3">
+        <twig:Checkbox label="Remember me" name="_remember_me" field:class="-ms-3" />
+        {% if forgotUrl %}<a href="{{ forgotUrl }}" class="text-sm font-medium underline-offset-4 hover:underline">Forgot password?</a>{% endif %}
+    </div>
+    <twig:Button type="submit">Sign in</twig:Button>
+    {% if signUpUrl %}<p class="m-0 text-center text-sm text-muted-foreground">No account? <a href="{{ signUpUrl }}" class="font-medium text-foreground underline-offset-4 hover:underline">Create one</a></p>{% endif %}
+</form>
