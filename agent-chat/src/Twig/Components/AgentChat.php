@@ -10,12 +10,14 @@ use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveAction;
 use Symfony\UX\LiveComponent\Attribute\LiveArg;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
+use Symfony\UX\LiveComponent\ComponentToolsTrait;
 use Symfony\UX\LiveComponent\ComponentWithFormTrait;
 use Symfony\UX\LiveComponent\DefaultActionTrait;
 
 #[AsLiveComponent]
 final class AgentChat extends AbstractController
 {
+    use ComponentToolsTrait;
     use ComponentWithFormTrait;
     use DefaultActionTrait;
 
@@ -40,6 +42,8 @@ final class AgentChat extends AbstractController
 
         $this->answer($this->getForm()->get('prompt')->getData());
         $this->resetForm();
+        // A re-render keeps the value of the focused field, so the browser empties it.
+        $this->dispatchBrowserEvent('agent-chat:sent');
     }
 
     #[LiveAction]

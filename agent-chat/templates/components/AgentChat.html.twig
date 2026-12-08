@@ -4,7 +4,7 @@
     <twig:Conversation class="flex-1">
         <twig:Conversation:Content>
             {% if messages is empty %}
-                <p class="py-10 text-center text-sm text-muted-foreground">Ask a question to start the conversation.</p>
+                <p id="agent-chat-empty" class="py-10 text-center text-sm text-muted-foreground">Ask a question to start the conversation.</p>
             {% endif %}
             {% for message in messages %}
                 <div id="agent-chat-message-{{ loop.index0 }}">
@@ -25,7 +25,8 @@
                     </twig:Message>
                 </div>
             {% endfor %}
-            <div data-loading="show">
+            {#- The ids keep a re-render from reusing this hidden block for a message. -#}
+            <div id="agent-chat-loading" data-loading="show">
                 <twig:Reasoning streaming />
             </div>
         </twig:Conversation:Content>
@@ -40,7 +41,7 @@
             </twig:Suggestions>
         {% endif %}
         {{ form_start(form, {attr: {'data-action': 'live#action:prevent', 'data-live-action-param': 'send', 'data-model': 'norender|*'}}) }}
-            <twig:PromptInput as="div">
+            <twig:PromptInput as="div" data-action="agent-chat:sent@window->prompt-input#clear">
                 <twig:block name="field">{{ form_widget(form.prompt) }}</twig:block>
                 <twig:block name="toolbar">
                     {% if messages is not empty %}
