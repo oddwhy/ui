@@ -1,0 +1,29 @@
+{%- props
+    ## string The legend of the group.
+    label,
+    ## array The choices, as `{value: string, label: string, description?: string}`.
+    options,
+    ## ?string The selected value.
+    value = null,
+    ## ?string The name of the radios. Built from the label when omitted.
+    name = null
+-%}
+{%- set group = name ?: label|lower|replace({' ': '-'}) -%}
+<fieldset data-slot="radio-group" {{ attributes.defaults({class: 'grid min-w-0'|tailwind_classes, 'data-controller': 'radio-group', 'data-action': 'change->radio-group#move'}) }}>
+    <legend class="mb-2 text-sm font-medium">{{ label }}</legend>
+    <div class="relative grid gap-2">
+        <span aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 hidden rounded-control border border-foreground bg-foreground/5 transition-[translate,height] duration-[420ms] ease-spring motion-reduce:transition-none" data-radio-group-target="highlight"></span>
+        {% for option in options %}
+            <label class="group/option relative flex cursor-pointer items-center gap-3 rounded-control border border-border p-3 transition-colors hover:bg-muted/60" data-radio-group-target="option">
+                <input type="radio" name="{{ group }}" value="{{ option.value }}" class="peer sr-only" {{ option.value == value ? 'checked' }}>
+                <span aria-hidden="true" class="grid size-[17px] shrink-0 place-items-center rounded-full border border-input transition-[background-color,border-color,scale] peer-checked:border-foreground peer-checked:bg-foreground group-active/option:scale-90 peer-focus-visible:ring-2 peer-focus-visible:ring-ring">
+                    <span class="size-[7px] rounded-full bg-background"></span>
+                </span>
+                <span>
+                    <span class="block text-sm font-medium text-muted-foreground group-has-checked/option:text-foreground">{{ option.label }}</span>
+                    {% if option.description|default %}<span class="mt-0.5 block text-xs text-muted-foreground">{{ option.description }}</span>{% endif %}
+                </span>
+            </label>
+        {% endfor %}
+    </div>
+</fieldset>
