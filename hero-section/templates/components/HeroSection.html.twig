@@ -1,0 +1,27 @@
+{%- props
+    ## string The headline.
+    title,
+    ## string The text under it.
+    description,
+    ## ?string A short announcement above the headline.
+    eyebrow = null,
+    ## ?array The main action, as `{label: string, url: string}`.
+    primary = null,
+    ## ?array The second action, as `{label: string, url: string}`.
+    secondary = null
+-%}
+<section data-slot="hero-section" {{ attributes.defaults({class: 'w-full px-5 py-20 text-center'|tailwind_classes}) }}>
+    <div class="mx-auto grid max-w-3xl justify-items-center gap-5">
+        {% if eyebrow %}<twig:Badge pill outline icon="lucide:sparkles">{{ eyebrow }}</twig:Badge>{% endif %}
+        <twig:TextReveal as="h1" text="{{ title }}" class="text-4xl font-semibold tracking-tight text-balance sm:text-6xl" />
+        <p class="m-0 max-w-xl text-lg text-muted-foreground text-pretty">{{ description }}</p>
+        <div class="flex flex-wrap justify-center gap-3">
+            {% if primary %}<twig:Button as="a" href="{{ primary.url }}" size="lg">{{ primary.label }}</twig:Button>{% endif %}
+            {% if secondary %}<twig:Button as="a" href="{{ secondary.url }}" size="lg" variant="secondary">{{ secondary.label }}</twig:Button>{% endif %}
+        </div>
+        <div class="mt-8 w-full empty:hidden">
+            {##- A figure under the actions, for example a screenshot. -#}
+            {%- block content %}{% endblock -%}
+        </div>
+    </div>
+</section>
