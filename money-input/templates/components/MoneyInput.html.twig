@@ -1,0 +1,40 @@
+{%- props
+    ## string The label of the field.
+    label,
+    ## ?float The amount.
+    value = null,
+    ## ?string The name sent with the form. It receives a plain decimal number.
+    name = null,
+    ## string The ISO code of the currency.
+    currency = 'EUR',
+    ## array The currencies offered. The choice is sent as `name_currency`.
+    currencies = ['EUR', 'USD', 'GBP', 'CHF', 'JPY'],
+    ## ?float The lowest amount.
+    min = null,
+    ## ?float The highest amount.
+    max = null,
+    ## array Amounts offered as quick additions.
+    quickAdd = [10, 50, 100],
+    ## string The locale used to write the amount.
+    locale = 'en-US'
+-%}
+{%- set low = min -%}
+{%- set high = max -%}
+<div data-slot="money-input" data-money-input-locale-value="{{ locale }}" {% if low is not null %}data-money-input-min-value="{{ low }}"{% endif %} {% if high is not null %}data-money-input-max-value="{{ high }}"{% endif %} {{ attributes.defaults({class: 'grid w-full min-w-0'|tailwind_classes, 'data-controller': 'money-input'}) }}>
+    <span class="mb-2 text-sm font-medium">{{ label }}</span>
+    {% if name %}<input type="hidden" name="{{ name }}" value="{{ value }}" data-money-input-target="value">{% endif %}
+    <div class="flex min-h-[3.125rem] items-center gap-2 rounded-control border border-border bg-card ps-4 pe-1.5 transition-colors hover:border-input focus-within:border-foreground">
+        <input type="text" inputmode="decimal" aria-label="{{ label }}" value="{{ value }}" placeholder="0.00" class="w-full min-w-0 border-0 bg-transparent text-xl font-medium tabular-nums outline-none" data-money-input-target="input" data-action="focus->money-input#edit blur->money-input#commit input->money-input#sync keydown->money-input#keys">
+        <select aria-label="Currency" {% if name %}name="{{ name }}_currency"{% endif %} class="h-9 shrink-0 cursor-pointer rounded-[15px] border-0 bg-muted px-2 text-sm font-medium outline-none" data-money-input-target="currency" data-action="change->money-input#commit">
+            {% for code in currencies %}<option {{ code == currency ? 'selected' }}>{{ code }}</option>{% endfor %}
+        </select>
+    </div>
+    <span class="pt-2 text-xs text-warning empty:hidden" aria-live="polite" data-money-input-target="limit"></span>
+    {% if quickAdd %}
+        <div class="mt-2 flex flex-wrap gap-1.5">
+            {% for amount in quickAdd %}
+                <button type="button" class="rounded-full border border-border bg-card px-3 py-1 text-xs font-medium tabular-nums hover:bg-muted active:scale-95" data-action="money-input#add" data-money-input-amount-param="{{ amount }}">+{{ amount }}</button>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
