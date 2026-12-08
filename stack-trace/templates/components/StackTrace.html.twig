@@ -1,0 +1,62 @@
+{%- props
+    ## string The raw error. The first line is the message, the next ones are PHP or JavaScript frames.
+    trace,
+    ## boolean Whether frames from vendor, node_modules and internal code are folded.
+    hideInternal = true
+-%}
+{%- set lines = trace|trim|split("\n") -%}
+{%- set frames = [] -%}
+{%- for raw in lines|slice(1) -%}
+    {%- set line = raw|trim -%}
+    {%- if line -%}
+        {%- set function = '' -%}
+        {%- set file = line -%}
+        {%- set number = '' -%}
+        {%- if line matches '/^#[0-9]+ /' -%}
+            {#- PHP: "#0 /app/src/Foo.php(42): App\Foo->bar()" -#}
+            {%- set rest = line|split(' ', 2)|last -%}
+            {%- set parts = rest|split('): ', 2) -%}
+            {%- if parts|length == 2 -%}
+                {%- set location = parts|first|split('(') -%}
+                {%- set number = location|last -%}
+                {%- set file = location|slice(0, -1)|join('(') -%}
+                {%- set function = parts|last -%}
+            {%- else -%}
+                {%- set file = rest -%}
+            {%- endif -%}
+        {%- elseif line starts with 'at ' -%}
+            {#- JavaScript: "at render (/app/view.js:12:5)" -#}
+            {%- set parts = line|slice(3)|split(' (', 2) -%}
+            {%- set function = parts|length == 2 ? parts|first : '(anonymous)' -%}
+            {%- set location = parts|last|trim(')', 'right')|split(':') -%}
+            {%- set number = location|length > 2 ? location|slice(-2, 1)|first : '' -%}
+            {%- set file = location|length > 2 ? location|slice(0, -2)|join(':') : location|join(':') -%}
+        {%- endif -%}
+        {%- set frames = frames|merge([{function: function, file: file, number: number, internal: line matches '~vendor/|node_modules|node:|internal~'}]) -%}
+    {%- endif -%}
+{%- endfor -%}
+{%- set internal = frames|filter(f => f.internal)|length -%}
+<div data-slot="stack-trace" {{ attributes.defaults({class: 'overflow-hidden rounded-xl border border-destructive/30 bg-card text-sm'|tailwind_classes, 'data-controller': 'stack-trace'}) }}>
+    <div class="flex items-start gap-2.5 border-b border-destructive/20 bg-destructive/5 px-3 py-2.5">
+        <twig:ux:icon name="lucide:circle-x" class="mt-0.5 size-4 shrink-0 text-destructive" />
+        <p class="flex-1 font-mono text-xs leading-relaxed font-medium break-all text-destructive">{{ lines|first }}</p>
+        <twig:CopyButton value="{{ trace }}" label="Copy stack trace" class="-m-1" />
+    </div>
+    <ol class="grid font-mono text-xs">
+        {% for frame in frames %}
+            <li class="flex items-baseline gap-3 border-b border-border/60 px-3 py-1.5 last:border-b-0 {{ frame.internal ? 'text-muted-foreground/70' }}" {% if frame.internal %}data-stack-trace-target="internal" {{ hideInternal ? 'hidden' }}{% endif %}>
+                <span class="w-28 shrink-0 truncate sm:w-48" title="{{ frame.function }}">{{ frame.function }}</span>
+                <span class="flex min-w-0 text-muted-foreground">
+                    <span class="truncate [direction:rtl]"><bdi>{{ frame.file }}</bdi></span>
+                    {% if frame.number %}<span class="shrink-0">:{{ frame.number }}</span>{% endif %}
+                </span>
+            </li>
+        {% endfor %}
+    </ol>
+    {% if internal and hideInternal %}
+        <button type="button" aria-expanded="false" class="flex w-full items-center justify-center gap-1 border-t border-border py-1.5 text-[0.6875rem] text-muted-foreground hover:bg-muted hover:text-foreground" data-action="stack-trace#toggle">
+            <twig:ux:icon name="lucide:chevrons-up-down" class="size-3.5" />
+            <span data-stack-trace-target="label" data-closed="{{ internal }} library frames">{{ internal }} library frames</span>
+        </button>
+    {% endif %}
+</div>
