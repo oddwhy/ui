@@ -1,0 +1,40 @@
+{%- props
+    ## string The label of the slider.
+    label,
+    ## float The current value.
+    value = 50,
+    ## float The lowest value.
+    min = 0,
+    ## float The highest value.
+    max = 100,
+    ## float The step between two ticks.
+    step = 1,
+    ## int Every how many ticks a number is written.
+    majorEvery = 10,
+    ## int Pixels between two ticks.
+    spacing = 10,
+    ## string The unit written after the value.
+    unit = '',
+    ## ?string The name sent with the form.
+    name = null
+-%}
+{%- set low = min -%}
+{%- set high = max -%}
+{%- set ticks = ((high - low) / step)|round -%}
+<div data-slot="ruler-slider" data-ruler-slider-min-value="{{ low }}" data-ruler-slider-max-value="{{ high }}" data-ruler-slider-step-value="{{ step }}" data-ruler-slider-spacing-value="{{ spacing }}" {{ attributes.defaults({class: 'grid w-full min-w-0 justify-items-center gap-1 text-sm select-none'|tailwind_classes, 'data-controller': 'ruler-slider'}) }}>
+    <span class="font-medium text-muted-foreground">{{ label }}</span>
+    <output class="text-3xl font-medium tabular-nums"><span data-ruler-slider-target="output">{{ value }}</span> <span class="text-base text-muted-foreground">{{ unit }}</span></output>
+    {% if name %}<input type="hidden" name="{{ name }}" value="{{ value }}" data-ruler-slider-target="input">{% endif %}
+    <div role="slider" tabindex="0" aria-label="{{ label }}" aria-valuemin="{{ low }}" aria-valuemax="{{ high }}" aria-valuenow="{{ value }}" class="relative h-[4.5rem] w-full cursor-grab touch-none overflow-hidden rounded-control [mask-image:linear-gradient(to_right,transparent,black_20%,black_80%,transparent)] active:cursor-grabbing" data-ruler-slider-target="area" data-action="pointerdown->ruler-slider#start pointermove->ruler-slider#drag pointerup->ruler-slider#end pointercancel->ruler-slider#end keydown->ruler-slider#keys">
+        <span class="absolute top-3 left-1/2 flex" data-ruler-slider-target="tape" style="translate: {{ -((value - low) / step) * spacing }}px 0">
+            {% for i in 0..ticks %}
+                {% set major = i % majorEvery == 0 %}
+                <span class="relative block shrink-0" style="width: {{ spacing }}px">
+                    <span class="absolute left-0 w-px -translate-x-1/2 {{ major ? 'h-8 bg-foreground/50' : 'h-4 bg-foreground/20' }}"></span>
+                    {% if major %}<span class="absolute top-9 left-0 -translate-x-1/2 text-xs text-muted-foreground tabular-nums">{{ low + i * step }}</span>{% endif %}
+                </span>
+            {% endfor %}
+        </span>
+        <span aria-hidden="true" class="absolute top-1.5 left-1/2 h-11 w-0.5 -translate-x-1/2 rounded-full bg-signal"></span>
+    </div>
+</div>
