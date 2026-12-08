@@ -3,6 +3,7 @@
 namespace App;
 
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
+use Symfony\Component\Config\Resource\GlobResource;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\HttpKernel\Kernel as BaseKernel;
 
@@ -20,6 +21,10 @@ class Kernel extends BaseKernel
         $kitDir = \dirname($this->getProjectDir());
         // This application is a directory of the kit too, but it is not a recipe.
         $site = basename($this->getProjectDir());
+
+        // In dev, rebuild the container when a recipe gets its first template or controller.
+        $container->addResource(new GlobResource($kitDir, '/*/templates/components/*.twig', false));
+        $container->addResource(new GlobResource($kitDir, '/*/assets/controllers/*.js', false));
 
         $twigPaths = [];
         foreach (glob($kitDir.'/*/templates', \GLOB_ONLYDIR) ?: [] as $dir) {
