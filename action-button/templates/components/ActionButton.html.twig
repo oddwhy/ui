@@ -1,0 +1,24 @@
+{%- props
+    ## string The label at rest.
+    label,
+    ## string The label while the action runs.
+    pendingLabel = 'Saving',
+    ## string The label once it succeeded.
+    successLabel = 'Saved',
+    ## string The label when it failed.
+    failureLabel = 'Try again',
+    ## ?string A URL called with a POST. Without it, handle `action-button:run` yourself.
+    url = null,
+    ## ?string The CSRF token sent with that POST, in the `_token` field.
+    csrfToken = null,
+    ## int Milliseconds before the button returns to rest.
+    resetAfter = 2400
+-%}
+<button type="button" data-slot="action-button" data-state="idle" data-action-button-url-value="{{ url }}" data-action-button-token-value="{{ csrfToken }}" data-action-button-reset-value="{{ resetAfter }}" {{ attributes.defaults({class: 'group/action inline-grid min-h-11 cursor-pointer place-items-center rounded-control border border-foreground bg-foreground px-5 text-sm font-medium text-background transition-[background-color,border-color,scale] active:scale-[0.97] data-[state=success]:border-success data-[state=success]:bg-success data-[state=failure]:border-destructive data-[state=failure]:bg-destructive'|tailwind_classes, 'data-controller': 'action-button', 'data-action': 'action-button#run'}) }}>
+    <span aria-live="polite" class="col-start-1 row-start-1 grid place-items-center">
+        <span class="col-start-1 row-start-1 transition-[opacity,translate] group-[:not([data-state=idle])]/action:-translate-y-1 group-[:not([data-state=idle])]/action:opacity-0">{{ label }}</span>
+        <span class="invisible col-start-1 row-start-1 flex items-center gap-2 group-data-[state=pending]/action:visible"><span class="size-4 animate-spin rounded-full border-[1.5px] border-current border-r-transparent"></span>{{ pendingLabel }}</span>
+        <span class="invisible col-start-1 row-start-1 flex items-center gap-2 group-data-[state=success]/action:visible"><twig:ux:icon name="lucide:check" class="size-4" />{{ successLabel }}</span>
+        <span class="invisible col-start-1 row-start-1 flex items-center gap-2 group-data-[state=failure]/action:visible"><twig:ux:icon name="lucide:rotate-ccw" class="size-4" />{{ failureLabel }}</span>
+    </span>
+</button>
