@@ -1,0 +1,12 @@
+{%- props
+    ## mixed The value to show.
+    data,
+    ## int Levels open at first.
+    depth = 2,
+    ## string The accessible name of the viewer.
+    label = 'JSON'
+-%}
+<div role="group" aria-label="{{ label }}" data-slot="json-viewer" {{ attributes.defaults({class: 'relative w-full overflow-x-auto rounded-panel border border-border bg-card p-4 font-mono text-xs leading-6'|tailwind_classes}) }}>
+    <twig:CopyButton value="{{ data|json_encode(constant('JSON_PRETTY_PRINT')) }}" label="Copy JSON" class="absolute top-2 right-2" />
+    <twig:JsonViewer:Node value="{{ data }}" open="{{ depth }}" />
+</div>

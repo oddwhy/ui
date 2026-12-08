@@ -1,0 +1,28 @@
+{%- props
+    ## mixed The value of the node.
+    value,
+    ## ?string The key of the node in its parent.
+    key = null,
+    ## int Levels still open under this node.
+    open = 1
+-%}
+{%- if value is iterable -%}
+    {%- set sequence = value is sequence -%}
+    <details class="group/json" {{ open > 0 ? 'open' }}>
+        <summary class="flex cursor-pointer list-none items-center gap-1 rounded hover:bg-muted [&::-webkit-details-marker]:hidden">
+            <twig:ux:icon name="lucide:chevron-right" class="size-3 text-muted-foreground group-open/json:rotate-90" />
+            {% if key is not null %}<span class="text-signal">{{ key }}:</span>{% endif %}
+            <span class="text-muted-foreground">{{ sequence ? '[' : '{' }} {{ value|length }} {{ sequence ? 'items ]' : 'keys }' }}</span>
+        </summary>
+        <div class="ms-1.5 border-s border-border ps-3">
+            {% for childKey, child in value %}
+                <twig:JsonViewer:Node value="{{ child }}" key="{{ childKey }}" open="{{ open - 1 }}" />
+            {% endfor %}
+        </div>
+    </details>
+{%- else -%}
+    <div class="ps-4">
+        {% if key is not null %}<span class="text-signal">{{ key }}:</span>{% endif %}
+        <span class="{{ value is null ? 'text-muted-foreground' : (value is same as(true) or value is same as(false) ? 'text-warning' : '') }}">{{ value|json_encode(constant('JSON_UNESCAPED_SLASHES') b-or constant('JSON_UNESCAPED_UNICODE')) }}</span>
+    </div>
+{%- endif -%}
