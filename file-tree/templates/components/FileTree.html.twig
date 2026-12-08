@@ -1,0 +1,15 @@
+{%- props
+    ## array The nodes, as `{name: string, children?: array, status?: 'added'|'modified'|'deleted'}`.
+    tree,
+    ## ?string The path of the selected file.
+    selected = null,
+    ## array The paths of the folders that are open.
+    expanded = []
+-%}
+<div data-slot="file-tree" {{ attributes.defaults({class: 'rounded-xl border border-border bg-card p-1.5'|tailwind_classes, 'data-controller': 'file-tree'}) }}>
+    <ul role="tree" aria-label="Files">
+        {% for node in tree %}
+            <twig:FileTree:Node node="{{ node }}" path="{{ node.name }}" depth="{{ 0 }}" selected="{{ selected }}" expanded="{{ expanded }}" />
+        {% endfor %}
+    </ul>
+</div>

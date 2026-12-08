@@ -1,0 +1,32 @@
+{%- props node, path, depth = 0, selected = null, expanded = [] -%}
+{%- set folder = node.children is defined -%}
+{%- set open = path in expanded -%}
+{%- set tone = {added: 'text-success', modified: 'text-warning', deleted: 'text-destructive'} -%}
+{%- set status = node.status|default(null) -%}
+<li role="treeitem" {% if folder %}aria-expanded="{{ open ? 'true' : 'false' }}"{% endif %} aria-selected="{{ selected == path ? 'true' : 'false' }}" class="group/node">
+    <button
+        type="button"
+        class="flex h-7 w-full items-center gap-1.5 rounded-md pe-2 text-left font-mono text-xs outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 group-aria-selected/node:[&:first-child]:bg-accent"
+        style="padding-inline-start: {{ 6 + depth * 14 }}px"
+        data-file-tree-target="item"
+        data-file-tree-path-param="{{ path }}"
+        data-action="{{ folder ? 'file-tree#toggle' : 'file-tree#select' }} keydown->file-tree#navigate"
+    >
+        {% if folder %}
+            <twig:ux:icon name="lucide:chevron-right" class="size-3.5 shrink-0 text-muted-foreground transition-transform duration-200 ease-cue [[aria-expanded=true]>button>&]:rotate-90" />
+            <twig:ux:icon name="lucide:folder" class="size-3.5 shrink-0 text-muted-foreground" />
+        {% else %}
+            <span class="w-3.5 shrink-0"></span>
+            <twig:ux:icon name="lucide:file" class="size-3.5 shrink-0 text-muted-foreground" />
+        {% endif %}
+        <span class="truncate {{ status ? tone[status] }} {{ status == 'deleted' ? 'line-through' }}">{{ node.name }}</span>
+        {% if status %}<span class="ms-auto text-[0.625rem] font-semibold {{ tone[status] }}">{{ status|first|upper }}</span>{% endif %}
+    </button>
+    {% if folder %}
+        <ul role="group" {{ open ? '' : 'hidden' }}>
+            {% for child in node.children %}
+                <twig:FileTree:Node node="{{ child }}" path="{{ path ~ '/' ~ child.name }}" depth="{{ depth + 1 }}" selected="{{ selected }}" expanded="{{ expanded }}" />
+            {% endfor %}
+        </ul>
+    {% endif %}
+</li>
