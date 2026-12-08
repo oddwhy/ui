@@ -1,0 +1,27 @@
+{%- props
+    ## array The messages, as `{message: string, action?: {label: string, href: string}, countdownTo?: string}`.
+    messages,
+    ## string The key used to remember a dismissal in the browser.
+    id = 'announcement',
+    ## int Milliseconds between two messages.
+    interval = 6000,
+    ## boolean Whether the bar can be closed.
+    dismissible = true
+-%}
+<section aria-label="Announcements" data-slot="announcement-bar" data-announcement-bar-key-value="{{ id }}" data-announcement-bar-interval-value="{{ interval }}" {{ attributes.defaults({class: 'flex w-full items-center gap-3 border-b border-border bg-muted px-3 py-2 text-sm'|tailwind_classes, 'data-controller': 'announcement-bar', 'data-action': 'pointerenter->announcement-bar#pause pointerleave->announcement-bar#play focusin->announcement-bar#pause focusout->announcement-bar#play'}) }}>
+    <div class="grid min-w-0 flex-1 text-center">
+        {% for announcement in messages %}
+            <p class="col-start-1 row-start-1 m-0 transition-[opacity,translate,visibility] duration-300 data-[hidden]:invisible data-[hidden]:translate-y-2 data-[hidden]:opacity-0" data-announcement-bar-target="message" {% if not loop.first %}data-hidden{% endif %}>
+                {{ announcement.message }}
+                {% if announcement.countdownTo|default %}<span class="ms-1 font-medium tabular-nums" data-announcement-bar-target="countdown" data-until="{{ announcement.countdownTo }}"></span>{% endif %}
+                {% set link = announcement.action|default(null) %}
+                {% if link %}<a href="{{ link.href matches '~^(https?://|/|[#])~i' ? link.href : '#' }}" class="ms-2 font-medium underline underline-offset-4">{{ link.label }}</a>{% endif %}
+            </p>
+        {% endfor %}
+    </div>
+    {% if dismissible %}
+        <button type="button" aria-label="Dismiss announcements" class="grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-card hover:text-foreground" data-action="announcement-bar#dismiss">
+            <twig:ux:icon name="lucide:x" class="size-4" />
+        </button>
+    {% endif %}
+</section>
