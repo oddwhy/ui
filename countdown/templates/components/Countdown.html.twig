@@ -1,0 +1,20 @@
+{%- props
+    ## string The date to count to, in any format `date()` accepts.
+    to,
+    ## string The accessible name of the countdown.
+    label = 'Time left',
+    ## string The text shown once the date is reached.
+    doneLabel = 'It is time'
+-%}
+{%- set left = max(0, (to|date('U')) - ('now'|date('U'))) -%}
+<div role="timer" aria-label="{{ label }}" data-slot="countdown" data-countdown-to-value="{{ to|date('c') }}" {{ attributes.defaults({class: 'inline-grid justify-items-center gap-2'|tailwind_classes, 'data-controller': 'countdown'}) }}>
+    <div class="flex gap-2" data-countdown-target="units">
+        {% for unit, amount in {days: left // 86400, hours: (left % 86400) // 3600, minutes: (left % 3600) // 60, seconds: left % 60} %}
+            <div class="grid w-16 justify-items-center rounded-control border border-border bg-card py-2">
+                <span class="text-2xl font-medium tabular-nums" data-countdown-target="{{ unit }}">{{ '%02d'|format(amount) }}</span>
+                <span class="text-[0.6875rem] text-muted-foreground">{{ unit }}</span>
+            </div>
+        {% endfor %}
+    </div>
+    <p class="m-0 text-sm font-medium" data-countdown-target="done" hidden>{{ doneLabel }}</p>
+</div>
