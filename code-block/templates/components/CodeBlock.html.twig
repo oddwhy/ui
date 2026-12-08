@@ -1,0 +1,32 @@
+{%- props
+    ## string The code to show.
+    code,
+    ## ?string The language label.
+    language = null,
+    ## ?string The file name.
+    filename = null,
+    ## array The line numbers to highlight, starting at 1.
+    highlight = [],
+    ## boolean Whether line numbers are shown.
+    lineNumbers = true
+-%}
+<div data-slot="code-block" {{ attributes.defaults({class: 'group/code overflow-hidden rounded-xl border border-border bg-muted/30 text-sm'|tailwind_classes, 'data-controller': 'code-block'}) }}>
+    <div class="flex items-center gap-2 border-b border-border py-1.5 ps-3 pe-2">
+        {% if filename %}<span class="truncate font-mono text-xs">{{ filename }}</span>{% endif %}
+        {% if language %}<span class="ou-label">{{ language }}</span>{% endif %}
+        <span class="ms-auto flex items-center gap-0.5">
+            <button type="button" aria-label="Wrap lines" aria-pressed="false" class="grid size-7 place-items-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-muted aria-pressed:text-foreground" data-action="code-block#toggleWrap">
+                <twig:ux:icon name="lucide:wrap-text" class="size-3.5" />
+            </button>
+            <twig:CopyButton value="{{ code }}" label="Copy code" />
+        </span>
+    </div>
+    <pre class="overflow-x-auto py-2.5 font-mono text-xs leading-6 group-data-[wrap]/code:whitespace-pre-wrap"><code>
+        {%- for line in code|trim("\n", 'right')|split("\n") -%}
+            <span class="block pe-4 {{ loop.index in highlight ? 'bg-signal/15 shadow-[inset_2px_0_0_var(--signal)]' }}">
+                {%- if lineNumbers %}<span class="inline-block w-10 pe-3 text-right text-muted-foreground/60 select-none">{{ loop.index }}</span>{% endif -%}
+                <span class="{{ lineNumbers ? '' : 'ps-4' }}">{{ line ?: ' ' }}</span>
+            </span>
+        {%- endfor -%}
+    </code></pre>
+</div>
