@@ -1,4 +1,15 @@
-{%- props node, path, depth = 0, selected = null, expanded = [] -%}
+{%- props
+    ## array The node to render.
+    node,
+    ## string The path of the node from the root of the tree.
+    path,
+    ## int The depth of the node, used for the indentation.
+    depth = 0,
+    ## ?string The path of the selected file.
+    selected = null,
+    ## array The paths of the folders that are open.
+    expanded = []
+-%}
 {%- set folder = node.children is defined -%}
 {%- set open = path in expanded -%}
 {%- set tone = {added: 'text-success', modified: 'text-warning', deleted: 'text-destructive'} -%}
