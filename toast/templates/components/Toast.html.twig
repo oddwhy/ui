@@ -1,0 +1,21 @@
+{%- props
+    ## string The title of the message.
+    title,
+    ## ?string A second line.
+    description = null,
+    ## 'success'|'info'|'warning'|'error' The kind of message.
+    type = 'success',
+    ## int Milliseconds before it leaves. Use 0 to keep it.
+    duration = 4500
+-%}
+{%- set icons = {success: ['lucide:circle-check', 'text-success'], info: ['lucide:info', 'text-signal'], warning: ['lucide:triangle-alert', 'text-warning'], error: ['lucide:circle-x', 'text-destructive']} -%}
+<div role="{{ type == 'error' ? 'alert' : 'status' }}" data-slot="toast" data-toast-duration-value="{{ duration }}" {{ attributes.defaults({class: 'flex w-[min(100%,26rem)] min-w-0 items-start gap-3 rounded-panel border border-border bg-popover py-3.5 ps-4 pe-3.5 text-popover-foreground shadow-overlay motion-safe:animate-enter'|tailwind_classes, 'data-controller': 'toast', 'data-action': 'pointerenter->toast#pause pointerleave->toast#resume focusin->toast#pause focusout->toast#resume'}) }}>
+    <twig:ux:icon name="{{ icons[type][0] }}" class="mt-0.5 size-5 shrink-0 {{ icons[type][1] }}" />
+    <div class="grid min-w-0 flex-1 gap-0.5 text-sm">
+        <span class="font-medium">{{ title }}</span>
+        {% if description %}<span class="text-muted-foreground">{{ description }}</span>{% endif %}
+    </div>
+    <button type="button" aria-label="Dismiss" class="grid size-7 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground" data-action="toast#dismiss">
+        <twig:ux:icon name="lucide:x" class="size-4" />
+    </button>
+</div>
