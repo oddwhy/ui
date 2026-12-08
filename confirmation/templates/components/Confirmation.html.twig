@@ -11,7 +11,7 @@
     action = null,
     ## ?string The CSRF token sent with that POST, in the `_token` field.
     csrfToken = null,
-    ## ?string `approved` or `denied` to render a past decision.
+    ## ?string A past decision to render: `approved` or `denied`.
     decision = null
 -%}
 {%- set tag = action ? 'form' : 'div' -%}
