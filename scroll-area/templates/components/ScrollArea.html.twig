@@ -1,0 +1,23 @@
+{%- props
+    ## 'vertical'|'horizontal' The direction of the scroll.
+    orientation = 'vertical',
+    ## int The size of the fade, in pixels.
+    fade = 28,
+    ## ?string The accessible name of the region.
+    label = null
+-%}
+<div
+    data-slot="scroll-area"
+    data-scroll-area-fade-value="{{ fade }}"
+    data-scroll-area-horizontal-value="{{ orientation == 'horizontal' ? 'true' : 'false' }}"
+    tabindex="0"
+    {% if label %}role="region" aria-label="{{ label }}"{% endif %}
+    {{ attributes.defaults({
+        class: ('min-h-0 min-w-0 overscroll-contain [scrollbar-width:thin] ' ~ (orientation == 'horizontal' ? 'overflow-x-auto' : 'overflow-y-auto'))|tailwind_classes,
+        'data-controller': 'scroll-area',
+        'data-action': 'scroll->scroll-area#update:passive',
+    }) }}
+>
+    {##- The content that scrolls. -#}
+    {%- block content %}{% endblock -%}
+</div>
