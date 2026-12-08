@@ -1,0 +1,23 @@
+{%- props
+    ## string The name of the action.
+    label,
+    ## ?string The shortcut, for example `mod+shift+k`. `mod` is Command on a Mac and Ctrl elsewhere.
+    value = null,
+    ## ?string The name sent with the form.
+    name = null,
+    ## boolean Whether a modifier key is required.
+    requireModifier = true
+-%}
+<div data-slot="shortcut-recorder" data-shortcut-recorder-require-modifier-value="{{ requireModifier ? 'true' : 'false' }}" data-shortcut-recorder-shortcut-value="{{ value }}" {{ attributes.defaults({class: 'flex w-full min-w-0 flex-wrap items-center justify-between gap-3 text-sm'|tailwind_classes, 'data-controller': 'shortcut-recorder'}) }}>
+    <span class="font-medium">{{ label }}</span>
+    {% if name %}<input type="hidden" name="{{ name }}" value="{{ value }}" data-shortcut-recorder-target="input">{% endif %}
+    <span class="flex items-center gap-1">
+        <button type="button" aria-label="Record a shortcut for {{ label }}" class="group/record flex min-h-9 min-w-32 items-center justify-center gap-1 rounded-control border border-border bg-card px-3 hover:border-input data-[recording]:border-foreground data-[recording]:motion-safe:animate-pulse" data-shortcut-recorder-target="button" data-action="shortcut-recorder#record keydown->shortcut-recorder#capture blur->shortcut-recorder#stop">
+            <span class="flex items-center gap-1" data-shortcut-recorder-target="keys">{{ value ?: 'Not set' }}</span>
+        </button>
+        <button type="button" aria-label="Clear shortcut" class="grid size-9 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground" data-action="shortcut-recorder#clear">
+            <twig:ux:icon name="lucide:x" class="size-4" />
+        </button>
+    </span>
+    <span class="w-full text-xs text-muted-foreground empty:hidden" aria-live="polite" data-shortcut-recorder-target="hint"></span>
+</div>
