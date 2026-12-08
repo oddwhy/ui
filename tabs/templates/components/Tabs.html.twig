@@ -1,0 +1,26 @@
+{%- props
+    ## array The tabs, as `{value: string, label: string, icon?: string}`.
+    tabs,
+    ## ?string The value of the open tab. Defaults to the first one.
+    value = null,
+    ## string The accessible name of the tab list.
+    label = 'Sections'
+-%}
+{%- set active = value ?: (tabs|first).value -%}
+<div data-slot="tabs" data-tabs-active-value="{{ active }}" {{ attributes.defaults({class: 'w-full min-w-0'|tailwind_classes, 'data-controller': 'tabs'}) }}>
+    <div class="inline-flex max-w-full rounded-control border border-border bg-muted">
+        <div role="tablist" aria-label="{{ label }}" class="relative isolate flex min-w-0 gap-0.5 overflow-x-auto p-[3px] [scrollbar-width:none]">
+            <span aria-hidden="true" class="absolute top-[3px] left-0 -z-10 h-9 rounded-[14px] border border-border bg-card shadow-sm transition-[translate,width] duration-[420ms] ease-spring" data-tabs-target="pill"></span>
+            {% for tab in tabs %}
+                <button type="button" role="tab" aria-selected="{{ tab.value == active ? 'true' : 'false' }}" tabindex="{{ tab.value == active ? 0 : -1 }}" class="flex min-h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-[14px] px-3.5 text-sm font-medium whitespace-nowrap text-muted-foreground hover:text-foreground aria-selected:text-foreground" data-tabs-target="tab" data-value="{{ tab.value }}" data-action="tabs#select keydown->tabs#keys">
+                    {% if tab.icon|default %}<twig:ux:icon name="{{ tab.icon }}" class="size-4" />{% endif %}
+                    {{ tab.label }}
+                </button>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="mt-4" data-tabs-target="panels">
+        {##- One element per tab, with `data-tab="value"`. -#}
+        {%- block content %}{% endblock -%}
+    </div>
+</div>
