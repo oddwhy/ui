@@ -1,0 +1,12 @@
+{%- props
+    ## string The text.
+    text,
+    ## string The HTML tag.
+    as = 'p'
+-%}
+{%- set tag = as in ['p', 'h1', 'h2', 'h3', 'span', 'div'] ? as : 'p' -%}
+<{{ tag }} data-slot="text-reveal" {{ attributes.defaults({class: 'm-0'|tailwind_classes, 'data-controller': 'text-reveal', 'aria-label': text}) }}>
+    {%- for word in text|split(' ') -%}
+        <span aria-hidden="true" class="inline-block transition-[opacity,translate,filter] duration-500 ease-spring" style="transition-delay: {{ loop.index0 * 40 }}ms" data-text-reveal-target="word">{{ word }}</span>{{ loop.last ? '' : ' ' }}
+    {%- endfor -%}
+</{{ tag }}>
