@@ -21,6 +21,10 @@
     depth = null,
     ## ?float Edge rounding of SVG and image assets, from 0 to 1. Defaults to 0.1.
     bevel = null,
+    ## ?float Steps of the edge rounding: 1 cuts flat, sharp facets like a prism. Defaults to 12.
+    bevelSegments = null,
+    ## ?boolean Whether the reflections come from the studio even over a backdrop image, which makes them crisper.
+    studioLight = null,
     ## ?string Color of the ring light of the studio. Defaults to `#066aff`.
     highlight = null,
     ## ?float Brightness of the studio lighting. Defaults to 1.
@@ -41,7 +45,7 @@
     rotationIntensity = null,
     ## ?float Speed of the floating and rocking animations. Defaults to 2.
     floatSpeed = null,
-    ## ?boolean Whether dragging turns the camera. Defaults to true.
+    ## ?boolean Whether dragging turns the object. Defaults to true.
     orbit = null,
     ## ?boolean Whether the wheel and the pinch gesture zoom. Defaults to false.
     zoom = null,
@@ -58,7 +62,7 @@
 -%}
 {%- set options = {
     src: src, ior: ior, thickness: thickness, roughness: roughness, dispersion: dispersion, clearcoat: clearcoat,
-    tint: tint, tintDensity: tintDensity, depth: depth, bevel: bevel, highlight: highlight,
+    tint: tint, tintDensity: tintDensity, depth: depth, bevel: bevel, bevelSegments: bevelSegments, studioLight: studioLight, highlight: highlight,
     environmentIntensity: environmentIntensity, background: background, backgroundImage: backgroundImage,
     scale: scale, xOffset: xOffset, yOffset: yOffset, floatIntensity: floatIntensity,
     rotationIntensity: rotationIntensity, floatSpeed: floatSpeed, orbit: orbit, zoom: zoom,
@@ -66,6 +70,6 @@
     dracoDecoderPath: dracoDecoderPath,
 }|filter(value => value is not null) -%}
 <div data-slot="glass-object" data-glass-object-options-value="{{ options|json_encode }}" {{ attributes.defaults({class: 'relative h-96 w-full'|tailwind_classes, 'data-controller': 'glass-object'}) }}>
-    <canvas role="img" aria-label="{{ label }}" class="absolute inset-0 block size-full touch-none" data-glass-object-target="canvas"></canvas>
+    <canvas role="img" aria-label="{{ label }}" class="absolute inset-0 block size-full" data-glass-object-target="canvas"></canvas>
     <p class="absolute inset-0 m-0 grid place-items-center p-4 text-center text-sm text-muted-foreground" data-glass-object-target="fallback" hidden>{{ label }}: this browser cannot draw 3D.</p>
 </div>

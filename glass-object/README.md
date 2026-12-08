@@ -16,7 +16,7 @@ Turns a 3D model, an SVG or an image with a transparent background into a piece 
 <twig:GlassObject src="{{ asset('images/logo.svg') }}" />
 ```
 
-The component draws with [three.js](https://threejs.org) and needs WebGL. SVG files and transparent images are extruded into a solid. Drag to turn the object. The animations stop when the visitor asks for reduced motion.
+The component draws with [three.js](https://threejs.org) and needs WebGL. SVG files and transparent images are extruded into a solid. Drag to turn the object on itself. Set `bevelSegments` to 1 for a prism with flat, sharp facets. The animations stop when the visitor asks for reduced motion.
 
 ## Examples
 
