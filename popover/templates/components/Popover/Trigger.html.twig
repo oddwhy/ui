@@ -3,7 +3,8 @@
     data-popover-target="trigger"
     aria-expanded="false"
     aria-haspopup="dialog"
-    {{ attributes.defaults({'data-slot': 'popover-trigger', 'data-action': 'popover#toggle'}) }}
+    data-slot="popover-trigger"
+    {{ attributes.defaults({'data-action': 'popover#toggle'}) }}
 >
     {##- The label of the button that opens the popover. -#}
     {%- block content %}{% endblock -%}
