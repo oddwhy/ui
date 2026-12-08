@@ -1,0 +1,31 @@
+{%- props
+    ## array The parts, as `{label: string, value: float}`.
+    data,
+    ## string The accessible name of the chart.
+    label
+-%}
+{%- set colors = ['bg-signal', 'bg-success', 'bg-warning', 'bg-destructive', 'bg-muted-foreground'] -%}
+{%- set total = data|reduce((sum, d) => sum + d.value, 0) -%}
+{%- set cells = [] -%}
+{%- set running = 0 -%}
+{%- for part in data -%}
+    {%- set running = running + part.value -%}
+    {%- set until = total > 0 ? (running / total * 100)|round : 0 -%}
+    {%- for i in cells|length..99 -%}
+        {%- if cells|length < until -%}
+            {%- set cells = cells|merge([{color: colors[loop.parent.loop.index0 % 5], label: part.label}]) -%}
+        {%- endif -%}
+    {%- endfor -%}
+{%- endfor -%}
+<figure data-slot="waffle-chart" {{ attributes.defaults({class: 'm-0 flex w-full flex-wrap items-center justify-center gap-6'|tailwind_classes}) }}>
+    <div role="img" aria-label="{{ label }}" class="grid w-52 grid-cols-10 gap-1">
+        {% for cell in cells %}<span class="aspect-square rounded-[4px] {{ cell.color }}" title="{{ cell.label }}"></span>{% endfor %}
+        {% for i in cells|length..99 %}{% if cells|length + loop.index0 < 100 %}<span class="aspect-square rounded-[4px] bg-muted"></span>{% endif %}{% endfor %}
+    </div>
+    <figcaption class="grid gap-1.5 text-sm">
+        <span class="font-medium">{{ label }}</span>
+        {% for part in data %}
+            <span class="flex items-center gap-2"><span class="size-2.5 rounded-[3px] {{ colors[loop.index0 % 5] }}"></span>{{ part.label }} <span class="ms-auto ps-4 text-muted-foreground tabular-nums">{{ total > 0 ? (part.value / total * 100)|round : 0 }}%</span></span>
+        {% endfor %}
+    </figcaption>
+</figure>
