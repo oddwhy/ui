@@ -1,0 +1,31 @@
+{%- props
+    ## string The page to show. Only `http`, `https` and relative URLs are loaded.
+    url,
+    ## string The `sandbox` attribute of the iframe. Add `allow-same-origin` only for pages you trust.
+    sandbox = 'allow-scripts allow-forms'
+-%}
+{%- set safeUrl = url matches '~^(https?://|/)~i' ? url : 'about:blank' -%}
+{%- set button = 'grid size-7 shrink-0 place-items-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-muted aria-pressed:text-foreground' -%}
+<div data-slot="web-preview" {{ attributes.defaults({class: 'flex min-h-80 flex-col overflow-hidden rounded-2xl border border-border bg-card'|tailwind_classes, 'data-controller': 'web-preview'}) }}>
+    <div class="flex items-center gap-1 border-b border-border px-2 py-1.5">
+        <button type="button" aria-label="Reload" class="{{ button }}" data-action="web-preview#reload">
+            <twig:ux:icon name="lucide:rotate-cw" class="size-3.5" />
+        </button>
+        <form class="mx-1 min-w-0 flex-1" data-action="web-preview#navigate">
+            <input value="{{ url }}" aria-label="Address" class="h-7 w-full rounded-md bg-muted px-2.5 font-mono text-xs outline-none focus-visible:ring-3 focus-visible:ring-ring/40" data-web-preview-target="address">
+        </form>
+        {% for device, config in {desktop: ['lucide:monitor', '100%'], tablet: ['lucide:tablet', '768px'], mobile: ['lucide:smartphone', '390px']} %}
+            <button type="button" aria-label="{{ device|capitalize }}" aria-pressed="{{ loop.first ? 'true' : 'false' }}" class="{{ button }}" data-web-preview-target="device" data-web-preview-width-param="{{ config[1] }}" data-action="web-preview#resize">
+                <twig:ux:icon name="{{ config[0] }}" class="size-3.5" />
+            </button>
+        {% endfor %}
+        <a href="{{ safeUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Open in new tab" class="{{ button }}" data-web-preview-target="open">
+            <twig:ux:icon name="lucide:external-link" class="size-3.5" />
+        </a>
+    </div>
+    <div class="flex flex-1 justify-center bg-muted/40 p-2">
+        <div class="flex max-w-full overflow-hidden rounded-lg border border-border bg-background transition-[width] duration-300 ease-cue" style="width: 100%" data-web-preview-target="screen">
+            <iframe src="{{ safeUrl }}" sandbox="{{ sandbox }}" title="Preview" class="min-h-72 w-full border-0" data-web-preview-target="frame"></iframe>
+        </div>
+    </div>
+</div>
