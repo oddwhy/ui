@@ -1,0 +1,35 @@
+{%- props
+    ## string The title of the list.
+    title,
+    ## array The items, as `{label: string, status: 'done'|'active'|'todo'}`.
+    items,
+    ## boolean Whether the items are visible.
+    open = true
+-%}
+{%- set done = items|filter(i => i.status == 'done')|length -%}
+<twig:Collapsible open="{{ open }}" {{ ...attributes.defaults({class: 'grid w-full gap-2 rounded-xl border border-border bg-card p-3'|tailwind_classes}) }}>
+    <twig:Collapsible:Trigger class="group/trigger flex items-center gap-2.5 rounded-md text-left text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+        <span class="flex-1 font-medium">{{ title }}</span>
+        <span class="font-mono text-xs text-muted-foreground tabular-nums">{{ done }}/{{ items|length }}</span>
+        <twig:ux:icon name="lucide:chevron-down" class="size-4 text-muted-foreground transition-transform duration-200 ease-cue group-data-[state=open]/trigger:rotate-180" />
+    </twig:Collapsible:Trigger>
+    <twig:Progress value="{{ done }}" max="{{ items|length }}" label="Task progress" class="h-1" />
+    <twig:Collapsible:Content>
+        <ul class="grid gap-1.5 pt-1">
+            {% for item in items %}
+                <li class="flex items-center gap-2.5 text-sm">
+                    {% if item.status == 'done' %}
+                        <span class="grid size-4 shrink-0 place-items-center rounded-full bg-foreground text-background"><twig:ux:icon name="lucide:check" class="size-2.5" /></span>
+                        <span class="text-muted-foreground line-through decoration-border">{{ item.label }}</span>
+                    {% elseif item.status == 'active' %}
+                        <span class="size-4 shrink-0 rounded-full border-2 border-signal bg-signal/20"></span>
+                        <span><twig:TextShimmer>{{ item.label }}</twig:TextShimmer></span>
+                    {% else %}
+                        <twig:ux:icon name="lucide:circle-dashed" class="size-4 shrink-0 text-muted-foreground/60" />
+                        <span class="text-muted-foreground">{{ item.label }}</span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </twig:Collapsible:Content>
+</twig:Collapsible>
