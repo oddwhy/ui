@@ -1,0 +1,9 @@
+<div data-slot="conversation" {{ attributes.defaults({class: 'group/conversation relative min-h-0'|tailwind_classes, 'data-controller': 'conversation'}) }}>
+    <div role="log" aria-live="polite" class="size-full overflow-y-auto" data-conversation-target="viewport" data-action="scroll->conversation#track:passive">
+        {##- A `Conversation:Content`. -#}
+        {%- block content %}{% endblock -%}
+    </div>
+    <button type="button" class="absolute bottom-3 left-1/2 flex h-7 -translate-x-1/2 items-center gap-1 rounded-full border border-border bg-background/90 px-3 text-xs font-medium shadow-raised backdrop-blur outline-none transition-[opacity,translate,visibility] duration-200 ease-cue focus-visible:ring-3 focus-visible:ring-ring/50 group-data-[pinned]/conversation:invisible group-data-[pinned]/conversation:translate-y-2 group-data-[pinned]/conversation:opacity-0" data-action="conversation#scrollToBottom">
+        <twig:ux:icon name="lucide:arrow-down" class="size-3.5" /> Latest
+    </button>
+</div>
