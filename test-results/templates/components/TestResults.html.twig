@@ -1,0 +1,61 @@
+{%- props
+    ## array The suites, as `{name: string, tests: array}`. A test is `{name, status: 'pass'|'fail'|'skip', duration?, error?}`.
+    suites
+-%}
+{%- set counts = {pass: 0, fail: 0, skip: 0} -%}
+{%- set total = 0 -%}
+{%- for suite in suites -%}
+    {%- for test in suite.tests -%}
+        {%- set counts = {pass: counts.pass + (test.status == 'pass' ? 1 : 0), fail: counts.fail + (test.status == 'fail' ? 1 : 0), skip: counts.skip + (test.status == 'skip' ? 1 : 0)} -%}
+        {%- set total = total + test.duration|default(0) -%}
+    {%- endfor -%}
+{%- endfor -%}
+<div data-slot="test-results" {{ attributes.defaults({class: 'overflow-hidden rounded-xl border border-border bg-card text-sm'|tailwind_classes}) }}>
+    <div class="grid gap-2 border-b border-border p-3">
+        <div class="flex items-center gap-3 text-xs">
+            <span class="font-medium">{{ counts.fail ? counts.fail ~ ' failing' : 'All passing' }}</span>
+            <span class="flex items-center gap-1 text-success"><twig:ux:icon name="lucide:check" class="size-3" /> {{ counts.pass }}</span>
+            {% if counts.fail %}<span class="flex items-center gap-1 text-destructive"><twig:ux:icon name="lucide:x" class="size-3" /> {{ counts.fail }}</span>{% endif %}
+            {% if counts.skip %}<span class="flex items-center gap-1 text-muted-foreground"><twig:ux:icon name="lucide:minus" class="size-3" /> {{ counts.skip }}</span>{% endif %}
+            <span class="ms-auto font-mono text-muted-foreground">{{ total }}ms</span>
+        </div>
+        <div class="flex h-1.5 gap-0.5 overflow-hidden rounded-full" aria-hidden="true">
+            <span class="bg-success" style="flex: {{ counts.pass }}"></span>
+            <span class="bg-destructive" style="flex: {{ counts.fail }}"></span>
+            <span class="bg-muted" style="flex: {{ counts.skip }}"></span>
+        </div>
+    </div>
+    <ul>
+        {% for suite in suites %}
+            {% set failed = suite.tests|filter(t => t.status == 'fail')|length > 0 %}
+            <li class="border-b border-border last:border-b-0">
+                <twig:Collapsible open="{{ failed }}">
+                    <twig:Collapsible:Trigger class="group/trigger flex w-full items-center gap-2 px-3 py-2 text-left font-mono text-xs outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset">
+                        <twig:ux:icon name="lucide:chevron-right" class="size-3.5 text-muted-foreground transition-transform duration-200 ease-cue group-data-[state=open]/trigger:rotate-90" />
+                        <span class="size-1.5 rounded-full {{ failed ? 'bg-destructive' : 'bg-success' }}"></span>
+                        {{ suite.name }}
+                        <span class="ms-auto text-muted-foreground">{{ suite.tests|length }}</span>
+                    </twig:Collapsible:Trigger>
+                    <twig:Collapsible:Content class="pb-1.5">
+                        {% for test in suite.tests %}
+                            <div class="grid gap-1 py-1 ps-9 pe-3 text-xs">
+                                <span class="flex items-center gap-2">
+                                    {% if test.status == 'pass' %}
+                                        <twig:ux:icon name="lucide:check" class="size-3 text-success" aria-label="Passed" />
+                                    {% elseif test.status == 'fail' %}
+                                        <twig:ux:icon name="lucide:x" class="size-3 text-destructive" aria-label="Failed" />
+                                    {% else %}
+                                        <twig:ux:icon name="lucide:minus" class="size-3 text-muted-foreground" aria-label="Skipped" />
+                                    {% endif %}
+                                    <span class="{{ test.status == 'skip' ? 'text-muted-foreground' }}">{{ test.name }}</span>
+                                    {% if test.duration is defined %}<span class="ms-auto font-mono text-muted-foreground">{{ test.duration }}ms</span>{% endif %}
+                                </span>
+                                {% if test.error|default %}<pre class="ms-5 overflow-x-auto rounded-md border border-destructive/20 bg-destructive/5 px-2 py-1.5 font-mono text-[0.6875rem] whitespace-pre-wrap text-destructive">{{ test.error }}</pre>{% endif %}
+                            </div>
+                        {% endfor %}
+                    </twig:Collapsible:Content>
+                </twig:Collapsible>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
