@@ -1,0 +1,24 @@
+{%- props
+    ## float The value.
+    value,
+    ## float The value of a full gauge.
+    max = 100,
+    ## string The name of the measure.
+    label,
+    ## string Text after the value.
+    suffix = '',
+    ## float The share from which the gauge warns.
+    warnAt = 0.75,
+    ## float The share from which the gauge is critical.
+    dangerAt = 0.9
+-%}
+{%- set ratio = max > 0 ? min(1, value / max) : 0 -%}
+{%- set color = ratio >= dangerAt ? 'text-destructive' : (ratio >= warnAt ? 'text-warning' : 'text-signal') -%}
+<figure data-slot="gauge" {{ attributes.defaults({class: 'm-0 grid w-44 justify-items-center'|tailwind_classes}) }}>
+    <svg viewBox="0 0 100 56" role="meter" aria-label="{{ label }}" aria-valuemin="0" aria-valuemax="{{ max }}" aria-valuenow="{{ value }}" class="w-full overflow-visible">
+        <path d="M8 50 A42 42 0 0 1 92 50" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" class="text-muted"/>
+        <path d="M8 50 A42 42 0 0 1 92 50" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="{{ ratio * 100 }} 100" class="{{ color }} transition-[stroke-dasharray] duration-700 ease-spring"/>
+        <text x="50" y="48" text-anchor="middle" fill="currentColor" class="text-[15px] font-medium">{{ value }}{{ suffix }}</text>
+    </svg>
+    <figcaption class="text-sm text-muted-foreground">{{ label }}</figcaption>
+</figure>
