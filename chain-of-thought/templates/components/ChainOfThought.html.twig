@@ -1,0 +1,30 @@
+{%- props
+    ## string The title of the header.
+    title = 'Chain of thought',
+    ## boolean Whether the steps are visible.
+    open = true
+-%}
+{#- The steps are rendered first, so the header can count them on the server. -#}
+{%- set steps -%}
+    {##- A list of `ChainOfThought:Step`. -#}
+    {%- block content %}{% endblock -%}
+{%- endset -%}
+{%- set total = steps|split('data-slot="chain-of-thought-step"')|length - 1 -%}
+{%- set done = steps|split('data-status="complete"')|length - 1 -%}
+{%- set running = 'data-status="active"' in steps -%}
+<twig:Collapsible open="{{ open }}" {{ ...attributes.defaults({class: 'grid w-full'|tailwind_classes}) }}>
+    <twig:Collapsible:Trigger class="group/trigger grid w-full gap-1.5 rounded-md text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+        <span class="flex items-center gap-2 text-sm font-medium">
+            {{ title }}
+            {% if running %}<span aria-hidden="true" class="size-1.5 animate-pulse rounded-full bg-signal"></span>{% endif %}
+            <span class="font-mono text-xs font-normal text-muted-foreground tabular-nums">{{ done }}/{{ total }}</span>
+            <twig:ux:icon name="lucide:chevron-down" class="size-4 text-muted-foreground transition-transform duration-200 ease-cue group-data-[state=open]/trigger:rotate-180" />
+        </span>
+        <span aria-hidden="true" class="relative block h-px w-full overflow-hidden bg-border">
+            <span class="absolute inset-0 origin-left bg-signal transition-transform duration-500 ease-cue" style="transform: scaleX({{ total ? done / total : 0 }})"></span>
+        </span>
+    </twig:Collapsible:Trigger>
+    <twig:Collapsible:Content class="p-2 pt-3">
+        <ol class="grid">{{ steps|raw }}</ol>
+    </twig:Collapsible:Content>
+</twig:Collapsible>

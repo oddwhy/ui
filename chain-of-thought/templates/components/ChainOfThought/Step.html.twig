@@ -1,0 +1,38 @@
+{%- props
+    ## string What the step does.
+    label,
+    ## 'complete'|'active'|'pending' The state of the step.
+    status = 'complete',
+    ## ?string The icon of a pending step.
+    icon = null
+-%}
+<li data-slot="chain-of-thought-step" data-status="{{ status }}" {{ attributes.defaults({class: 'group/step relative grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-3 pb-5 last:pb-0'|tailwind_classes}) }}>
+    <span aria-hidden="true" class="absolute top-3 -bottom-3 left-[0.5625rem] w-px group-last/step:hidden {{ status == 'complete' ? 'bg-signal' : 'bg-border' }}"></span>
+    <span class="relative z-10 mt-0.5 grid size-5 place-items-center">
+        {% if status == 'complete' %}
+            <span class="grid size-5 place-items-center rounded-full bg-foreground text-background">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-3">
+                    <path d="M3.5 8.5l3 3 6-7" stroke-dasharray="14" class="motion-safe:animate-draw"/>
+                </svg>
+            </span>
+        {% elseif status == 'active' %}
+            <span class="grid size-5 place-items-center rounded-full border border-signal bg-background motion-safe:animate-ring">
+                <span class="size-1.5 rounded-full bg-signal"></span>
+            </span>
+        {% else %}
+            <span class="grid size-5 place-items-center rounded-full border border-dashed border-input bg-background text-muted-foreground">
+                {% if icon %}<twig:ux:icon name="{{ icon }}" class="size-3" />{% endif %}
+            </span>
+        {% endif %}
+    </span>
+    <div class="grid min-w-0 gap-2">
+        <span class="text-sm {{ status == 'pending' ? 'text-muted-foreground' }}">
+            {%- if status == 'active' %}<twig:TextShimmer>{{ label }}</twig:TextShimmer>{% else %}{{ label }}{% endif -%}
+            <span class="sr-only">{{ {complete: ' (done)', active: ' (in progress)', pending: ' (pending)'}[status] }}</span>
+        </span>
+        <div class="text-sm text-muted-foreground empty:hidden">
+            {##- Detail of the step, for example the files that were read. -#}
+            {%- block content %}{% endblock -%}
+        </div>
+    </div>
+</li>
