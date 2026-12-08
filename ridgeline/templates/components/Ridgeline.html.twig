@@ -1,0 +1,29 @@
+{%- props
+    ## array The rows, as `{label: string, values: array}`.
+    rows,
+    ## string The accessible name of the chart.
+    label
+-%}
+{%- set top = 1 -%}
+{%- for row in rows -%}
+    {%- set top = max(top, max(row.values)) -%}
+{%- endfor -%}
+<figure data-slot="ridgeline" {{ attributes.defaults({class: 'm-0 grid w-full gap-2'|tailwind_classes}) }}>
+    <figcaption class="text-sm font-medium">{{ label }}</figcaption>
+    <div class="grid pt-6">
+        {% for row in rows %}
+            {% set points = [] %}
+            {% for value in row.values %}
+                {% set points = points|merge([(row.values|length > 1 ? loop.index0 / (row.values|length - 1) * 400 : 200) ~ ',' ~ (80 - value / top * 76)]) %}
+            {% endfor %}
+            <div class="relative grid grid-cols-[5rem_1fr] items-end gap-3 {{ loop.first ? '' : '-mt-6' }}">
+                <span class="pb-1 text-xs text-muted-foreground">{{ row.label }}</span>
+                <svg viewBox="0 0 400 80" preserveAspectRatio="none" role="img" aria-label="{{ row.label }}" class="h-16 w-full overflow-visible text-signal">
+                    <polygon points="0,80 {{ points|join(' ') }} 400,80" fill="var(--card)"/>
+                    <polygon points="0,80 {{ points|join(' ') }} 400,80" fill="currentColor" opacity="0.2"/>
+                    <polyline points="{{ points|join(' ') }}" fill="none" stroke="currentColor" stroke-width="1.75" vector-effect="non-scaling-stroke"/>
+                </svg>
+            </div>
+        {% endfor %}
+    </div>
+</figure>
