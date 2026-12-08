@@ -1,0 +1,23 @@
+{%- props
+    ## array The brands, as `{name: string, logo?: string}`.
+    brands,
+    ## ?string A line above the logos.
+    title = null,
+    ## int Seconds for one full turn.
+    duration = 30
+-%}
+<section data-slot="logo-marquee" {{ attributes.defaults({class: 'w-full py-10'|tailwind_classes}) }}>
+    {% if title %}<p class="m-0 mb-6 text-center text-sm text-muted-foreground">{{ title }}</p>{% endif %}
+    <div class="group/marquee flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+        {% for copy in 1..2 %}
+            <ul class="m-0 flex min-w-full shrink-0 list-none items-center justify-around gap-12 p-0 pe-12 motion-safe:animate-[marquee_var(--duration)_linear_infinite] group-hover/marquee:[animation-play-state:paused]" style="--duration: {{ duration }}s" {% if not loop.first %}aria-hidden="true"{% endif %}>
+                {% for brand in brands %}
+                    <li class="text-xl font-semibold whitespace-nowrap text-muted-foreground">
+                        {%- if brand.logo|default %}<img src="{{ brand.logo }}" alt="{{ brand.name }}" class="h-8 w-auto opacity-70">{% else %}{{ brand.name }}{% endif -%}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endfor %}
+    </div>
+    <style>@keyframes marquee { to { translate: -100% 0; } }</style>
+</section>
