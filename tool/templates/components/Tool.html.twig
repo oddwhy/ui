@@ -14,6 +14,10 @@
     ## ?boolean Whether the details are open. Errors open by default.
     open = null
 -%}
+{%- set details -%}
+    {##- Extra details shown under the parameters and the result. -#}
+    {%- block content %}{% endblock -%}
+{%- endset -%}
 {%- set json = constant('JSON_PRETTY_PRINT') b-or constant('JSON_UNESCAPED_SLASHES') -%}
 {%- set isError = status == 'error' -%}
 <twig:Collapsible
@@ -59,7 +63,6 @@
                 <pre class="max-h-48 overflow-auto rounded-lg border bg-background p-3 font-mono text-xs leading-relaxed {{ isError ? 'border-destructive/30 text-destructive' : 'border-border' }}">{{ output is iterable ? output|json_encode(json) : output }}</pre>
             </section>
         {% endif %}
-        {##- Extra details shown under the parameters and the result. -#}
-        {%- block content %}{% endblock -%}
+        {{ details }}
     </twig:Collapsible:Content>
 </twig:Collapsible>
