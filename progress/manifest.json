@@ -1,0 +1,17 @@
+{
+    "$schema": "../ui.oddwhy.si/vendor/symfony/ux-toolkit/schema-kit-recipe-v1.json",
+    "type": "component",
+    "name": "Progress",
+    "copy-files": {
+        "templates/components/": "%COMPONENTS_DIR%/"
+    },
+    "dependencies": {
+        "recipe": [
+            "theme"
+        ],
+        "composer": [
+            "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
+            "symfony/ux-twig-component:^3.5"
+        ]
+    }
+}

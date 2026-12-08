@@ -1,0 +1,23 @@
+{%- props
+    ## ?float The current value. Without a value, the bar is indeterminate.
+    value = null,
+    ## float The value of a full bar.
+    max = 100,
+    ## string The accessible name of the bar.
+    label = 'Progress'
+-%}
+<div
+    role="progressbar"
+    aria-label="{{ label }}"
+    aria-valuemin="0"
+    aria-valuemax="{{ max }}"
+    {% if value is not null %}aria-valuenow="{{ value }}"{% endif %}
+    data-slot="progress"
+    {{ attributes.defaults({class: 'relative h-1.5 w-full overflow-hidden rounded-full bg-muted'|tailwind_classes}) }}
+>
+    {%- if value is null -%}
+        <span class="absolute inset-y-0 left-0 w-2/5 rounded-full bg-signal motion-safe:animate-indeterminate"></span>
+    {%- else -%}
+        <span class="absolute inset-y-0 left-0 rounded-full bg-signal transition-[width] duration-500 ease-cue" style="width: {{ max > 0 ? min(100, value / max * 100) : 0 }}%"></span>
+    {%- endif -%}
+</div>
