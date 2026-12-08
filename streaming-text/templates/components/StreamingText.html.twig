@@ -1,0 +1,14 @@
+{%- props
+    ## string The text received so far.
+    text = '',
+    ## boolean Whether more text is coming. It shows a caret.
+    streaming = false,
+    ## boolean Whether to replay the text word by word when it appears.
+    reveal = false
+-%}
+<div
+    data-slot="streaming-text"
+    {% if streaming %}data-streaming{% endif %}
+    data-streaming-text-reveal-value="{{ reveal ? 'true' : 'false' }}"
+    {{ attributes.defaults({class: 'group/stream text-sm leading-relaxed'|tailwind_classes, 'data-controller': 'streaming-text'}) }}
+><span class="whitespace-pre-wrap" data-streaming-text-target="text">{{ text }}</span><span aria-hidden="true" class="ms-0.5 hidden h-[1.05em] w-[0.45em] translate-y-[0.18em] rounded-[1px] bg-signal motion-safe:animate-caret group-data-[streaming]/stream:inline-block"></span></div>
