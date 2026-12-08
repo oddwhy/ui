@@ -1,0 +1,36 @@
+{%- props
+    ## string The label of the field.
+    label,
+    ## array The choices, as `{value: string, label: string, keywords?: array, disabled?: boolean}`.
+    options,
+    ## ?string The selected value.
+    value = null,
+    ## ?string The name sent with the form.
+    name = null,
+    ## string The placeholder of the input.
+    placeholder = 'Search or select…',
+    ## string The text shown when nothing matches.
+    emptyMessage = 'No matches found',
+    ## ?string A hint shown under the field.
+    description = null
+-%}
+{%- set current = options|find(o => o.value == value) -%}
+<div data-slot="combobox" {{ attributes.defaults({class: 'relative grid min-w-0 gap-2'|tailwind_classes, 'data-controller': 'combobox', 'data-action': 'focusout->combobox#blur'}) }}>
+    <span class="text-sm font-medium">{{ label }}</span>
+    {% if name %}<input type="hidden" name="{{ name }}" value="{{ value }}" data-combobox-target="value">{% endif %}
+    <div class="flex min-h-11 items-center gap-2 rounded-control border border-border bg-card px-3 transition-colors hover:border-input focus-within:border-foreground">
+        <twig:ux:icon name="lucide:search" class="size-4 shrink-0 text-muted-foreground" />
+        <input type="text" role="combobox" aria-label="{{ label }}" aria-expanded="false" aria-autocomplete="list" autocomplete="off" placeholder="{{ placeholder }}" value="{{ current ? current.label }}" class="w-full min-w-0 border-0 bg-transparent text-sm outline-none placeholder:text-muted-foreground" data-combobox-target="input" data-action="focus->combobox#open input->combobox#filter keydown->combobox#keys click->combobox#open">
+        <twig:ux:icon name="lucide:chevron-down" class="size-4 shrink-0 text-muted-foreground" />
+    </div>
+    <div role="listbox" aria-label="{{ label }}" hidden class="absolute top-full right-0 left-0 z-40 mt-2 max-h-64 overflow-y-auto rounded-panel border border-border bg-popover p-1.5 shadow-overlay motion-safe:animate-enter" data-combobox-target="list">
+        {% for option in options %}
+            <button type="button" role="option" tabindex="-1" aria-selected="{{ option.value == value ? 'true' : 'false' }}" class="group/option flex w-full cursor-pointer items-center justify-between gap-3 rounded-[14px] px-3 py-2 text-start text-sm hover:bg-muted data-[active]:bg-muted disabled:opacity-45" data-value="{{ option.value }}" data-keywords="{{ ([option.label]|merge(option.keywords|default([])))|join(' ')|lower }}" data-combobox-target="option" data-action="combobox#choose" {{ option.disabled|default(false) ? 'disabled' }}>
+                <span class="truncate">{{ option.label }}</span>
+                <twig:ux:icon name="lucide:check" class="invisible size-4 shrink-0 group-aria-selected/option:visible" />
+            </button>
+        {% endfor %}
+        <p hidden class="px-3 py-6 text-center text-sm text-muted-foreground" data-combobox-target="empty">{{ emptyMessage }}</p>
+    </div>
+    {% if description %}<span class="text-xs text-muted-foreground">{{ description }}</span>{% endif %}
+</div>
