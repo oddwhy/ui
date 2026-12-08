@@ -1,0 +1,16 @@
+{%- props
+    ## array The parts, as `{label: string, value: float}`.
+    data,
+    ## string The accessible name of the chart.
+    label,
+    ## string Text after the values.
+    suffix = '',
+    ## int The height of the chart, in pixels.
+    height = 260
+-%}
+<figure data-slot="treemap" {{ attributes.defaults({class: 'm-0 grid w-full gap-2'|tailwind_classes}) }}>
+    <figcaption class="text-sm font-medium">{{ label }}</figcaption>
+    <div class="flex" style="height: {{ height }}px">
+        <twig:Treemap:Tile items="{{ data|sort((a, b) => b.value <=> a.value) }}" suffix="{{ suffix }}" />
+    </div>
+</figure>
