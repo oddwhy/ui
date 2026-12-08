@@ -1,0 +1,15 @@
+{%- props
+    ## 'first-use'|'no-results'|'error'|'no-access' The situation.
+    variant = 'first-use',
+    ## ?array The action offered, as `{label: string, url: string}`.
+    action = null
+-%}
+{%- set cases = {
+    'first-use': {icon: 'lucide:sparkles', title: 'Nothing here yet', description: 'Create your first item to get started.'},
+    'no-results': {icon: 'lucide:search-x', title: 'No results', description: 'Try other words or remove a filter.'},
+    'error': {icon: 'lucide:cloud-off', title: 'Something went wrong', description: 'Your data is safe. Try again in a moment.'},
+    'no-access': {icon: 'lucide:lock', title: 'You do not have access', description: 'Ask an administrator of this workspace.'},
+} -%}
+<twig:EmptyState icon="{{ cases[variant].icon }}" title="{{ cases[variant].title }}" description="{{ cases[variant].description }}" {{ ...attributes }}>
+    {% if action %}<twig:Button as="a" href="{{ action.url }}" size="sm" variant="{{ variant == 'first-use' ? 'primary' : 'secondary' }}">{{ action.label }}</twig:Button>{% endif %}
+</twig:EmptyState>

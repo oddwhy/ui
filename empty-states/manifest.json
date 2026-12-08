@@ -1,0 +1,15 @@
+{
+    "$schema": "../ui.oddwhy.si/vendor/symfony/ux-toolkit/schema-kit-recipe-v1.json",
+    "type": "block",
+    "name": "Empty States",
+    "copy-files": {
+        "templates/components/": "%COMPONENTS_DIR%/"
+    },
+    "dependencies": {
+        "recipe": [
+            "button",
+            "empty-state",
+            "theme"
+        ]
+    }
+}
