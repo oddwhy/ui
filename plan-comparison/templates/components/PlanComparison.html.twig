@@ -1,0 +1,31 @@
+{%- props
+    ## array The plans, as `{name: string, monthly: float, yearly: float, description?: string, features: array, url: string, highlighted?: boolean}`.
+    plans,
+    ## string The headline.
+    title = 'Pricing',
+    ## string The currency symbol.
+    currency = '€'
+-%}
+<section data-slot="plan-comparison" {{ attributes.defaults({class: 'w-full px-5 py-14'|tailwind_classes}) }}>
+    <div class="mx-auto grid max-w-5xl justify-items-center gap-8">
+        <h2 class="m-0 text-3xl font-semibold tracking-tight">{{ title }}</h2>
+        <twig:BillingToggle name="plan-billing" />
+        <div class="grid w-full items-stretch gap-4 md:grid-cols-3">
+            {% for plan in plans %}
+                <article class="flex flex-col gap-5 rounded-[2.125rem] border p-6 {{ plan.highlighted|default(false) ? 'border-foreground shadow-overlay' : 'border-border bg-card' }}">
+                    <div class="grid gap-1">
+                        <h3 class="m-0 flex items-center justify-between gap-2 text-lg font-medium">{{ plan.name }}{% if plan.highlighted|default(false) %}<twig:Badge pill tone="info">Popular</twig:Badge>{% endif %}</h3>
+                        {% if plan.description|default %}<p class="m-0 text-sm text-muted-foreground">{{ plan.description }}</p>{% endif %}
+                    </div>
+                    <twig:BillingToggle:Price amounts="{{ {monthly: plan.monthly, yearly: plan.yearly} }}" currency="{{ currency }}" />
+                    <ul class="m-0 grid flex-1 list-none content-start gap-2 p-0 text-sm">
+                        {% for feature in plan.features %}
+                            <li class="flex items-start gap-2"><twig:ux:icon name="lucide:check" class="mt-1 size-3.5 shrink-0 text-success" />{{ feature }}</li>
+                        {% endfor %}
+                    </ul>
+                    <twig:Button as="a" href="{{ plan.url }}" variant="{{ plan.highlighted|default(false) ? 'primary' : 'secondary' }}">Choose {{ plan.name }}</twig:Button>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
