@@ -8,9 +8,11 @@
     ## ?string The quoted passage.
     excerpt = null
 -%}
+{#- Sources often come from a model: only web links are followed. -#}
+{%- set href = url matches '~^(https?://|/|[#])~i' ? url : '#' -%}
 {%- set domain = url|split('//')|last|split('/')|first|replace({'www.': ''}) -%}
 <twig:HoverCard {{ ...attributes.defaults({class: 'align-baseline'|tailwind_classes}) }}>
-    <a href="{{ url }}" target="_blank" rel="noopener noreferrer" data-slot="inline-citation" aria-label="Source {{ index }}: {{ title }}" class="mx-0.5 inline-grid h-4 min-w-4 -translate-y-px place-items-center rounded-[5px] border border-border bg-muted px-1 align-middle font-mono text-[0.625rem] font-medium text-muted-foreground no-underline outline-none transition-colors hover:border-transparent hover:bg-signal hover:text-signal-foreground focus-visible:ring-3 focus-visible:ring-ring/50">{{ index }}</a>
+    <a href="{{ href }}" target="_blank" rel="noopener noreferrer" data-slot="inline-citation" aria-label="Source {{ index }}: {{ title }}" class="mx-0.5 inline-grid h-4 min-w-4 -translate-y-px place-items-center rounded-[5px] border border-border bg-muted px-1 align-middle font-mono text-[0.625rem] font-medium text-muted-foreground no-underline outline-none transition-colors hover:border-transparent hover:bg-signal hover:text-signal-foreground focus-visible:ring-3 focus-visible:ring-ring/50">{{ index }}</a>
     <twig:HoverCard:Content class="grid w-80 gap-2 p-3.5">
         <span class="flex items-center gap-2">
             <span class="grid size-5 place-items-center rounded-md bg-muted font-mono text-[0.625rem] font-semibold uppercase">{{ domain|first }}</span>
