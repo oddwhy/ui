@@ -1,0 +1,40 @@
+{%- props
+    ## 'default'|'secondary'|'outline'|'ghost'|'destructive'|'link' The visual style variant.
+    variant = 'default',
+    ## 'default'|'xs'|'sm'|'lg'|'icon'|'icon-xs'|'icon-sm' The button size.
+    size = 'default',
+    ## 'button'|'a' The HTML tag to render. Use `a` when the button navigates.
+    as = 'button'
+-%}
+{%- set style = html_cva(
+    base: 'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent text-sm font-medium whitespace-nowrap outline-none select-none transition-[background-color,color,border-color,scale] duration-150 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
+    variants: {
+        variant: {
+            default: 'bg-primary text-primary-foreground hover:bg-primary/85',
+            secondary: 'bg-secondary text-secondary-foreground hover:bg-accent',
+            outline: 'border-border bg-card hover:bg-muted',
+            ghost: 'hover:bg-muted',
+            destructive: 'bg-destructive/10 text-destructive hover:bg-destructive/20',
+            link: 'text-primary underline-offset-4 hover:underline',
+        },
+        size: {
+            default: 'h-8 px-3 [&_svg]:size-4',
+            xs: 'h-6 gap-1 rounded-md px-2 text-xs [&_svg]:size-3',
+            sm: 'h-7 px-2.5 text-[0.8125rem] [&_svg]:size-3.5',
+            lg: 'h-10 px-4 [&_svg]:size-4',
+            icon: 'size-8 [&_svg]:size-4',
+            'icon-xs': 'size-6 rounded-md [&_svg]:size-3',
+            'icon-sm': 'size-7 rounded-md [&_svg]:size-3.5',
+        },
+    },
+) -%}
+<{{ as }}
+    data-slot="button"
+    {{ attributes.defaults({
+        class: style.apply({variant: variant, size: size})|tailwind_classes,
+        type: as == 'button' ? 'button' : false,
+    }) }}
+>
+    {##- The button label and/or icon. -#}
+    {%- block content %}{% endblock -%}
+</{{ as }}>
