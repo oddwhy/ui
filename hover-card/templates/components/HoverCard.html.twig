@@ -1,4 +1,19 @@
-<span data-slot="hover-card" {{ attributes.defaults({class: 'group/hover-card relative inline-block'|tailwind_classes}) }}>
+{%- props
+    ## int Milliseconds of hover before the first card opens.
+    openDelay = 500,
+    ## int Milliseconds of grace after the pointer leaves, so it can travel into the card.
+    closeDelay = 140
+-%}
+<span
+    data-slot="hover-card"
+    data-hover-card-open-delay-value="{{ openDelay }}"
+    data-hover-card-close-delay-value="{{ closeDelay }}"
+    {{ attributes.defaults({
+        class: 'inline-block'|tailwind_classes,
+        'data-controller': 'hover-card',
+        'data-action': 'pointerenter->hover-card#enter pointerleave->hover-card#leave focusin->hover-card#focus focusout->hover-card#blur click->hover-card#click keydown.esc->hover-card#close',
+    }) }}
+>
     {##- The trigger element, followed by a `HoverCard:Content`. -#}
     {%- block content %}{% endblock -%}
 </span>

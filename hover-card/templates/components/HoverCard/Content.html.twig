@@ -1,17 +1,20 @@
 {%- props
-    ## 'top'|'bottom' The side where the card appears.
+    ## 'top'|'bottom' The preferred side. The card flips when there is no room.
     side = 'bottom',
     ## 'start'|'center'|'end' The horizontal alignment with the trigger.
-    align = 'center'
+    align = 'start'
 -%}
-{%- set sides = {top: 'bottom-full pb-2', bottom: 'top-full pt-2'} -%}
-{%- set aligns = {start: 'left-0', center: 'left-1/2 -translate-x-1/2', end: 'right-0'} -%}
 <span
+    popover="manual"
+    role="tooltip"
     data-slot="hover-card-content"
-    class="invisible absolute z-50 block text-start opacity-0 transition-[opacity,visibility] duration-150 ease-cue group-hover/hover-card:visible group-hover/hover-card:opacity-100 group-hover/hover-card:delay-150 group-focus-within/hover-card:visible group-focus-within/hover-card:opacity-100 {{ sides[side] }} {{ aligns[align] }}"
+    data-hover-card-target="card"
+    data-side="{{ side }}"
+    data-align="{{ align }}"
+    class="fixed inset-auto m-0 overflow-visible border-0 bg-transparent p-0 text-start whitespace-normal opacity-0 scale-[0.96] transition-[opacity,scale,overlay,display] transition-discrete duration-150 ease-enter open:opacity-100 open:scale-100 starting:open:opacity-0 starting:open:scale-[0.96]"
 >
-    <span {{ attributes.defaults({class: 'block w-64 rounded-xl border border-border bg-popover p-3 text-sm font-normal text-popover-foreground shadow-overlay'|tailwind_classes}) }}>
-        {##- The content of the card. -#}
+    <span {{ attributes.defaults({class: 'block w-[18.5rem] max-w-[calc(100vw-24px)] rounded-panel border border-border bg-popover p-4 text-sm font-normal text-popover-foreground shadow-overlay'|tailwind_classes}) }}>
+        {##- Read only content. Anything actionable belongs behind the trigger. -#}
         {%- block content %}{% endblock -%}
     </span>
 </span>
