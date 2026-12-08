@@ -10,9 +10,10 @@
 >
     <div class="max-w-[1400px] mx-auto px-6 md:px-12">
         <nav class="relative flex flex-row justify-between gap-6 max-nav:flex-wrap">
-            <a href="{{ path('app_homepage') }}" aria-label="Oddwhy UI" class="flex shrink-0 items-center gap-2 h-8 lg:h-10 font-title text-xl lg:text-2xl font-bold tracking-tight">
-                <twig:ux:icon name="oddwhy" class="size-6 lg:size-7 text-purple" />
-                <span>Oddwhy <span class="font-normal opacity-70">UI</span></span>
+            <a href="{{ path('app_homepage') }}" aria-label="Oddwhy UI" class="flex shrink-0 items-center gap-2 h-8 lg:h-10">
+                <img src="{{ asset('images/oddwhy-logo-color-black.svg') }}" alt="" width="1440" height="338" class="h-7 w-auto dark:hidden sm:h-8 lg:h-9">
+                <img src="{{ asset('images/oddwhy-logo-color-white.svg') }}" alt="" width="1440" height="338" class="hidden h-7 w-auto dark:block sm:h-8 lg:h-9">
+                <span class="font-title text-lg sm:text-xl lg:text-2xl leading-none opacity-70">UI</span>
             </a>
 
             <div class="flex flex-row-reverse items-center gap-3 shrink-0 nav:order-2">
