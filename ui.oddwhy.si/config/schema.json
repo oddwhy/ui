@@ -3001,6 +3001,25 @@
                 },
                 "additionalProperties": false
             },
+            "tales_from_a_dev_twig_extra_tailwind": {
+                "$ref": "#/$defs/types/object_null",
+                "properties": {
+                    "tailwind_merge": {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "additional_configuration": {
+                                "$ref": "#/$defs/types/variable",
+                                "default": []
+                            }
+                        },
+                        "additionalProperties": false,
+                        "default": {
+                            "additional_configuration": []
+                        }
+                    }
+                },
+                "additionalProperties": false
+            },
             "turbo": {
                 "$ref": "#/$defs/types/object_null",
                 "properties": {
@@ -4100,6 +4119,9 @@
         "symfonycasts_tailwind": {
             "$ref": "#/$defs/nodes/symfonycasts_tailwind"
         },
+        "tales_from_a_dev_twig_extra_tailwind": {
+            "$ref": "#/$defs/nodes/tales_from_a_dev_twig_extra_tailwind"
+        },
         "turbo": {
             "$ref": "#/$defs/nodes/turbo"
         },
@@ -4161,6 +4183,9 @@
                 },
                 "symfonycasts_tailwind": {
                     "$ref": "#/$defs/nodes/symfonycasts_tailwind"
+                },
+                "tales_from_a_dev_twig_extra_tailwind": {
+                    "$ref": "#/$defs/nodes/tales_from_a_dev_twig_extra_tailwind"
                 },
                 "turbo": {
                     "$ref": "#/$defs/nodes/turbo"
