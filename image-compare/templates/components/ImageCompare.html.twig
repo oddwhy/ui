@@ -1,0 +1,22 @@
+{%- props
+    ## string The URL of the image on the left.
+    before,
+    ## string The URL of the image on the right.
+    after,
+    ## string The label of the left side.
+    beforeLabel = 'Before',
+    ## string The label of the right side.
+    afterLabel = 'After',
+    ## int The position of the handle at first, from 0 to 100.
+    position = 50
+-%}
+<div data-slot="image-compare" style="--position: {{ position }}%" {{ attributes.defaults({class: 'relative aspect-video w-full overflow-hidden rounded-panel border border-border select-none'|tailwind_classes, 'data-controller': 'image-compare'}) }}>
+    <img src="{{ after }}" alt="{{ afterLabel }}" class="absolute inset-0 size-full object-cover">
+    <img src="{{ before }}" alt="{{ beforeLabel }}" class="absolute inset-0 size-full object-cover [clip-path:inset(0_calc(100%_-_var(--position))_0_0)]">
+    <span class="pointer-events-none absolute top-3 left-3 rounded-full bg-black/60 px-2.5 py-1 text-xs text-white">{{ beforeLabel }}</span>
+    <span class="pointer-events-none absolute top-3 right-3 rounded-full bg-black/60 px-2.5 py-1 text-xs text-white">{{ afterLabel }}</span>
+    <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-[var(--position)] w-0.5 -translate-x-1/2 bg-white shadow-raised">
+        <span class="absolute top-1/2 left-1/2 grid size-9 -translate-1/2 place-items-center rounded-full bg-white text-neutral-900 shadow-overlay"><twig:ux:icon name="lucide:chevrons-left-right" class="size-4" /></span>
+    </span>
+    <input type="range" min="0" max="100" value="{{ position }}" aria-label="Reveal {{ beforeLabel }}" class="absolute inset-0 m-0 size-full cursor-ew-resize appearance-none opacity-0" data-action="input->image-compare#move">
+</div>
