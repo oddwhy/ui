@@ -1,0 +1,60 @@
+{%- props
+    ## array The columns, as `{key: string, label: string, align?: 'start'|'end'}`. The first one holds the tree.
+    columns,
+    ## array The rows, as `{id: string, children?: array, ...values}`.
+    rows,
+    ## array The ids of the open rows.
+    expanded = [],
+    ## string The accessible name of the table.
+    label = 'Table'
+-%}
+{#- Flatten the tree, keeping the depth and the ancestors of each row. -#}
+{%- set pending = [] -%}
+{%- for row in rows -%}
+    {%- set pending = pending|merge([{row: row, ancestors: []}]) -%}
+{%- endfor -%}
+{%- set flat = [] -%}
+{%- for step in 1..500 -%}
+    {%- if pending is not empty -%}
+        {%- set entry = pending|first -%}
+        {%- set children = [] -%}
+        {%- for child in entry.row.children|default([]) -%}
+            {%- set children = children|merge([{row: child, ancestors: entry.ancestors|merge([entry.row.id])}]) -%}
+        {%- endfor -%}
+        {%- set pending = children|merge(pending|slice(1)) -%}
+        {%- set flat = flat|merge([entry]) -%}
+    {%- endif -%}
+{%- endfor -%}
+<div data-slot="tree-table" {{ attributes.defaults({class: 'w-full overflow-x-auto rounded-panel border border-border bg-card'|tailwind_classes, 'data-controller': 'tree-table'}) }}>
+    <table role="treegrid" aria-label="{{ label }}" class="w-full border-collapse text-sm">
+        <thead>
+            <tr class="border-b border-border text-xs text-muted-foreground">
+                {% for column in columns %}<th class="px-4 py-2.5 font-medium {{ column.align|default == 'end' ? 'text-end' : 'text-start' }}">{{ column.label }}</th>{% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in flat %}
+                {% set open = entry.row.id in expanded %}
+                {% set hidden = entry.ancestors|filter(a => a not in expanded)|length > 0 %}
+                <tr class="border-b border-border/60 last:border-b-0 hover:bg-muted/50" data-tree-table-target="row" data-id="{{ entry.row.id }}" data-ancestors="{{ entry.ancestors|join(' ') }}" {% if entry.row.children|default %}aria-expanded="{{ open ? 'true' : 'false' }}"{% endif %} {{ hidden ? 'hidden' }}>
+                    {% for column in columns %}
+                        <td class="px-4 py-2.5 {{ column.align|default == 'end' ? 'text-end tabular-nums' }}">
+                            {% if loop.first %}
+                                <span class="flex items-center gap-1.5" style="padding-inline-start: {{ entry.ancestors|length * 18 }}px">
+                                    {% if entry.row.children|default %}
+                                        <button type="button" aria-label="Toggle {{ entry.row[column.key] }}" class="grid size-5 place-items-center rounded text-muted-foreground hover:text-foreground [[aria-expanded=true]_&]:rotate-90" data-action="tree-table#toggle"><twig:ux:icon name="lucide:chevron-right" class="size-4" /></button>
+                                    {% else %}
+                                        <span class="size-5"></span>
+                                    {% endif %}
+                                    {{ entry.row[column.key] }}
+                                </span>
+                            {% else %}
+                                {{ entry.row[column.key]|default('') }}
+                            {% endif %}
+                        </td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
