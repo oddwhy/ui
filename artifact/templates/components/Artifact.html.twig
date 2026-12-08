@@ -24,7 +24,7 @@
         </div>
         {##- Extra buttons of the header. -#}
         {%- block actions %}{% endblock -%}
-        {% if downloadUrl %}
+        {% if downloadUrl and downloadUrl matches '~^(https?://|/|[#])~i' %}
             <a href="{{ downloadUrl }}" download aria-label="Download" class="{{ button }}">
                 <twig:ux:icon name="lucide:download" class="size-3.5" />
             </a>
