@@ -1,10 +1,7 @@
 {# Each trail item is {label, href}. An item without an href is the active last one. #}
 <twig:Site:Breadcrumb class="mb-2">
-    <twig:Site:Breadcrumb:Item>
-        <twig:Site:Breadcrumb:Link href="{{ path('app_homepage') }}">UX Toolkit</twig:Site:Breadcrumb:Link>
-    </twig:Site:Breadcrumb:Item>
     {% for item in trail %}
-        <twig:Site:Breadcrumb:Separator />
+        {% if not loop.first %}<twig:Site:Breadcrumb:Separator />{% endif %}
         {% if item.href|default(null) %}
             <twig:Site:Breadcrumb:Item>
                 <twig:Site:Breadcrumb:Link href="{{ item.href }}">{{ item.label }}</twig:Site:Breadcrumb:Link>

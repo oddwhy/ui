@@ -7,8 +7,8 @@
 
 {% block kit_main %}
     {{ include('toolkit/_kit_breadcrumb.html.twig', {trail: [
-        {label: kit.manifest.name, href: path('app_kit', {kitId: kit_id})},
-        {label: 'Blocks', href: path('app_blocks', {kitId: kit_id})},
+        {label: kit.manifest.name, href: path('app_homepage')},
+        {label: 'Blocks', href: path('app_blocks')},
         {label: block.manifest.name},
     ]}) }}
 

@@ -7,10 +7,10 @@
 
 {% block kit_main %}
     {{ include('toolkit/_kit_breadcrumb.html.twig', {trail: [
-        {label: kit.manifest.name, href: path('app_kit', {kitId: kit_id})},
-        {label: 'Components', href: path('app_components', {kitId: kit_id})},
+        {label: kit.manifest.name, href: path('app_homepage')},
+        {label: 'Components', href: path('app_components')},
         {label: component.manifest.name},
     ]}) }}
 
-    {{ include('toolkit/_doc.html.twig', {markdown_url: path('app_component_markdown', {kitId: kit_id, componentName: component.name})}) }}
+    {{ include('toolkit/_doc.html.twig', {markdown_url: path('app_component_markdown', {componentName: component.name})}) }}
 {% endblock %}

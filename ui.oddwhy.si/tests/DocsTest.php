@@ -12,23 +12,16 @@ use Symfony\UX\Toolkit\Recipe\RecipeType;
 
 final class DocsTest extends WebTestCase
 {
-    public function testHomeRedirectsToTheKit(): void
-    {
-        static::createClient()->request('GET', '/');
-
-        self::assertResponseRedirects('/toolkit/kits/oddwhy');
-    }
-
     public function testKitPages(): void
     {
         $client = static::createClient();
 
-        foreach (['', '/components', '/blocks'] as $page) {
-            $client->request('GET', '/toolkit/kits/oddwhy'.$page);
+        foreach (['/', '/components', '/blocks'] as $page) {
+            $client->request('GET', $page);
             self::assertResponseIsSuccessful($page);
         }
 
-        $client->request('GET', '/toolkit/kits/unknown');
+        $client->request('GET', '/components/unknown');
         self::assertResponseStatusCodeSame(404);
     }
 
@@ -41,13 +34,13 @@ final class DocsTest extends WebTestCase
         $client = static::createClient();
         $segment = RecipeType::Block === $type ? 'blocks' : 'components';
 
-        $crawler = $client->request('GET', \sprintf('/toolkit/kits/oddwhy/%s/%s', $segment, $name));
+        $crawler = $client->request('GET', \sprintf('/%s/%s', $segment, $name));
         self::assertResponseIsSuccessful();
         self::assertStringContainsString('--kit=github.com/gumbraise/ui', $crawler->text());
         self::assertCount($previews, $crawler->filter('.Toolkit_Preview'));
 
         for ($number = 1; $number <= $previews; ++$number) {
-            $client->request('GET', \sprintf('/toolkit/preview/%s/%d', $name, $number));
+            $client->request('GET', \sprintf('/preview/%s/%d', $name, $number));
             self::assertResponseIsSuccessful(\sprintf('Preview %d of "%s"', $number, $name));
         }
     }

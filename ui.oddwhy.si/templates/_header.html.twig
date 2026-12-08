@@ -1,5 +1,5 @@
 {% set nav = [
-    {label: 'Getting started', route: 'app_kit'},
+    {label: 'Getting started', route: 'app_homepage'},
     {label: 'Components', route: 'app_components'},
     {label: 'Blocks', route: 'app_blocks'},
 ] %}
@@ -38,7 +38,7 @@
 
             <div class="flex flex-col justify-end gap-4 nav:flex-row nav:items-center nav:gap-5 nav:ml-auto max-nav:hidden max-nav:w-full max-nav:p-4 group-[.open]:max-nav:flex [&_a]:max-nav:text-2xl [&_a]:max-nav:p-2">
                 {% for item in nav %}
-                    <a href="{{ path(item.route, {kitId: kit_id}) }}" class="relative text-center font-title text-sm font-medium leading-[1.45] whitespace-nowrap max-nav:self-center opacity-90 transition-all duration-250 hover:opacity-100">{{ item.label }}</a>
+                    <a href="{{ path(item.route) }}" class="relative text-center font-title text-sm font-medium leading-[1.45] whitespace-nowrap max-nav:self-center opacity-90 transition-all duration-250 hover:opacity-100">{{ item.label }}</a>
                 {% endfor %}
             </div>
         </nav>

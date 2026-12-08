@@ -4,7 +4,7 @@
 
 {% block kit_main %}
     {{ include('toolkit/_kit_breadcrumb.html.twig', {trail: [
-        {label: kit.manifest.name, href: path('app_kit', {kitId: kit_id})},
+        {label: kit.manifest.name, href: path('app_homepage')},
         {label: 'Components'},
     ]}) }}
 
@@ -16,7 +16,7 @@
     <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
         {% for component in components %}
             {{ include('toolkit/_kit_card.html.twig', {
-                href: path('app_component', {kitId: kit_id, componentName: component.name}),
+                href: path('app_component', {componentName: component.name}),
                 title: component.manifest.name,
                 description: component.description,
             }) }}
