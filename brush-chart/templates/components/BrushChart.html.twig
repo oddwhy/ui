@@ -1,0 +1,28 @@
+{%- props
+    ## array The values, oldest first.
+    values,
+    ## string The accessible name of the chart.
+    label,
+    ## array One label per value, used for the window.
+    labels = []
+-%}
+<figure data-slot="brush-chart" data-brush-chart-values-value="{{ values|json_encode }}" data-brush-chart-labels-value="{{ labels|json_encode }}" {{ attributes.defaults({class: 'm-0 grid w-full gap-2'|tailwind_classes, 'data-controller': 'brush-chart'}) }}>
+    <figcaption class="flex items-baseline justify-between gap-3 text-sm">
+        <span class="font-medium">{{ label }}</span>
+        <span class="text-xs text-muted-foreground" aria-live="polite" data-brush-chart-target="window"></span>
+    </figcaption>
+    <svg viewBox="0 0 600 180" preserveAspectRatio="none" role="img" aria-label="{{ label }}" class="h-44 w-full text-signal">
+        <polygon fill="currentColor" opacity="0.12" data-brush-chart-target="area"/>
+        <polyline fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" data-brush-chart-target="line"/>
+    </svg>
+    <div class="relative h-12 rounded-xl border border-border bg-muted/50">
+        <svg viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true" class="size-full text-muted-foreground">
+            <polyline fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" data-brush-chart-target="overview"/>
+        </svg>
+        <span class="pointer-events-none absolute inset-y-0 rounded-lg border-2 border-foreground bg-foreground/5" data-brush-chart-target="brush"></span>
+    </div>
+    <div class="grid grid-cols-2 gap-3 text-xs text-muted-foreground">
+        <label class="flex items-center gap-2">From <input type="range" min="0" max="{{ values|length - 2 }}" value="0" class="w-full accent-foreground" data-brush-chart-target="from" data-action="input->brush-chart#update"></label>
+        <label class="flex items-center gap-2">To <input type="range" min="1" max="{{ values|length - 1 }}" value="{{ values|length - 1 }}" class="w-full accent-foreground" data-brush-chart-target="to" data-action="input->brush-chart#update"></label>
+    </div>
+</figure>
