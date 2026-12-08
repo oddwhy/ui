@@ -3,7 +3,7 @@
 {% block title %}Oddwhy UI - Agent interfaces written in Twig{% endblock %}
 {% block description %}Components for AI agents and the rest of your Symfony app, built with Twig, Stimulus and Tailwind CSS 4.{% endblock %}
 
-{# The footer closes the black section at the end of the page. #}
+{# The footer is part of the last section, above the wordmark. #}
 {% block footer %}{% endblock %}
 
 {% block content %}
@@ -160,10 +160,10 @@
         ] }}" />
     </section>
 
-    <section class="overflow-hidden bg-n-900 pt-28 text-white md:pt-36">
+    <section class="overflow-hidden pt-8 md:pt-12">
         <div class="{{ container }} grid gap-12 pb-20 md:grid-cols-2">
             <div>
-                <p class="mb-4 font-mono text-xs uppercase tracking-wider opacity-60">(05) Your turn</p>
+                <p class="{{ label }} mb-4">(05) Your turn</p>
                 <h2 class="{{ title }} m-0 text-[clamp(3rem,7vw,6rem)] leading-[0.95]">Ship your first screen today.</h2>
             </div>
             <ul class="list-unstyled self-end">
@@ -173,9 +173,9 @@
                     {title: 'Pick a block', url: path('app_blocks')},
                     {title: 'Source on GitHub', url: repository_url},
                 ] %}
-                    <li class="flex items-center justify-between gap-4 border-t border-white/15 py-5">
+                    <li class="flex items-center justify-between gap-4 border-t border-border py-5">
                         <a href="{{ link.url }}" class="font-title text-2xl font-medium hover:underline underline-offset-4">{{ link.title }}</a>
-                        <twig:Button as="a" href="{{ link.url }}" variant="ghost" size="sm" class="size-10 rounded-full bg-white/10 px-0 text-white hover:bg-white hover:text-n-900" aria-label="{{ link.title }}">
+                        <twig:Button as="a" href="{{ link.url }}" variant="secondary" class="{{ arrow }} hover:bg-surface" aria-label="{{ link.title }}">
                             <twig:ux:icon name="lucide:arrow-up-right" />
                         </twig:Button>
                     </li>
@@ -186,7 +186,8 @@
         {{ include('_footer.html.twig') }}
 
         <div class="{{ container }}">
-            <img src="{{ asset('images/oddwhy-wordmark-white.svg') }}" alt="" width="1052" height="271" loading="lazy" class="-mb-[3%] w-full">
+            <img src="{{ asset('images/oddwhy-wordmark-black.svg') }}" alt="" width="1052" height="271" loading="lazy" class="-mb-[3%] w-full dark:hidden">
+            <img src="{{ asset('images/oddwhy-wordmark-white.svg') }}" alt="" width="1052" height="271" loading="lazy" class="-mb-[3%] hidden w-full dark:block">
         </div>
     </section>
 {% endblock %}
