@@ -1,0 +1,18 @@
+{%- props
+    ## 'top'|'bottom' The side where the popover appears.
+    side = 'bottom',
+    ## 'start'|'end' The horizontal alignment with the trigger.
+    align = 'start'
+-%}
+<div
+    data-popover-target="content"
+    data-slot="popover-content"
+    role="dialog"
+    hidden
+    {{ attributes.defaults({
+        class: ('absolute z-50 w-64 rounded-xl border border-border bg-popover p-1 text-sm text-popover-foreground shadow-overlay motion-safe:animate-enter ' ~ (side == 'top' ? 'bottom-full mb-1.5 ' : 'top-full mt-1.5 ') ~ (align == 'end' ? 'right-0' : 'left-0'))|tailwind_classes,
+    }) }}
+>
+    {##- The content of the popover. -#}
+    {%- block content %}{% endblock -%}
+</div>

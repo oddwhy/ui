@@ -1,0 +1,4 @@
+<div data-slot="popover" {{ attributes.defaults({class: 'relative inline-block'|tailwind_classes, 'data-controller': 'popover', 'data-action': 'keydown.esc->popover#close click@window->popover#closeOutside focusout->popover#closeOutside'}) }}>
+    {##- A `Popover:Trigger` and a `Popover:Content`. -#}
+    {%- block content %}{% endblock -%}
+</div>
