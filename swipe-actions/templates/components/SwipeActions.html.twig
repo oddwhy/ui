@@ -1,0 +1,24 @@
+{%- props
+    ## array The actions on the right, as `{id: string, label: string, icon: string, tone?: 'neutral'|'danger'|'success'}`.
+    actions
+-%}
+{%- set tones = {neutral: 'bg-muted text-foreground', danger: 'bg-destructive text-white', success: 'bg-success text-white'} -%}
+<div data-slot="swipe-actions" data-swipe-actions-width-value="{{ actions|length * 76 }}" {{ attributes.defaults({class: 'relative w-full overflow-hidden rounded-control border border-border'|tailwind_classes, 'data-controller': 'swipe-actions', 'data-action': 'keydown.esc->swipe-actions#close'}) }}>
+    <div class="absolute inset-y-0 right-0 flex" data-swipe-actions-target="tray" inert>
+        {% for action in actions %}
+            <button type="button" class="grid w-[76px] place-content-center justify-items-center gap-1 text-xs font-medium {{ tones[action.tone|default('neutral')] }}" data-action="swipe-actions#select" data-swipe-actions-id-param="{{ action.id }}">
+                <twig:ux:icon name="{{ action.icon }}" class="size-4" />
+                {{ action.label }}
+            </button>
+        {% endfor %}
+    </div>
+    <div class="relative flex touch-pan-y items-center gap-3 bg-card p-3 text-sm transition-[translate] duration-300 ease-spring" data-swipe-actions-target="row" data-action="pointerdown->swipe-actions#start">
+        <div class="min-w-0 flex-1">
+            {##- The content of the row. -#}
+            {%- block content %}{% endblock -%}
+        </div>
+        <button type="button" aria-label="Show actions" aria-expanded="false" class="grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted" data-swipe-actions-target="toggle" data-action="swipe-actions#toggle">
+            <twig:ux:icon name="lucide:ellipsis" class="size-4" />
+        </button>
+    </div>
+</div>
