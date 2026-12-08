@@ -1,0 +1,46 @@
+{%- props
+    ## string The headline.
+    title = 'Talk to us',
+    ## string The text under it.
+    description = 'We answer within one working day.',
+    ## array Ways to reach you, as `{icon: string, label: string, value: string, url?: string}`.
+    channels = [],
+    ## ?string The URL of the form.
+    action = null,
+    ## ?string The CSRF token, sent in `_token`.
+    csrfToken = null,
+    ## boolean Whether the message was sent.
+    sent = false
+-%}
+<section data-slot="contact-section" {{ attributes.defaults({class: 'w-full px-5 py-16'|tailwind_classes}) }}>
+    <div class="mx-auto grid max-w-5xl gap-10 md:grid-cols-2">
+        <div class="grid content-start gap-5">
+            <div class="grid gap-2">
+                <h2 class="m-0 text-3xl font-semibold tracking-tight">{{ title }}</h2>
+                <p class="m-0 text-muted-foreground">{{ description }}</p>
+            </div>
+            <ul class="m-0 grid list-none gap-3 p-0">
+                {% for channel in channels %}
+                    <li class="flex items-center gap-3">
+                        <span class="grid size-10 shrink-0 place-items-center rounded-full bg-muted"><twig:ux:icon name="{{ channel.icon }}" class="size-4" /></span>
+                        <span class="grid">
+                            <span class="text-xs text-muted-foreground">{{ channel.label }}</span>
+                            {% if channel.url|default %}<a href="{{ channel.url }}" class="font-medium underline-offset-4 hover:underline">{{ channel.value }}</a>{% else %}<span class="font-medium">{{ channel.value }}</span>{% endif %}
+                        </span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% if sent %}
+            <twig:EmptyState title="Message sent" description="Thank you, we will be in touch." icon="lucide:check" />
+        {% else %}
+            <form method="post" {% if action %}action="{{ action }}"{% endif %} class="grid gap-4 rounded-[2.125rem] border border-border bg-card p-6 shadow-raised">
+                <twig:Input label="Name" name="name" autocomplete="name" required />
+                <twig:Input label="Email" name="email" type="email" autocomplete="email" required />
+                <twig:Textarea label="Message" name="message" rows="4" required />
+                {% if csrfToken %}<input type="hidden" name="_token" value="{{ csrfToken }}">{% endif %}
+                <twig:Button type="submit">Send message</twig:Button>
+            </form>
+        {% endif %}
+    </div>
+</section>
