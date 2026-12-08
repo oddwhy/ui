@@ -1,0 +1,20 @@
+{
+    "$schema": "../ui.oddwhy.si/vendor/symfony/ux-toolkit/schema-kit-recipe-v1.json",
+    "type": "component",
+    "name": "Model Selector",
+    "copy-files": {
+        "assets/controllers/": "%CONTROLLERS_DIR%/",
+        "templates/components/": "%COMPONENTS_DIR%/"
+    },
+    "dependencies": {
+        "recipe": [
+            "popover",
+            "theme"
+        ],
+        "composer": [
+            "symfony/ux-twig-component:^3.5",
+            "symfony/ux-icons",
+            "symfony/stimulus-bundle"
+        ]
+    }
+}
