@@ -1,0 +1,23 @@
+{%- props
+    ## string The label that can be dragged.
+    label,
+    ## float The current value.
+    value = 0,
+    ## ?float The lowest value.
+    min = null,
+    ## ?float The highest value.
+    max = null,
+    ## float The change for one step.
+    step = 1,
+    ## string The unit written after the number.
+    unit = '',
+    ## ?string The name sent with the form.
+    name = null
+-%}
+{%- set low = min -%}
+{%- set high = max -%}
+<div data-slot="scrub-input" {% if low is not null %}data-scrub-input-min-value="{{ low }}"{% endif %} {% if high is not null %}data-scrub-input-max-value="{{ high }}"{% endif %} data-scrub-input-step-value="{{ step }}" {{ attributes.defaults({class: 'flex h-9 w-full min-w-0 items-center gap-1 rounded-xl border border-transparent bg-foreground/5 pe-2 text-sm focus-within:border-foreground'|tailwind_classes, 'data-controller': 'scrub-input'}) }}>
+    <span class="flex h-full cursor-ew-resize touch-none items-center ps-3 pe-1 text-muted-foreground select-none hover:text-foreground" data-scrub-input-target="handle" data-action="pointerdown->scrub-input#start dblclick->scrub-input#reset">{{ label }}</span>
+    <input type="text" inputmode="decimal" aria-label="{{ label }}" value="{{ value }}" {% if name %}name="{{ name }}"{% endif %} class="w-full min-w-0 border-0 bg-transparent text-end font-medium tabular-nums outline-none" data-scrub-input-target="input" data-action="change->scrub-input#commit keydown->scrub-input#keys">
+    {% if unit %}<span class="shrink-0 text-muted-foreground">{{ unit }}</span>{% endif %}
+</div>
