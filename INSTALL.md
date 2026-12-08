@@ -37,7 +37,7 @@ php bin/console ux:install theme --kit=github.com/gumbraise/ui
 php bin/console ux:install reasoning --kit=github.com/gumbraise/ui
 ```
 
-The command also copies the components that the recipe depends on, then lists the Composer packages to require.
+The command also copies the components that the recipe depends on, then lists the Composer packages to require. Require all of them. When Symfony Flex asks to run the recipe of `tales-from-a-dev/twig-tailwind-extra`, accept: it registers the bundle that provides the `tailwind_classes` filter.
 
 ## Dark mode
 
