@@ -1,0 +1,32 @@
+{%- props
+    ## array The steps, as `{label: string, description?: string, error?: string}`.
+    steps,
+    ## int The index of the current step, starting at 0. The number of steps means all are done.
+    current,
+    ## 'horizontal'|'vertical' The direction of the steps.
+    orientation = 'horizontal',
+    ## string The accessible name of the list.
+    label = 'Progress'
+-%}
+{%- set vertical = orientation == 'vertical' -%}
+<ol aria-label="{{ label }}" data-slot="stepper" {{ attributes.defaults({class: ('m-0 w-full list-none p-0 text-sm ' ~ (vertical ? 'grid' : 'grid grid-flow-col auto-cols-fr'))|tailwind_classes}) }}>
+    {% for step in steps %}
+        {% set status = step.error|default ? 'error' : (loop.index0 < current ? 'complete' : (loop.index0 == current ? 'current' : 'upcoming')) %}
+        <li class="relative min-w-0 {{ vertical ? 'grid grid-cols-[1.75rem_1fr] gap-x-3 pb-6 last:pb-0' : 'grid justify-items-start gap-2 pe-4 last:pe-0' }}" {% if status == 'current' %}aria-current="step"{% endif %}>
+            {% if not loop.last %}
+                <span aria-hidden="true" class="absolute rounded-full {{ vertical ? 'top-8 bottom-1 left-[0.84rem] w-px' : 'top-[0.84rem] right-1 left-9 h-px' }} {{ status == 'complete' ? 'bg-foreground' : 'bg-input' }}"></span>
+            {% endif %}
+            <span class="grid size-7 place-items-center rounded-full border text-xs font-medium {{ {complete: 'border-foreground bg-foreground text-background', current: 'border-foreground bg-card ring-4 ring-foreground/10', upcoming: 'border-input bg-card text-muted-foreground', error: 'border-destructive bg-destructive/10 text-destructive'}[status] }}">
+                {% if status == 'complete' %}<twig:ux:icon name="lucide:check" class="size-4" />{% elseif status == 'error' %}<twig:ux:icon name="lucide:triangle-alert" class="size-3.5" />{% else %}{{ loop.index }}{% endif %}
+            </span>
+            <span class="grid min-w-0 content-start gap-0.5 {{ vertical ? 'pt-1' }}">
+                <span class="font-medium {{ status == 'upcoming' ? 'text-muted-foreground' }}">{{ step.label }}</span>
+                {% if step.error|default %}
+                    <span class="text-xs text-destructive">{{ step.error }}</span>
+                {% elseif step.description|default %}
+                    <span class="text-xs text-muted-foreground">{{ step.description }}</span>
+                {% endif %}
+            </span>
+        </li>
+    {% endfor %}
+</ol>
