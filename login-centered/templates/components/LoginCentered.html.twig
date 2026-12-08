@@ -1,0 +1,34 @@
+{%- props
+    ## string The name of the product.
+    brand,
+    ## ?string The URL of the form.
+    action = null,
+    ## ?string The authentication error to show.
+    error = null,
+    ## ?string The CSRF token, sent in `_csrf_token`.
+    csrfToken = null,
+    ## ?string The URL that starts the sign in with a provider.
+    providerUrl = null,
+    ## string The name of that provider.
+    providerName = 'GitHub'
+-%}
+<section data-slot="login-centered" {{ attributes.defaults({class: 'grid min-h-[40rem] w-full place-items-center px-6 py-12'|tailwind_classes}) }}>
+    <div class="grid w-full max-w-sm gap-6 text-center">
+        <div class="grid justify-items-center gap-3">
+            <span class="grid size-12 place-items-center rounded-2xl bg-foreground text-lg font-semibold text-background">{{ brand|first|upper }}</span>
+            <h1 class="m-0 text-2xl font-medium tracking-tight">Sign in to {{ brand }}</h1>
+        </div>
+        {% if error %}<twig:Alert tone="danger" title="{{ error }}" class="text-start" />{% endif %}
+        {% if providerUrl %}
+            <twig:Button as="a" href="{{ providerUrl }}" variant="secondary">Continue with {{ providerName }}</twig:Button>
+            <p class="m-0 flex items-center gap-3 text-xs text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">or</p>
+        {% endif %}
+        <form method="post" {% if action %}action="{{ action }}"{% endif %} class="grid gap-3 text-start">
+            <twig:Input label="Email" name="_username" type="email" autocomplete="username" required />
+            <twig:PasswordField label="Password" name="_password" autocomplete="current-password" required />
+            {% if csrfToken %}<input type="hidden" name="_csrf_token" value="{{ csrfToken }}">{% endif %}
+            <twig:Button type="submit">Continue</twig:Button>
+        </form>
+        <p class="m-0 text-xs text-muted-foreground">By continuing you accept the terms of service.</p>
+    </div>
+</section>
