@@ -1,0 +1,39 @@
+{%- props
+    ## int The current page, starting at 1.
+    page,
+    ## int The number of pages.
+    pageCount,
+    ## string The URL of a page, where `{page}` is replaced by its number.
+    url = '?page={page}',
+    ## string The accessible name of the navigation.
+    label = 'Pagination'
+-%}
+{%- set current = page -%}
+{%- set pages = [] -%}
+{%- for number in 1..pageCount -%}
+    {%- if number == 1 or number == pageCount or (number >= current - 1 and number <= current + 1) -%}
+        {%- set pages = pages|merge([number]) -%}
+    {%- elseif pages|last is not null -%}
+        {%- set pages = pages|merge([null]) -%}
+    {%- endif -%}
+{%- endfor -%}
+{%- set base = 'grid size-9 place-items-center rounded-control text-xs tabular-nums transition-colors' -%}
+<nav aria-label="{{ label }}" data-slot="pagination" {{ attributes.defaults({class: 'flex flex-wrap items-center gap-1'|tailwind_classes}) }}>
+    {% if current > 1 %}
+        <a href="{{ url|replace({'{page}': current - 1}) }}" rel="prev" aria-label="Previous page" class="{{ base }} text-muted-foreground hover:bg-muted"><twig:ux:icon name="lucide:chevron-left" class="size-4" /></a>
+    {% else %}
+        <span aria-disabled="true" class="{{ base }} opacity-35"><twig:ux:icon name="lucide:chevron-left" class="size-4" /></span>
+    {% endif %}
+    {% for number in pages %}
+        {% if number is null %}
+            <span aria-hidden="true" class="grid w-6 place-items-center text-muted-foreground">…</span>
+        {% else %}
+            <a href="{{ url|replace({'{page}': number}) }}" {% if number == current %}aria-current="page"{% endif %} class="{{ base }} text-muted-foreground hover:bg-muted aria-[current=page]:bg-foreground aria-[current=page]:text-background">{{ number }}</a>
+        {% endif %}
+    {% endfor %}
+    {% if current < pageCount %}
+        <a href="{{ url|replace({'{page}': current + 1}) }}" rel="next" aria-label="Next page" class="{{ base }} text-muted-foreground hover:bg-muted"><twig:ux:icon name="lucide:chevron-right" class="size-4" /></a>
+    {% else %}
+        <span aria-disabled="true" class="{{ base }} opacity-35"><twig:ux:icon name="lucide:chevron-right" class="size-4" /></span>
+    {% endif %}
+</nav>
