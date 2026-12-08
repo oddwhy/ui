@@ -1,0 +1,27 @@
+{
+    "$schema": "../ui.oddwhy.si/vendor/symfony/ux-toolkit/schema-kit-recipe-v1.json",
+    "type": "block",
+    "name": "Agent Chat",
+    "copy-files": {
+        "templates/components/": "%COMPONENTS_DIR%/",
+        "src/": "src/"
+    },
+    "dependencies": {
+        "recipe": [
+            "conversation",
+            "message",
+            "prompt-input",
+            "reasoning",
+            "streaming-text",
+            "suggestions",
+            "theme",
+            "tool"
+        ],
+        "composer": [
+            "symfony/ux-twig-component:^3.5",
+            "symfony/ux-live-component",
+            "symfony/form",
+            "symfony/validator"
+        ]
+    }
+}

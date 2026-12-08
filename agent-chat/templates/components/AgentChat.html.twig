@@ -1,0 +1,54 @@
+{%- set messages = this.messages -%}
+{%- set suggestions = ['What can you do?', 'Summarize the last release', 'Write a test'] -%}
+<div {{ attributes.defaults({class: 'flex h-[36rem] min-h-0 flex-col overflow-hidden rounded-2xl border border-border bg-background'}) }}>
+    <twig:Conversation class="flex-1">
+        <twig:Conversation:Content>
+            {% if messages is empty %}
+                <p class="py-10 text-center text-sm text-muted-foreground">Ask a question to start the conversation.</p>
+            {% endif %}
+            {% for message in messages %}
+                <div id="agent-chat-message-{{ loop.index0 }}">
+                    <twig:Message from="{{ message.role }}">
+                        <twig:Message:Content>
+                            {% if message.role == 'user' %}
+                                <p class="whitespace-pre-wrap">{{ message.text }}</p>
+                            {% else %}
+                                {% if message.reasoning|default %}
+                                    <twig:Reasoning duration="{{ message.seconds|default(1) }}"><p>{{ message.reasoning }}</p></twig:Reasoning>
+                                {% endif %}
+                                {% for call in message.tools|default([]) %}
+                                    <twig:Tool name="{{ call.name }}" input="{{ call.input|default(null) }}" output="{{ call.output|default(null) }}" duration="{{ call.duration|default(null) }}" />
+                                {% endfor %}
+                                <twig:StreamingText text="{{ message.text }}" reveal="{{ loop.last }}" data-live-ignore />
+                            {% endif %}
+                        </twig:Message:Content>
+                    </twig:Message>
+                </div>
+            {% endfor %}
+            <div data-loading="show">
+                <twig:Reasoning streaming />
+            </div>
+        </twig:Conversation:Content>
+    </twig:Conversation>
+
+    <div class="grid gap-2 p-3">
+        {% if messages is empty %}
+            <twig:Suggestions>
+                {% for suggestion in suggestions %}
+                    <twig:Suggestions:Item data-action="live#action" data-live-action-param="ask" data-live-prompt-param="{{ suggestion }}">{{ suggestion }}</twig:Suggestions:Item>
+                {% endfor %}
+            </twig:Suggestions>
+        {% endif %}
+        {{ form_start(form, {attr: {'data-action': 'live#action:prevent', 'data-live-action-param': 'send', 'data-model': 'norender|*'}}) }}
+            <twig:PromptInput as="div">
+                <twig:block name="field">{{ form_widget(form.prompt) }}</twig:block>
+                <twig:block name="toolbar">
+                    {% if messages is not empty %}
+                        <button type="button" class="rounded-lg px-2 py-1 text-xs text-muted-foreground hover:bg-muted hover:text-foreground" data-action="live#action" data-live-action-param="clear">New chat</button>
+                    {% endif %}
+                </twig:block>
+            </twig:PromptInput>
+            {{ form_errors(form.prompt) }}
+        {{ form_end(form) }}
+    </div>
+</div>
