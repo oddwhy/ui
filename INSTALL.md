@@ -21,7 +21,7 @@ composer require --dev symfony/ux-toolkit symfony/http-client
 2. Install the theme:
 
 ```shell
-php bin/console ux:install theme --kit=github.com/gumbraise/ui
+php bin/console ux:install theme --kit=github.com/oddwhy/ui
 ```
 
 3. Import the theme in `assets/styles/app.css`:
@@ -34,7 +34,7 @@ php bin/console ux:install theme --kit=github.com/gumbraise/ui
 4. Install the components you need:
 
 ```shell
-php bin/console ux:install reasoning --kit=github.com/gumbraise/ui
+php bin/console ux:install reasoning --kit=github.com/oddwhy/ui
 ```
 
 The command also copies the components that the recipe depends on, then lists the Composer packages to require. Require all of them. When Symfony Flex asks to run the recipe of `tales-from-a-dev/twig-tailwind-extra`, accept: it registers the bundle that provides the `tailwind_classes` filter.

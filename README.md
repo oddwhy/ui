@@ -13,7 +13,7 @@ composer require --dev symfony/ux-toolkit symfony/http-client
 ```
 
 ```shell
-php bin/console ux:install reasoning --kit=github.com/gumbraise/ui
+php bin/console ux:install reasoning --kit=github.com/oddwhy/ui
 ```
 
 Read [INSTALL.md](INSTALL.md) to set up the theme.

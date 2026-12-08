@@ -36,7 +36,7 @@ final class DocsTest extends WebTestCase
 
         $crawler = $client->request('GET', \sprintf('/%s/%s', $segment, $name));
         self::assertResponseIsSuccessful();
-        self::assertStringContainsString('--kit=github.com/gumbraise/ui', $crawler->text());
+        self::assertStringContainsString('--kit=github.com/oddwhy/ui', $crawler->text());
         self::assertCount($previews, $crawler->filter('.Toolkit_Preview'));
 
         for ($number = 1; $number <= $previews; ++$number) {
