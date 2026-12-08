@@ -1,0 +1,43 @@
+{%- props
+    ## string The label of the field.
+    label,
+    ## array The choices, as `{value: string, label: string, disabled?: boolean}`.
+    options,
+    ## array The selected values.
+    value = [],
+    ## ?string The name of the checkboxes, sent as `name[]`.
+    name = null,
+    ## string The text shown when nothing is selected.
+    placeholder = 'Select options',
+    ## int Choices named in the field before the rest are counted.
+    maxVisible = 2,
+    ## ?string A hint shown under the field.
+    description = null
+-%}
+<div data-slot="multi-select" data-multi-select-max-value="{{ maxVisible }}" {{ attributes.defaults({class: 'grid min-w-0 gap-2'|tailwind_classes, 'data-controller': 'multi-select'}) }}>
+    <span class="text-sm font-medium">{{ label }}</span>
+    <button type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="{{ label }}" class="group/select flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-control border border-border bg-card px-3 py-1.5 text-start text-sm transition-colors hover:border-input hover:bg-muted aria-expanded:border-input aria-expanded:bg-muted" data-multi-select-target="trigger" data-action="multi-select#toggle">
+        <span class="flex min-h-[26px] min-w-0 flex-1 items-center gap-1.5 overflow-hidden" data-multi-select-target="value" data-placeholder="{{ placeholder }}">
+            {% set chosen = options|filter(o => o.value in value) %}
+            {% for option in chosen|slice(0, maxVisible) %}
+                <span class="max-w-36 truncate rounded-full border border-border bg-muted px-2 py-1 text-xs">{{ option.label }}</span>
+            {% else %}
+                <span class="truncate text-muted-foreground">{{ placeholder }}</span>
+            {% endfor %}
+            {% if chosen|length > maxVisible %}<span class="shrink-0 rounded-full border border-border bg-muted px-2 py-1 text-xs">+{{ chosen|length - maxVisible }}</span>{% endif %}
+        </span>
+        <twig:ux:icon name="lucide:chevrons-up-down" class="size-4 shrink-0 text-muted-foreground" />
+    </button>
+    <div popover="auto" role="listbox" aria-multiselectable="true" aria-label="{{ label }}" class="fixed inset-auto m-0 max-h-72 overflow-y-auto rounded-panel border border-border bg-popover p-1.5 text-popover-foreground shadow-overlay opacity-0 transition-[opacity,overlay,display] transition-discrete duration-150 open:opacity-100 starting:open:opacity-0" data-multi-select-target="list" data-action="toggle->multi-select#toggled change->multi-select#render">
+        {% for option in options %}
+            <label class="flex cursor-pointer items-center gap-3 rounded-[14px] px-3 py-2 text-sm hover:bg-muted has-disabled:cursor-not-allowed has-disabled:opacity-45">
+                <input type="checkbox" {% if name %}name="{{ name }}[]"{% endif %} value="{{ option.value }}" class="peer sr-only" data-label="{{ option.label }}" {{ option.value in value ? 'checked' }} {{ option.disabled|default(false) ? 'disabled' }}>
+                <span aria-hidden="true" class="grid size-[18px] shrink-0 place-items-center rounded-[5px] border border-input peer-checked:border-foreground peer-checked:bg-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring">
+                    <twig:ux:icon name="lucide:check" class="size-3 text-background" />
+                </span>
+                <span class="truncate">{{ option.label }}</span>
+            </label>
+        {% endfor %}
+    </div>
+    {% if description %}<span class="text-xs text-muted-foreground">{{ description }}</span>{% endif %}
+</div>
