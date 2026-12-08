@@ -1,0 +1,11 @@
+{%- props
+    ## float The value.
+    value,
+    ## int Decimals shown.
+    decimals = 0,
+    ## string Text before the number.
+    prefix = '',
+    ## string Text after the number.
+    suffix = ''
+-%}
+<span data-slot="animated-counter" data-animated-counter-value-value="{{ value }}" data-animated-counter-decimals-value="{{ decimals }}" data-animated-counter-prefix-value="{{ prefix }}" data-animated-counter-suffix-value="{{ suffix }}" {{ attributes.defaults({class: 'tabular-nums'|tailwind_classes, 'data-controller': 'animated-counter'}) }}>{{ prefix }}{{ value|number_format(decimals) }}{{ suffix }}</span>
