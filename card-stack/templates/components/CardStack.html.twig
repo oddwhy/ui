@@ -1,0 +1,20 @@
+{%- props
+    ## array The cards, as `{title: string, description?: string, meta?: string}`.
+    cards,
+    ## string The accessible name of the stack.
+    label = 'Card stack'
+-%}
+<section aria-label="{{ label }}" data-slot="card-stack" {{ attributes.defaults({class: 'grid w-full max-w-xs justify-items-center gap-6'|tailwind_classes, 'data-controller': 'card-stack'}) }}>
+    <div class="grid w-full" data-card-stack-target="pile">
+        {% for card in cards %}
+            <article class="col-start-1 row-start-1 grid min-h-44 touch-pan-y content-between gap-4 rounded-panel border border-border bg-card p-5 shadow-raised transition-[translate,scale,rotate,opacity] duration-300 ease-spring select-none" data-card-stack-target="card" data-action="pointerdown->card-stack#start">
+                <div class="grid gap-1">
+                    <h3 class="m-0 text-base font-medium">{{ card.title }}</h3>
+                    {% if card.description|default %}<p class="m-0 text-sm text-muted-foreground">{{ card.description }}</p>{% endif %}
+                </div>
+                {% if card.meta|default %}<p class="m-0 text-xs text-muted-foreground">{{ card.meta }}</p>{% endif %}
+            </article>
+        {% endfor %}
+    </div>
+    <button type="button" class="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium hover:bg-muted" data-action="card-stack#next">Next card</button>
+</section>
