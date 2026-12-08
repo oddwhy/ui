@@ -1,0 +1,16 @@
+{%- props
+    ## array The states, in order, as `{id: string, label: string, icon?: string, tone?: 'neutral'|'accent'|'success'|'warning'|'quiet'}`.
+    states,
+    ## ?string The id of the current state. Defaults to the first one.
+    value = null
+-%}
+{%- set current = value ?: (states|first).id -%}
+{%- set tones = {neutral: 'border-border bg-card text-foreground', accent: 'border-foreground bg-foreground text-background', success: 'border-success/30 bg-success/10 text-success', warning: 'border-warning/30 bg-warning/10 text-warning', quiet: 'border-transparent bg-muted text-muted-foreground'} -%}
+<button type="button" data-slot="action-swap" data-action-swap-current-value="{{ current }}" {{ attributes.defaults({class: 'inline-grid cursor-pointer place-items-center rounded-control text-sm font-medium transition-[scale] active:scale-[0.97]'|tailwind_classes, 'data-controller': 'action-swap', 'data-action': 'action-swap#next'}) }}>
+    {% for state in states %}
+        <span class="col-start-1 row-start-1 flex min-h-11 w-full items-center justify-center gap-2 rounded-control border px-5 whitespace-nowrap transition-[opacity,translate,filter,visibility] duration-300 data-[hidden]:invisible data-[hidden]:translate-y-1 data-[hidden]:opacity-0 data-[hidden]:blur-[2px] {{ tones[state.tone|default('neutral')] }}" data-action-swap-target="state" data-id="{{ state.id }}" {% if state.id != current %}data-hidden{% endif %}>
+            {% if state.icon|default %}<twig:ux:icon name="{{ state.icon }}" class="size-4" />{% endif %}
+            {{ state.label }}
+        </span>
+    {% endfor %}
+</button>
