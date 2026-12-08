@@ -1,0 +1,31 @@
+{%- props
+    ## string The current text.
+    value,
+    ## string The accessible name of the field.
+    label,
+    ## ?string The name sent with the form.
+    name = null,
+    ## ?string A URL that receives the new value with a POST, in the `name` field.
+    action = null,
+    ## ?string The CSRF token sent with that POST, in the `_token` field.
+    csrfToken = null,
+    ## 'title'|'body' The text style.
+    variant = 'title',
+    ## boolean Whether the text can hold line breaks. Shift + Enter adds one.
+    multiline = false
+-%}
+{%- set tag = action ? 'form' : 'div' -%}
+{%- set text = variant == 'title' ? 'text-xl font-medium' : 'text-sm text-muted-foreground' -%}
+<{{ tag }} {% if action %}method="post" action="{{ action }}"{% endif %} data-slot="inline-edit" {{ attributes.defaults({class: 'group/edit relative inline-grid min-w-0 max-w-full'|tailwind_classes, 'data-controller': 'inline-edit'}) }}>
+    {% if csrfToken %}<input type="hidden" name="_token" value="{{ csrfToken }}">{% endif %}
+    <button type="button" aria-label="Edit {{ label }}" class="flex min-w-0 cursor-text items-center gap-2 rounded-xl border border-transparent px-2 py-1 text-start hover:border-border hover:bg-muted {{ text }}" data-inline-edit-target="display" data-action="inline-edit#edit">
+        <span class="min-w-0 {{ multiline ? 'whitespace-pre-wrap' : 'truncate' }}" data-inline-edit-target="text">{{ value }}</span>
+        <twig:ux:icon name="lucide:pencil" class="size-3.5 shrink-0 text-muted-foreground opacity-0 group-hover/edit:opacity-100" />
+        <twig:ux:icon name="lucide:check" class="hidden size-4 shrink-0 text-success group-data-[saved]/edit:block" />
+    </button>
+    {% if multiline %}
+        <textarea hidden aria-label="{{ label }}" {% if name %}name="{{ name }}"{% endif %} rows="1" class="w-full resize-none rounded-xl border border-foreground bg-card px-2 py-1 outline-none [field-sizing:content] {{ text }}" data-inline-edit-target="input" data-action="keydown->inline-edit#keys blur->inline-edit#save">{{ value }}</textarea>
+    {% else %}
+        <input hidden type="text" aria-label="{{ label }}" {% if name %}name="{{ name }}"{% endif %} value="{{ value }}" class="w-full rounded-xl border border-foreground bg-card px-2 py-1 outline-none [field-sizing:content] {{ text }}" data-inline-edit-target="input" data-action="keydown->inline-edit#keys blur->inline-edit#save">
+    {% endif %}
+</{{ tag }}>
