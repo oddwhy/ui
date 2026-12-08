@@ -1,0 +1,24 @@
+{%- props
+    ## string The title of the message.
+    title,
+    ## 'info'|'success'|'warning'|'danger' The tone.
+    tone = 'info',
+    ## boolean Whether the alert can be closed.
+    dismissible = false
+-%}
+{%- set tones = {info: ['lucide:info', 'text-signal', 'border-signal/25 bg-signal/5'], success: ['lucide:circle-check', 'text-success', 'border-success/25 bg-success/5'], warning: ['lucide:triangle-alert', 'text-warning', 'border-warning/30 bg-warning/5'], danger: ['lucide:circle-x', 'text-destructive', 'border-destructive/25 bg-destructive/5']} -%}
+<div role="{{ tone == 'danger' ? 'alert' : 'status' }}" data-slot="alert" {{ attributes.defaults({class: ('flex w-full items-start gap-3 rounded-panel border p-4 text-sm ' ~ tones[tone][2])|tailwind_classes, 'data-controller': dismissible ? 'alert' : ''}) }}>
+    <twig:ux:icon name="{{ tones[tone][0] }}" class="mt-0.5 size-4 shrink-0 {{ tones[tone][1] }}" />
+    <div class="grid min-w-0 flex-1 gap-1">
+        <p class="m-0 font-medium">{{ title }}</p>
+        <div class="text-muted-foreground empty:hidden">
+            {##- The details of the message. -#}
+            {%- block content %}{% endblock -%}
+        </div>
+    </div>
+    {% if dismissible %}
+        <button type="button" aria-label="Dismiss" class="grid size-7 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground" data-action="alert#dismiss">
+            <twig:ux:icon name="lucide:x" class="size-4" />
+        </button>
+    {% endif %}
+</div>
