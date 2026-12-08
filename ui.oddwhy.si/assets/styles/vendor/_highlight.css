@@ -1,0 +1,153 @@
+@layer components {
+    .Terminal_content {
+        pre, code {
+            color: #cad3f5;
+        }
+    }
+
+    .hl-keyword {
+        color: #c6a0f6;
+    }
+
+    .hl-property {
+        color: #8aadf4;
+    }
+
+    .hl-type {
+        color: #eed49f;
+    }
+
+    .hl-generic {
+        color: #ed8796;
+    }
+
+    .hl-value {
+        color: #a6da95;
+    }
+
+    .hl-variable {
+        color: #CFCFCF;
+    }
+
+    .hl-comment {
+        color: #a3af87;
+    }
+
+    .hl-context {
+        color: #8c93a5;
+
+        span {
+            color: inherit;
+        }
+    }
+
+    .hl-blur {
+        filter: blur(2px);
+    }
+
+    .hl-strong {
+        font-weight: bold;
+    }
+
+    .hl-em {
+        font-style: italic;
+    }
+
+    .hl-addition {
+        position: relative;
+        display: inline-block;
+        min-width: calc(100% + 1em);
+        margin-left: -1em;
+        padding-left: 1em;
+        background-color: #00FF0022;
+    }
+
+    .hl-addition::before {
+        content: "+";
+        position: absolute;
+        left: 0.25em;
+        user-select: none;
+    }
+
+    .hl-deletion {
+        position: relative;
+        display: inline-block;
+        min-width: calc(100% + 1em);
+        margin-left: -1em;
+        padding-left: 1em;
+        background-color: #FF000011;
+    }
+
+    .hl-deletion::before {
+        content: "-";
+        position: absolute;
+        left: 0.25em;
+        user-select: none;
+    }
+
+    .hl-gutter {
+        display: inline-block;
+        font-size: 0.9em;
+        color: #555;
+        padding: 0 1ch;
+        user-select: none;
+    }
+
+    .hl-gutter-addition {
+        background-color: #34A853;
+        color: #fff;
+    }
+
+    .hl-gutter-deletion {
+        background-color: #EA4334;
+        color: #fff;
+    }
+
+    .hl-swatch {
+        display: inline-block;
+        width: --spacing(3);
+        height: --spacing(3);
+        margin-right: --spacing(3);
+        vertical-align: -0.1em;
+        border-radius: var(--radius-xs);
+        user-select: none;
+    }
+
+    .hl-swatch[style] {
+        background: var(--swatch);
+        box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25);
+    }
+
+    /* Collapsible `class="..."` values (see HighlightExtension::collapseClasses). */
+    .hl-collapse {
+        cursor: pointer;
+    }
+
+    .hl-collapse-cb {
+        display: none;
+    }
+
+    .hl-collapse-dots {
+        padding: 0 0.45em;
+        border-radius: 0.35em;
+        background: rgba(255, 255, 255, 0.12);
+        opacity: 0.85;
+    }
+
+    .hl-collapse:hover .hl-collapse-dots {
+        background: rgba(255, 255, 255, 0.22);
+        opacity: 1;
+    }
+
+    .hl-collapse-full {
+        display: none;
+    }
+
+    .hl-collapse-cb:checked ~ .hl-collapse-full {
+        display: inline;
+    }
+
+    .hl-collapse-cb:checked ~ .hl-collapse-dots {
+        display: none;
+    }
+}

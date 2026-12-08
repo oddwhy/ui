@@ -1,0 +1,175 @@
+@layer components {
+    .Wysiwyg {
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            margin-bottom: --spacing(4);
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: --spacing(2);
+            margin-top: --spacing(8);
+            letter-spacing: theme('tracking.tighter');
+            scroll-margin-top: 80px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: --spacing(2);
+            margin-top: --spacing(6);
+            scroll-margin-top: 80px;
+        }
+
+        /* API Reference headings get a brand icon before the name: Stimulus controllers
+           (`data-controller="…"`) and Twig components (`<twig:…>`). Keyed off the anchor-id
+           convention the heading renderer produces (`content-data-controller…`, `content-twig…`);
+           the `:not(…content-twig-…)` guard skips prose headings like "Twig integration" (those
+           slugify with a hyphen; component names don't). The icon color is applied via `mask` so it
+           stays in sync with the brand and never depends on the SVG's own fill. */
+        h3[id^="content-data-controller"]::before,
+        h3[id^="content-twig"]:not([id^="content-twig-"])::before {
+            content: "";
+            display: inline-block;
+            width: 0.8em;
+            height: 0.8em;
+            margin-inline-end: --spacing(2);
+            vertical-align: -0.05em;
+            mask-position: center;
+            mask-size: contain;
+            mask-repeat: no-repeat;
+        }
+
+        h3[id^="content-data-controller"]::before {
+            background-color: #77e8b9;
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M.704 0A.704.704 0 0 0 0 .704v2.824h5.648a3.1 3.1 0 0 1 1.312.36l3.232 1.9a.4.4 0 0 1 0 .712l-1.536.904a1.31 1.31 0 0 1-1.2 0l-1.2-.7a3.1 3.1 0 0 0-1.316-.36H0v4.236h4.94a3 3 0 0 0 1.316-.36l10.8-6.344a3 3 0 0 1 1.312-.36H24V.692A.704.704 0 0 0 23.296 0zM19.06 6.352a3.1 3.1 0 0 0-1.316.36l-10.8 6.348a3.1 3.1 0 0 1-1.312.36H0v4.236h4.94a3.1 3.1 0 0 0 1.316-.36l10.8-6.348a3.1 3.1 0 0 1 1.312-.36H24V6.352h-3.376zm0 7.072a3.1 3.1 0 0 0-1.316.36l-10.8 6.344a3 3 0 0 1-1.312.36H0v2.824A.71.71 0 0 0 .704 24h22.592a.71.71 0 0 0 .704-.7v-2.824h-5.648a3 3 0 0 1-1.312-.36l-3.232-1.896a.4.4 0 0 1 0-.716l1.536-.9a1.31 1.31 0 0 1 1.2 0l1.2.696a3 3 0 0 0 1.316.36H24v-4.236h-3.376z'/%3E%3C/svg%3E");
+        }
+
+        h3[id^="content-twig"]:not([id^="content-twig-"])::before {
+            background-color: #C6D53E;
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' viewBox='0 0 24 24'%3E%3Cpath d='M12 8.29c0-1.37-.55-2.68-1.54-3.64a5.3 5.3 0 0 0-3.71-1.5H4.12v1.7a5.1 5.1 0 0 0 1.54 3.64A5.3 5.3 0 0 0 9.37 10H12m0 1.47c0-1.3.55-2.55 1.54-3.46a5.45 5.45 0 0 1 3.71-1.44h2.63v.82c0 1.3-.56 2.54-1.54 3.46a5.45 5.45 0 0 1-3.71 1.44H12m0 4.57V7.7M7.11 15 4 18l3.11 3M17 15l3.11 3L17 21'/%3E%3C/svg%3E");
+        }
+
+        a {
+            text-decoration: underline;
+        }
+
+        p, .Terminal {
+            margin-top: --spacing(4);
+            margin-bottom: --spacing(4);
+        }
+
+        blockquote {
+            margin-top: --spacing(4);
+            margin-bottom: --spacing(4);
+            padding-inline-start: --spacing(4);
+            border-inline-start: 4px solid var(--color-border);
+            color: --alpha(var(--color-body-text) / 70%);
+
+            > :first-child {
+                margin-top: 0;
+            }
+
+            > :last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        ol, ul {
+            margin-top: --spacing(5);
+            margin-bottom: --spacing(5);
+            padding-inline-start: --spacing(6);
+
+            > li {
+                padding-inline-start: --spacing(2);
+            }
+        }
+
+        ul {
+            list-style-type: disc;
+        }
+
+        ol {
+            list-style-type: decimal;
+        }
+
+        li {
+            margin-top: --spacing(2);
+            margin-bottom: --spacing(2);
+        }
+
+        > ul > li p,
+        > ol > li p {
+            margin-top: --spacing(2);
+            margin-bottom: --spacing(2);
+        }
+
+        > ul > li > p:first-child,
+        > ol > li > p:first-child {
+            margin-top: --spacing(2);
+        }
+
+        > ul > li > p:last-child,
+        > ol > li > p:last-child {
+            margin-bottom: --spacing(2);
+        }
+
+        ul ul, ul ol, ol ul, ol ol {
+            margin-top: --spacing(3);
+            margin-bottom: --spacing(3);
+        }
+
+        h2 + *, h3 + * {
+            margin-top: 0;
+        }
+
+        & > :first-child {
+            margin-top: 0;
+        }
+
+        & > :last-child {
+            margin-bottom: 0;
+        }
+
+        [data-slot='tabs-content'] > :first-child {
+            margin-top: 0;
+        }
+
+        [data-slot='tabs-content'] > :last-child {
+            margin-bottom: 0;
+        }
+
+        .Wysiwyg_Table {
+            outline: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            margin-bottom: --spacing(3);
+            width: 100%;
+            overflow: hidden;
+
+            thead {
+               background-color: --alpha(var(--color-surface) / 70%);
+                border-radius: var(--radius-lg);
+                border-bottom: 1px solid var(--color-border);
+            }
+
+            tbody {
+               background-color: --alpha(var(--color-surface) / 5%);
+            }
+
+            th, td {
+                padding: --spacing(2);
+            }
+
+            /* Wrap long union types (API Reference "Type" column) instead of overflowing the table */
+            td:nth-child(2) code {
+                overflow-wrap: anywhere;
+            }
+
+            tr:not(:last-child) {
+                border-bottom: 1px solid var(--color-border);
+            }
+        }
+    }
+}

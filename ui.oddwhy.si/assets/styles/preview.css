@@ -1,0 +1,7 @@
+/* Stylesheet of the live previews: only Tailwind, the theme of the kit and the classes the recipes use. */
+@import "tailwindcss" source(none);
+@import "../../../theme/assets/styles/oddwhy-ui.css";
+
+@source "../../../*/templates/components/**/*.twig";
+@source "../../../*/README.md";
+@source "../../../*/assets/controllers/**/*.js";
