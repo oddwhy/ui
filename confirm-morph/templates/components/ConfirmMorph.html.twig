@@ -1,0 +1,25 @@
+{%- props
+    ## string The label of the action.
+    label = 'Delete',
+    ## string The question asked.
+    question = 'Delete this?',
+    ## string The label of the confirmation.
+    confirmLabel = 'Yes, delete',
+    ## ?string A URL that receives a POST once confirmed.
+    action = null,
+    ## ?string The CSRF token sent with that POST, in the `_token` field.
+    csrfToken = null
+-%}
+{%- set tag = action ? 'form' : 'div' -%}
+<{{ tag }} {% if action %}method="post" action="{{ action }}"{% endif %} data-slot="confirm-morph" data-state="idle" {{ attributes.defaults({class: 'group/confirm inline-flex'|tailwind_classes, 'data-controller': 'confirm-morph', 'data-action': 'keydown.esc->confirm-morph#cancel'}) }}>
+    {% if csrfToken %}<input type="hidden" name="_token" value="{{ csrfToken }}">{% endif %}
+    <button type="button" class="inline-flex min-h-11 items-center gap-2 rounded-control border border-border bg-card px-4 text-sm font-medium text-destructive hover:border-destructive hover:bg-muted group-data-[state=asking]/confirm:hidden" data-confirm-morph-target="trigger" data-action="confirm-morph#ask">
+        <twig:ux:icon name="lucide:trash-2" class="size-4" />
+        {{ label }}
+    </button>
+    <span role="group" aria-label="{{ question }}" class="hidden items-center gap-1 rounded-control border border-destructive/40 bg-card p-1 ps-4 text-sm group-data-[state=asking]/confirm:flex group-data-[state=asking]/confirm:motion-safe:animate-enter">
+        <span class="me-2 font-medium">{{ question }}</span>
+        <button type="button" class="min-h-9 rounded-[15px] px-3 hover:bg-muted" data-confirm-morph-target="cancel" data-action="confirm-morph#cancel">Cancel</button>
+        <button type="{{ action ? 'submit' : 'button' }}" class="min-h-9 rounded-[15px] bg-destructive px-3 font-medium text-white hover:opacity-90" data-action="confirm-morph#confirm">{{ confirmLabel }}</button>
+    </span>
+</{{ tag }}>
