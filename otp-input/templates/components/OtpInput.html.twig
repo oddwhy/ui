@@ -1,0 +1,22 @@
+{%- props
+    ## int The number of digits.
+    length = 6,
+    ## string The name sent with the form.
+    name = 'code',
+    ## string The label of the group.
+    label = 'Verification code',
+    ## ?string An error to show.
+    error = null,
+    ## boolean Whether the form is submitted once the code is complete.
+    submitOnComplete = false
+-%}
+<fieldset data-slot="otp-input" data-otp-input-submit-value="{{ submitOnComplete ? 'true' : 'false' }}" {{ attributes.defaults({class: 'grid justify-items-center gap-3 text-center'|tailwind_classes, 'data-controller': 'otp-input'}) }}>
+    <legend class="mb-3 text-sm font-medium">{{ label }}</legend>
+    <input type="hidden" name="{{ name }}" data-otp-input-target="value">
+    <div class="flex gap-2">
+        {% for i in 1..length %}
+            <input type="text" inputmode="numeric" maxlength="1" autocomplete="{{ loop.first ? 'one-time-code' : 'off' }}" aria-label="Digit {{ loop.index }} of {{ length }}" class="h-14 w-11 rounded-2xl border bg-card text-center text-xl font-medium tabular-nums outline-none focus:border-foreground {{ error ? 'border-destructive' : 'border-input' }}" data-otp-input-target="box" data-action="input->otp-input#type keydown->otp-input#keys paste->otp-input#paste">
+        {% endfor %}
+    </div>
+    {% if error %}<p class="m-0 text-xs text-destructive" role="alert">{{ error }}</p>{% endif %}
+</fieldset>
