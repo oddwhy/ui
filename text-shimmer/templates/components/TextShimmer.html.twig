@@ -1,0 +1,14 @@
+{%- props
+    ## float Seconds for one sweep of the highlight.
+    duration = 1.6
+-%}
+<span
+    data-slot="text-shimmer"
+    style="--shimmer-duration: {{ duration }}s"
+    {{ attributes.defaults({
+        class: 'inline bg-[linear-gradient(90deg,color-mix(in_oklch,var(--foreground)_55%,transparent)_40%,var(--foreground)_50%,color-mix(in_oklch,var(--foreground)_55%,transparent)_60%)] bg-[length:250%_100%] bg-clip-text text-transparent box-decoration-clone motion-safe:animate-shimmer motion-reduce:bg-none motion-reduce:text-foreground/70'|tailwind_classes,
+    }) }}
+>
+    {##- The text to highlight. -#}
+    {%- block content %}{% endblock -%}
+</span>
