@@ -1,0 +1,41 @@
+{%- props
+    ## array The comments, as `{id, author: string, body: string, at: string, replies?: array}`.
+    comments,
+    ## ?string The URL that receives a new comment with a POST, in `body` and `parent`.
+    action = null,
+    ## ?string The CSRF token sent with that POST, in the `_token` field.
+    csrfToken = null,
+    ## string The accessible name of the thread.
+    label = 'Comments'
+-%}
+<section aria-label="{{ label }}" data-slot="comment-thread" {{ attributes.defaults({class: 'grid w-full gap-4 text-sm'|tailwind_classes, 'data-controller': 'comment-thread'}) }}>
+    {% for comment in comments %}
+        <article class="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3 gap-y-3">
+            <span class="grid size-9 place-items-center rounded-full border border-border bg-muted text-xs font-medium">{{ comment.author|first|upper }}</span>
+            <div class="grid gap-1">
+                <p class="m-0"><span class="font-medium">{{ comment.author }}</span> <time class="text-xs text-muted-foreground" datetime="{{ comment.at|date('c') }}">{{ comment.at|date('M j, H:i') }}</time></p>
+                <p class="m-0 whitespace-pre-wrap">{{ comment.body }}</p>
+                <button type="button" class="justify-self-start text-xs font-medium text-muted-foreground hover:text-foreground" data-action="comment-thread#reply" data-comment-thread-id-param="{{ comment.id }}" data-comment-thread-author-param="{{ comment.author }}">Reply</button>
+            </div>
+            {% for reply in comment.replies|default([]) %}
+                <div class="col-start-2 grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-2.5">
+                    <span class="grid size-7 place-items-center rounded-full border border-border bg-muted text-[0.6875rem] font-medium">{{ reply.author|first|upper }}</span>
+                    <div class="grid gap-1">
+                        <p class="m-0"><span class="font-medium">{{ reply.author }}</span> <time class="text-xs text-muted-foreground" datetime="{{ reply.at|date('c') }}">{{ reply.at|date('M j, H:i') }}</time></p>
+                        <p class="m-0 whitespace-pre-wrap">{{ reply.body }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </article>
+    {% endfor %}
+    <form method="post" {% if action %}action="{{ action }}"{% endif %} class="grid gap-2 rounded-panel border border-border bg-card p-3 focus-within:border-input">
+        {% if csrfToken %}<input type="hidden" name="_token" value="{{ csrfToken }}">{% endif %}
+        <input type="hidden" name="parent" data-comment-thread-target="parent">
+        <p class="m-0 flex items-center gap-2 text-xs text-muted-foreground" data-comment-thread-target="context" hidden>
+            <span></span>
+            <button type="button" class="underline underline-offset-4" data-action="comment-thread#cancel">Cancel</button>
+        </p>
+        <textarea name="body" required rows="2" aria-label="Write a comment" placeholder="Write a comment…" class="w-full resize-none border-0 bg-transparent outline-none [field-sizing:content]" data-comment-thread-target="body"></textarea>
+        <button type="submit" class="justify-self-end rounded-control bg-foreground px-4 py-2 font-medium text-background">Comment</button>
+    </form>
+</section>
