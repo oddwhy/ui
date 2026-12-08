@@ -5,6 +5,9 @@ Copyright (c) 2026 Gumbraise
 Parts of this kit are ported from Cuelark UI (https://github.com/cuelark/ui),
 Copyright (c) 2026 Cuelark, MIT License.
 
+Parts of this kit are ported from Arc (https://github.com/kuratlielia/uiarc),
+Copyright (c) 2026 Elia Kuratli, MIT License.
+
 The documentation website in "ui.oddwhy.si/" reuses the design and code of the
 Symfony UX website, Copyright (c) 2022-present
 Fabien Potencier, MIT License.

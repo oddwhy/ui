@@ -2,7 +2,7 @@
 
 A [Symfony UX Toolkit](https://symfony.com/bundles/ux-toolkit/current/index.html) kit of AI agent interface components: reasoning, tool calls, messages, plans, diffs, terminals, traces and a chat block built on a Live Component.
 
-The components are ported from [Cuelark UI](https://github.com/cuelark/ui) to Twig components, Stimulus controllers and Tailwind CSS 4. Icons are [Lucide](https://lucide.dev) through Symfony UX Icons.
+The components are ported from [Cuelark UI](https://github.com/cuelark/ui) and [Arc](https://github.com/kuratlielia/uiarc) to Twig components, Stimulus controllers and Tailwind CSS 4. Icons are [Lucide](https://lucide.dev) through Symfony UX Icons.
 
 ## Install a component
 
