@@ -1,40 +1,44 @@
 {%- props
-    ## 'default'|'secondary'|'outline'|'ghost'|'destructive'|'link' The visual style variant.
-    variant = 'default',
-    ## 'default'|'xs'|'sm'|'lg'|'icon'|'icon-xs'|'icon-sm' The button size.
-    size = 'default',
+    ## 'primary'|'secondary'|'ghost'|'danger' The visual style variant.
+    variant = 'primary',
+    ## 'sm'|'md'|'lg' The button size.
+    size = 'md',
+    ## boolean Shows a spinner over the label and ignores presses. The button stays focusable.
+    loading = false,
     ## 'button'|'a' The HTML tag to render. Use `a` when the button navigates.
     as = 'button'
 -%}
 {%- set style = html_cva(
-    base: 'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-transparent text-sm font-medium whitespace-nowrap outline-none select-none transition-[background-color,color,border-color,scale] duration-150 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
+    base: 'group/button relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control border border-transparent text-sm font-medium leading-[1.4] whitespace-nowrap outline-none select-none transition-[color,background-color,border-color,opacity,box-shadow,scale] duration-150 ease-cue active:scale-[0.97] aria-busy:cursor-progress aria-busy:active:scale-100 aria-[haspopup]:active:scale-100 disabled:cursor-not-allowed disabled:active:scale-100 focus-visible:ring-2 focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none [&_svg]:size-4 [&_svg]:shrink-0',
     variants: {
         variant: {
-            default: 'bg-primary text-primary-foreground hover:bg-primary/85',
-            secondary: 'bg-secondary text-secondary-foreground hover:bg-accent',
-            outline: 'border-border bg-card hover:bg-muted',
-            ghost: 'hover:bg-muted',
-            destructive: 'bg-destructive/10 text-destructive hover:bg-destructive/20',
-            link: 'text-primary underline-offset-4 hover:underline',
+            primary: 'border-foreground bg-foreground text-background hover:opacity-90 active:opacity-85 disabled:opacity-50',
+            secondary: 'border-border bg-card text-foreground hover:bg-muted hover:shadow-sm disabled:bg-muted disabled:text-muted-foreground',
+            ghost: 'text-muted-foreground hover:bg-muted hover:text-foreground disabled:bg-transparent disabled:opacity-60',
+            danger: 'border-border bg-card text-destructive hover:border-destructive hover:bg-muted disabled:opacity-55',
         },
         size: {
-            default: 'h-8 px-3 [&_svg]:size-4',
-            xs: 'h-6 gap-1 rounded-md px-2 text-xs [&_svg]:size-3',
-            sm: 'h-7 px-2.5 text-[0.8125rem] [&_svg]:size-3.5',
-            lg: 'h-10 px-4 [&_svg]:size-4',
-            icon: 'size-8 [&_svg]:size-4',
-            'icon-xs': 'size-6 rounded-md [&_svg]:size-3',
-            'icon-sm': 'size-7 rounded-md [&_svg]:size-3.5',
+            sm: 'min-h-9 px-3',
+            md: 'min-h-11 px-4',
+            lg: 'min-h-[3.125rem] px-5',
         },
     },
 ) -%}
 <{{ as }}
     data-slot="button"
+    {% if loading %}aria-busy="true" aria-disabled="true"{% endif %}
     {{ attributes.defaults({
         class: style.apply({variant: variant, size: size})|tailwind_classes,
         type: as == 'button' ? 'button' : false,
+        'data-controller': 'button',
+        'data-action': 'button#guard',
     }) }}
 >
-    {##- The button label and/or icon. -#}
-    {%- block content %}{% endblock -%}
+    <span aria-hidden="true" class="absolute inset-0 hidden place-items-center group-aria-busy/button:grid">
+        <span class="size-4 animate-spin rounded-full border-[1.5px] border-current border-r-transparent motion-reduce:animate-none"></span>
+    </span>
+    <span class="inline-flex items-center justify-center gap-2 whitespace-nowrap transition-opacity duration-150 group-aria-busy/button:opacity-0" data-button-target="label">
+        {##- The button label and/or icon. -#}
+        {%- block content %}{% endblock -%}
+    </span>
 </{{ as }}>

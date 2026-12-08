@@ -1,15 +1,13 @@
 # Button
 
-Displays a button or a link that looks like a button.
+A button with four variants, three sizes and a loading state. It presses in softly, and morphs to the width of a new label.
 
 ```twig {"preview":true}
-<div class="flex flex-wrap items-center gap-2">
-    <twig:Button>Button</twig:Button>
+<div class="flex flex-wrap items-center gap-3">
+    <twig:Button>Primary</twig:Button>
     <twig:Button variant="secondary">Secondary</twig:Button>
-    <twig:Button variant="outline">Outline</twig:Button>
     <twig:Button variant="ghost">Ghost</twig:Button>
-    <twig:Button variant="destructive">Destructive</twig:Button>
-    <twig:Button variant="link">Link</twig:Button>
+    <twig:Button variant="danger">Delete</twig:Button>
 </div>
 ```
 
@@ -20,24 +18,37 @@ Displays a button or a link that looks like a button.
 ## Usage
 
 ```twig
-<twig:Button variant="outline">Button</twig:Button>
+<twig:Button variant="secondary" size="sm">Button</twig:Button>
 ```
+
+## Loading
+
+`loading` shows a spinner and ignores presses. In a Live Component, toggle it during a request with `data-loading="addAttribute(aria-busy)"`.
 
 ## Examples
 
 ### Size
 
-Use the `size` prop to change the size of the button.
+Use the `size` prop to change the height of the button.
 
 ```twig {"preview":true}
-<div class="flex flex-wrap items-center gap-2">
-    <twig:Button size="xs" variant="outline">Extra small</twig:Button>
-    <twig:Button size="sm" variant="outline">Small</twig:Button>
-    <twig:Button variant="outline">Default</twig:Button>
-    <twig:Button size="lg" variant="outline">Large</twig:Button>
-    <twig:Button size="icon" variant="outline" aria-label="Send">
+<div class="flex flex-wrap items-center gap-3">
+    <twig:Button size="sm" variant="secondary">Small</twig:Button>
+    <twig:Button variant="secondary">Medium</twig:Button>
+    <twig:Button size="lg" variant="secondary">Large</twig:Button>
+    <twig:Button variant="secondary" class="w-11 px-0" aria-label="Send">
         <twig:ux:icon name="lucide:arrow-up" />
     </twig:Button>
+</div>
+```
+
+### Loading and disabled
+
+```twig {"preview":true}
+<div class="flex flex-wrap items-center gap-3">
+    <twig:Button loading>Saving</twig:Button>
+    <twig:Button variant="secondary" loading>Saving</twig:Button>
+    <twig:Button variant="secondary" disabled>Disabled</twig:Button>
 </div>
 ```
 

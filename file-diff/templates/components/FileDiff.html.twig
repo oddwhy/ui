@@ -50,8 +50,8 @@
             <span class="hidden items-center gap-1.5 text-xs text-muted-foreground group-data-[decision=rejected]/diff:flex"><twig:ux:icon name="lucide:x" class="size-3.5" /> Rejected</span>
             {% if reviewable and not decision %}
                 <span class="flex gap-1.5 group-data-[decision]/diff:hidden">
-                    <twig:Button variant="ghost" size="xs" type="{{ action ? 'submit' : 'button' }}" name="decision" value="rejected" data-action="file-diff#reject">Reject</twig:Button>
-                    <twig:Button size="xs" type="{{ action ? 'submit' : 'button' }}" name="decision" value="accepted" data-action="file-diff#accept">Accept</twig:Button>
+                    <twig:Button variant="ghost" size="sm" class="min-h-6 px-2 text-xs" type="{{ action ? 'submit' : 'button' }}" name="decision" value="rejected" data-action="file-diff#reject">Reject</twig:Button>
+                    <twig:Button size="sm" class="min-h-6 px-2 text-xs" type="{{ action ? 'submit' : 'button' }}" name="decision" value="accepted" data-action="file-diff#accept">Accept</twig:Button>
                 </span>
             {% endif %}
         </span>

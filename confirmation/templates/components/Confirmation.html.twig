@@ -51,7 +51,7 @@
         <div class="flex justify-end gap-2">
             <twig:Button variant="ghost" size="sm" type="{{ action ? 'submit' : 'button' }}" name="decision" value="denied" data-action="confirmation#deny">Deny</twig:Button>
             {% if high %}
-                <twig:HoldToConfirm class="h-7" duration="{{ 1000 }}" type="{{ action ? 'submit' : 'button' }}" name="decision" value="approved" data-action="hold-to-confirm:confirm->confirmation#approve">Hold to allow</twig:HoldToConfirm>
+                <twig:HoldToConfirm class="h-9 rounded-control" duration="{{ 1000 }}" type="{{ action ? 'submit' : 'button' }}" name="decision" value="approved" data-action="hold-to-confirm:confirm->confirmation#approve">Hold to allow</twig:HoldToConfirm>
             {% else %}
                 <twig:Button size="sm" type="{{ action ? 'submit' : 'button' }}" name="decision" value="approved" data-action="confirmation#approve">Allow</twig:Button>
             {% endif %}
