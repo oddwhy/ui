@@ -55,6 +55,21 @@ final class DocsTest extends WebTestCase
     }
 
     /**
+     * Run "node bin/screenshots.mjs" when this test fails.
+     */
+    #[DataProvider('provideRecipes')]
+    public function testRecipeHasThumbnail(string $name, RecipeType $type, int $previews): void
+    {
+        if (0 === $previews) {
+            $this->expectNotToPerformAssertions();
+
+            return;
+        }
+
+        self::assertFileExists(\sprintf('%s/assets/thumbnails/%s.webp', \dirname(__DIR__), $name));
+    }
+
+    /**
      * Renders the page of every recipe and every one of its live previews.
      */
     #[DataProvider('provideRecipes')]

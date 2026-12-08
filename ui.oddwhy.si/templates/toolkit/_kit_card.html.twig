@@ -1,9 +1,16 @@
-{# A card linking to a component or block, with a title and an optional description.
+{# A card linking to a component or block: its screenshot, its title and an optional description.
    Shared by the Components and Blocks index pages so both list items look the same. #}
 <a href="{{ href }}"
-   class="group rounded-xl border border-border bg-subtle p-4 transition-colors hover:border-body-text/25 hover:bg-surface">
-    <div class="font-semibold group-hover:underline underline-offset-4">{{ title }}</div>
-    {% if description %}
-        <p class="mt-1 text-sm text-body-text/70 line-clamp-2">{{ description }}</p>
+   class="group flex flex-col overflow-hidden rounded-xl border border-border bg-subtle transition-colors hover:border-body-text/25 hover:bg-surface">
+    {% if thumbnail %}
+        <div class="aspect-[8/5] border-b border-border">
+            <img src="{{ asset('thumbnails/' ~ thumbnail ~ '.webp') }}" alt="" width="640" height="400" loading="lazy" decoding="async" class="size-full">
+        </div>
     {% endif %}
+    <div class="p-4">
+        <div class="font-semibold group-hover:underline underline-offset-4">{{ title }}</div>
+        {% if description %}
+            <p class="mt-1 text-sm text-body-text/70 line-clamp-2">{{ description }}</p>
+        {% endif %}
+    </div>
 </a>

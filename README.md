@@ -68,6 +68,12 @@ php ui.oddwhy.si/vendor/bin/ux-toolkit-kit-lint /tmp/ui
 
 Create a directory with a `manifest.json` and a `README.md`. Examples flagged `{"preview":true}` in the README become live previews on the website. Start each Stimulus controller with `/* stimulusFetch: 'lazy' */`, so that a page downloads only the controllers it uses.
 
+Then give the recipe a category in `ui.oddwhy.si/config/categories.yaml`, and capture its screenshots while the website is running (it needs Node 22 or later, and Chrome or Edge):
+
+```shell
+node ui.oddwhy.si/bin/screenshots.mjs my-recipe
+```
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

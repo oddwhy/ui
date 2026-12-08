@@ -29,7 +29,7 @@ final class DocsController extends AbstractController
     #[Route('/components', name: 'app_components')]
     public function components(): Response
     {
-        return $this->renderKitPage('toolkit/components.html.twig');
+        return $this->renderKitPage('toolkit/components.html.twig', ['thumbnails' => $this->findThumbnails()]);
     }
 
     #[Route('/components/{componentName}.md', name: 'app_component_markdown', requirements: ['componentName' => Requirement::ASCII_SLUG], priority: 1)]
@@ -57,7 +57,7 @@ final class DocsController extends AbstractController
     #[Route('/blocks', name: 'app_blocks')]
     public function blocks(): Response
     {
-        return $this->renderKitPage('toolkit/blocks.html.twig');
+        return $this->renderKitPage('toolkit/blocks.html.twig', ['thumbnails' => $this->findThumbnails()]);
     }
 
     #[Route('/blocks/{blockName}', name: 'app_block', requirements: ['blockName' => Requirement::ASCII_SLUG])]
@@ -96,6 +96,14 @@ final class DocsController extends AbstractController
         $response->headers->set('X-Robots-Tag', 'noindex, indexifembedded');
 
         return $response;
+    }
+
+    /**
+     * @return list<string> the recipes that bin/screenshots.mjs has captured
+     */
+    private function findThumbnails(): array
+    {
+        return array_map(static fn (string $file): string => basename($file, '.webp'), glob($this->getParameter('kernel.project_dir').'/assets/thumbnails/*.webp') ?: []);
     }
 
     private function findRecipe(string $name, RecipeType $type): Recipe

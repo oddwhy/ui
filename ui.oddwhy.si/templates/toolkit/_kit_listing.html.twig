@@ -16,6 +16,7 @@
                     href: path(route, {(param): recipe.name}),
                     title: recipe.manifest.name,
                     description: recipe.description,
+                    thumbnail: recipe.name in thumbnails ? recipe.name : null,
                 }) }}
             {% endfor %}
         </div>
