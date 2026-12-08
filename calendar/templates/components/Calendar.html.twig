@@ -1,0 +1,27 @@
+{%- props
+    ## ?string The selected day, as `YYYY-MM-DD`.
+    value = null,
+    ## ?string The name sent with the form.
+    name = null,
+    ## ?string The first day that can be chosen, as `YYYY-MM-DD`.
+    min = null,
+    ## ?string The last day that can be chosen, as `YYYY-MM-DD`.
+    max = null,
+    ## string The locale of the month and day names.
+    locale = 'en-US',
+    ## boolean Whether a Today button is shown.
+    showToday = false
+-%}
+<div data-slot="calendar" data-calendar-value-value="{{ value }}" data-calendar-min-value="{{ min }}" data-calendar-max-value="{{ max }}" data-calendar-locale-value="{{ locale }}" {{ attributes.defaults({class: 'w-[min(100%,328px)] min-w-0'|tailwind_classes, 'data-controller': 'calendar'}) }}>
+    {% if name %}<input type="hidden" name="{{ name }}" value="{{ value }}" data-calendar-target="input">{% endif %}
+    <div class="mb-3.5 flex items-center justify-between gap-3">
+        <h3 class="m-0 text-base font-medium tabular-nums" aria-live="polite" data-calendar-target="title">{{ value ?: 'Calendar' }}</h3>
+        <span class="flex items-center gap-0.5">
+            {% if showToday %}<button type="button" class="rounded-full px-3 py-1 text-xs font-medium hover:bg-muted" data-action="calendar#today">Today</button>{% endif %}
+            <button type="button" aria-label="Previous month" class="grid size-8 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground" data-action="calendar#previous"><twig:ux:icon name="lucide:chevron-left" class="size-4" /></button>
+            <button type="button" aria-label="Next month" class="grid size-8 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground" data-action="calendar#next"><twig:ux:icon name="lucide:chevron-right" class="size-4" /></button>
+        </span>
+    </div>
+    <div class="grid grid-cols-7 text-center text-xs text-muted-foreground" aria-hidden="true" data-calendar-target="weekdays"></div>
+    <div role="grid" class="mt-1 grid grid-cols-7 gap-y-0.5" data-calendar-target="grid" data-action="keydown->calendar#keys"></div>
+</div>
