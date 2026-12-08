@@ -1,0 +1,21 @@
+{%- props
+    ## array The figures, as `{label: string, value: float, prefix?: string, suffix?: string, decimals?: int}`.
+    stats,
+    ## ?string A title above the figures.
+    title = null
+-%}
+<section data-slot="stats-band" {{ attributes.defaults({class: 'w-full px-5 py-14'|tailwind_classes}) }}>
+    <div class="mx-auto grid max-w-5xl gap-8">
+        {% if title %}<h2 class="m-0 text-center text-2xl font-medium tracking-tight">{{ title }}</h2>{% endif %}
+        <dl class="m-0 grid gap-px overflow-hidden rounded-panel border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+            {% for stat in stats %}
+                <div class="grid gap-1 bg-card p-6 text-center">
+                    <dd class="m-0 text-4xl font-semibold tracking-tight">
+                        <twig:AnimatedCounter value="{{ stat.value }}" prefix="{{ stat.prefix|default('') }}" suffix="{{ stat.suffix|default('') }}" decimals="{{ stat.decimals|default(0) }}" />
+                    </dd>
+                    <dt class="text-sm text-muted-foreground">{{ stat.label }}</dt>
+                </div>
+            {% endfor %}
+        </dl>
+    </div>
+</section>
