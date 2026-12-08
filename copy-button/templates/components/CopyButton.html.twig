@@ -1,0 +1,20 @@
+{%- props
+    ## string The text written to the clipboard.
+    value,
+    ## string The accessible name of the button.
+    label = 'Copy'
+-%}
+<button
+    type="button"
+    aria-label="{{ label }}"
+    data-slot="copy-button"
+    data-copy-button-value-value="{{ value }}"
+    {{ attributes.defaults({
+        class: 'group/copy grid size-7 shrink-0 place-items-center rounded-md text-muted-foreground outline-none transition-[background-color,color,scale] duration-150 hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-90'|tailwind_classes,
+        'data-controller': 'copy-button',
+        'data-action': 'copy-button#copy',
+    }) }}
+>
+    <twig:ux:icon name="lucide:copy" class="size-3.5 group-data-[copied]/copy:hidden" />
+    <twig:ux:icon name="lucide:check" class="hidden size-3.5 text-success group-data-[copied]/copy:block" />
+</button>
