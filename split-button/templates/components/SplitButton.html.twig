@@ -1,0 +1,23 @@
+{%- props
+    ## string The label of the main action.
+    label,
+    ## array The other actions, as `{label: string, value?: string, icon?: string, disabled?: boolean, destructive?: boolean}`.
+    actions,
+    ## 'primary'|'secondary' The look of the button.
+    variant = 'primary'
+-%}
+{%- set look = variant == 'primary' ? 'border-foreground bg-foreground text-background hover:opacity-90' : 'border-border bg-card hover:bg-muted' -%}
+<div data-slot="split-button" {{ attributes.defaults({class: 'inline-flex'|tailwind_classes, 'data-controller': 'split-button'}) }}>
+    <button type="button" class="min-h-11 rounded-s-control border border-e-0 px-5 text-sm font-medium active:opacity-85 {{ look }}" data-action="split-button#main">{{ label }}</button>
+    <button type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" class="grid min-h-11 w-11 place-items-center rounded-e-control border border-s-background/30 {{ look }}" data-split-button-target="trigger">
+        <twig:ux:icon name="lucide:chevron-down" class="size-4" />
+    </button>
+    <div popover="auto" role="menu" class="fixed inset-auto m-0 min-w-48 rounded-panel border border-border bg-popover p-1.5 text-sm text-popover-foreground shadow-overlay opacity-0 scale-[0.97] transition-[opacity,scale,overlay,display] transition-discrete duration-150 open:opacity-100 open:scale-100 starting:open:opacity-0" data-split-button-target="menu" data-action="toggle->split-button#toggled">
+        {% for action in actions %}
+            <button type="button" role="menuitem" class="flex w-full items-center gap-2.5 rounded-[14px] px-3 py-2 text-start hover:bg-muted focus:bg-muted disabled:opacity-45 {{ action.destructive|default(false) ? 'text-destructive' }}" data-action="split-button#select" data-split-button-value-param="{{ action.value|default(action.label) }}" {{ action.disabled|default(false) ? 'disabled' }}>
+                {% if action.icon|default %}<twig:ux:icon name="{{ action.icon }}" class="size-4" />{% endif %}
+                {{ action.label }}
+            </button>
+        {% endfor %}
+    </div>
+</div>
