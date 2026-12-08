@@ -24,5 +24,13 @@ services:
     App\:
         resource: '../src/'
 
+    # The PHP classes of the blocks, so that their previews run on this application
+    App\Agent\:
+        resource: '../../agent-chat/src/Agent/'
+    App\Form\:
+        resource: '../../agent-chat/src/Form/'
+    App\Twig\Components\:
+        resource: '../../agent-chat/src/Twig/Components/'
+
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
