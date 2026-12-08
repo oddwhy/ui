@@ -1,0 +1,35 @@
+{%- props
+    ## string The title.
+    title,
+    ## array The steps, as `{id: string, title: string, description?: string, actionLabel?: string, url?: string}`.
+    steps,
+    ## array The ids of the finished steps.
+    completed = [],
+    ## string The title once everything is done.
+    doneTitle = 'You’re all set'
+-%}
+{%- set done = steps|filter(s => s.id in completed)|length -%}
+<section data-slot="onboarding-checklist" data-onboarding-checklist-title-value="{{ title }}" data-onboarding-checklist-done-value="{{ doneTitle }}" {{ attributes.defaults({class: 'w-full rounded-panel border border-border bg-card p-5 text-sm'|tailwind_classes, 'data-controller': 'onboarding-checklist'}) }}>
+    <div class="flex items-center justify-between gap-3">
+        <h3 class="m-0 text-base font-medium" data-onboarding-checklist-target="title">{{ done == steps|length ? doneTitle : title }}</h3>
+        <span class="text-muted-foreground tabular-nums" data-onboarding-checklist-target="count">{{ done }}/{{ steps|length }}</span>
+    </div>
+    <span class="my-3 block h-1.5 overflow-hidden rounded-full bg-muted"><span class="block h-full rounded-full bg-success transition-[width] duration-500 ease-spring" style="width: {{ done / steps|length * 100 }}%" data-onboarding-checklist-target="bar"></span></span>
+    <ol class="m-0 grid list-none gap-1 p-0">
+        {% for step in steps %}
+            {% set checked = step.id in completed %}
+            <li class="group/step flex items-start gap-3 rounded-control p-2 hover:bg-muted/60" data-onboarding-checklist-target="step" data-id="{{ step.id }}" {% if checked %}data-done{% endif %}>
+                <button type="button" aria-label="Mark {{ step.title }} as done" aria-pressed="{{ checked ? 'true' : 'false' }}" class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-input aria-pressed:border-success aria-pressed:bg-success" data-action="onboarding-checklist#toggle">
+                    <twig:ux:icon name="lucide:check" class="size-3 text-white opacity-0 group-data-[done]/step:opacity-100" />
+                </button>
+                <span class="grid min-w-0 flex-1 gap-0.5">
+                    <span class="font-medium group-data-[done]/step:text-muted-foreground group-data-[done]/step:line-through">{{ step.title }}</span>
+                    {% if step.description|default %}<span class="text-xs text-muted-foreground group-data-[done]/step:hidden">{{ step.description }}</span>{% endif %}
+                </span>
+                {% if step.actionLabel|default %}
+                    <a href="{{ step.url|default('#') matches '~^(https?://|/|[#])~i' ? step.url|default('#') : '#' }}" class="shrink-0 rounded-full border border-border px-3 py-1 text-xs font-medium hover:bg-card group-data-[done]/step:hidden">{{ step.actionLabel }}</a>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ol>
+</section>
