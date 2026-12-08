@@ -1,14 +1,24 @@
 {%- props
     ## string The text of the tooltip.
     content,
-    ## 'top'|'bottom' The side where the tooltip appears.
-    side = 'top'
+    ## 'top'|'bottom'|'left'|'right' The preferred side. The tooltip flips when there is no room.
+    side = 'top',
+    ## int Milliseconds of hover before the tooltip opens. The next tooltips open at once.
+    delay = 250
 -%}
-<span data-slot="tooltip" {{ attributes.defaults({class: 'group/tooltip relative inline-flex'|tailwind_classes}) }}>
-    {##- The element that shows the tooltip on hover and on focus. -#}
+<span
+    data-slot="tooltip"
+    data-tooltip-side-value="{{ side }}"
+    data-tooltip-delay-value="{{ delay }}"
+    {{ attributes.defaults({
+        class: 'inline-flex'|tailwind_classes,
+        'data-controller': 'tooltip',
+        'data-action': 'pointerenter->tooltip#enter pointerleave->tooltip#close focusin->tooltip#focus focusout->tooltip#close pointerdown->tooltip#close keydown.esc->tooltip#close',
+    }) }}
+>
+    {##- The element that shows the tooltip on hover and on keyboard focus. -#}
     {%- block content %}{% endblock -%}
-    <span
-        role="tooltip"
-        class="pointer-events-none invisible absolute left-1/2 z-50 -translate-x-1/2 rounded-md bg-foreground px-2 py-1 text-xs whitespace-nowrap text-background opacity-0 shadow-overlay transition-[opacity,visibility,scale] duration-150 ease-cue scale-95 group-hover/tooltip:visible group-hover/tooltip:scale-100 group-hover/tooltip:opacity-100 group-hover/tooltip:delay-300 group-focus-within/tooltip:visible group-focus-within/tooltip:scale-100 group-focus-within/tooltip:opacity-100 {{ side == 'bottom' ? 'top-full mt-1.5' : 'bottom-full mb-1.5' }}"
-    >{{ content }}</span>
+    <span popover="manual" role="tooltip" data-tooltip-target="bubble" class="pointer-events-none fixed inset-auto m-0 overflow-visible border-0 bg-transparent p-0 opacity-0 scale-[0.98] transition-[opacity,scale,overlay,display] transition-discrete duration-150 ease-enter open:opacity-100 open:scale-100 starting:open:opacity-0 starting:open:scale-[0.97]">
+        <span class="block w-max max-w-60 rounded-control border border-foreground/10 bg-foreground px-4 py-3 text-sm leading-[1.4] font-normal text-background shadow-raised">{{ content }}</span>
+    </span>
 </span>
