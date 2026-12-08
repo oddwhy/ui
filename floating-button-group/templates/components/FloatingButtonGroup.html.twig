@@ -1,0 +1,20 @@
+{%- props
+    ## array The entries, as `{id, label, icon?, pressed?, disabled?, shortcut?}` or `{type: 'separator'}`.
+    items,
+    ## string The accessible name of the toolbar.
+    label,
+    ## 'horizontal'|'vertical' The direction of the toolbar.
+    orientation = 'horizontal'
+-%}
+{%- set vertical = orientation == 'vertical' -%}
+<div role="toolbar" aria-label="{{ label }}" aria-orientation="{{ orientation }}" data-slot="floating-button-group" {{ attributes.defaults({class: ('inline-flex max-w-full gap-0.5 rounded-full border border-border bg-popover p-1 shadow-overlay ' ~ (vertical ? 'flex-col' : 'items-center'))|tailwind_classes, 'data-controller': 'floating-button-group', 'data-action': 'keydown->floating-button-group#move'}) }}>
+    {% for item in items %}
+        {% if item.type|default('action') == 'separator' %}
+            <span role="separator" class="{{ vertical ? 'mx-2 my-1 h-px' : 'mx-1 my-1.5 w-px self-stretch' }} bg-border"></span>
+        {% else %}
+            <button type="button" aria-label="{{ item.label }}" title="{{ item.label }}{{ item.shortcut|default ? ' (' ~ item.shortcut ~ ')' }}" {% if item.pressed is defined %}aria-pressed="{{ item.pressed ? 'true' : 'false' }}"{% endif %} class="grid size-10 place-items-center rounded-full text-muted-foreground transition-[background-color,color,scale] hover:bg-muted hover:text-foreground active:scale-90 aria-pressed:bg-foreground aria-pressed:text-background disabled:opacity-40" data-floating-button-group-target="button" data-action="floating-button-group#select" data-floating-button-group-id-param="{{ item.id }}" tabindex="{{ loop.first ? 0 : -1 }}" {{ item.disabled|default(false) ? 'disabled' }}>
+                <twig:ux:icon name="{{ item.icon }}" class="size-[18px]" />
+            </button>
+        {% endif %}
+    {% endfor %}
+</div>
