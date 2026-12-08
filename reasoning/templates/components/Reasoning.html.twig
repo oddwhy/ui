@@ -1,0 +1,37 @@
+{%- props
+    ## boolean True while the model is still thinking.
+    streaming = false,
+    ## ?int Seconds spent thinking. Measured in the browser when omitted.
+    duration = null,
+    ## string The status line shown while streaming.
+    label = 'Thinking…',
+    ## ?boolean Whether the trace is open. Follows `streaming` when omitted.
+    open = null
+-%}
+{%- set isOpen = open is null ? streaming : open -%}
+{%- do provide('collapsible.open', isOpen) -%}
+<div
+    data-slot="reasoning"
+    data-streaming="{{ streaming ? 'true' : 'false' }}"
+    data-collapsible-open-value="{{ isOpen ? 'true' : 'false' }}"
+    data-reasoning-streaming-value="{{ streaming ? 'true' : 'false' }}"
+    {{ attributes.defaults({class: 'group/reasoning grid'|tailwind_classes, 'data-controller': 'collapsible reasoning'}) }}
+>
+    <twig:Collapsible:Trigger class="group/trigger flex w-fit items-center gap-2 rounded-md text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+        <span class="hidden items-center gap-2 group-data-[streaming=true]/reasoning:flex">
+            <twig:Spinner size="sm" label="Thinking" />
+            <twig:TextShimmer class="font-medium">{{ label }}</twig:TextShimmer>
+        </span>
+        <span class="flex items-center gap-1.5 group-data-[streaming=true]/reasoning:hidden">
+            <span class="font-medium">Thought</span>
+            <span class="text-muted-foreground">for <span data-reasoning-target="duration">{{ duration ?? 1 }}</span>s</span>
+        </span>
+        <twig:ux:icon name="lucide:chevron-down" class="size-4 text-muted-foreground transition-transform duration-200 ease-cue group-data-[state=open]/trigger:rotate-180" />
+    </twig:Collapsible:Trigger>
+    <twig:Collapsible:Content class="pt-2">
+        <div data-reasoning-target="trace" class="max-h-48 overflow-y-auto border-s-2 border-dashed border-border py-1 ps-4 text-sm leading-relaxed text-muted-foreground [&>*+*]:mt-2">
+            {##- The thinking trace, for example a list of paragraphs. -#}
+            {%- block content %}{% endblock -%}
+        </div>
+    </twig:Collapsible:Content>
+</div>
