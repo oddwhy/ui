@@ -1,0 +1,21 @@
+{%- props
+    ## string The title.
+    title,
+    ## ?string The summary under the title.
+    description = null,
+    ## boolean Whether the details are shown at first.
+    expanded = false
+-%}
+<details data-slot="expandable-card" {{ attributes.defaults({class: 'group/card w-full rounded-panel border border-border bg-card transition-shadow open:shadow-raised [interpolate-size:allow-keywords] [&::details-content]:block-size-0 [&::details-content]:overflow-clip [&::details-content]:transition-[block-size,content-visibility] [&::details-content]:transition-discrete [&::details-content]:duration-300 [&[open]::details-content]:[block-size:auto]'|tailwind_classes}) }} {{ expanded ? 'open' }}>
+    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
+        <span class="grid gap-1">
+            <span class="font-medium">{{ title }}</span>
+            {% if description %}<span class="text-sm text-muted-foreground">{{ description }}</span>{% endif %}
+        </span>
+        <twig:ux:icon name="lucide:chevron-down" class="size-4 shrink-0 text-muted-foreground transition-transform duration-300 ease-spring group-open/card:rotate-180" />
+    </summary>
+    <div class="px-5 pb-5 text-sm">
+        {##- The details of the card. -#}
+        {%- block content %}{% endblock -%}
+    </div>
+</details>
