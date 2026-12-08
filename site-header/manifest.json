@@ -1,0 +1,22 @@
+{
+    "$schema": "../ui.oddwhy.si/vendor/symfony/ux-toolkit/schema-kit-recipe-v1.json",
+    "type": "block",
+    "name": "Site Header",
+    "copy-files": {
+        "templates/components/": "%COMPONENTS_DIR%/"
+    },
+    "dependencies": {
+        "recipe": [
+            "button",
+            "drawer",
+            "theme",
+            "theme-switch"
+        ],
+        "composer": [
+            "twig/html-extra:^3.24.0",
+            "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
+            "symfony/ux-twig-component:^3.5",
+            "symfony/ux-icons"
+        ]
+    }
+}
