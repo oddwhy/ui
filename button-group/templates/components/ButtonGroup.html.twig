@@ -1,0 +1,24 @@
+{%- props
+    ## array The buttons, as `{id: string, label: string, icon?: string, iconOnly?: boolean, href?: string, disabled?: boolean}`.
+    items,
+    ## string The accessible name of the group.
+    label,
+    ## 'outline'|'solid' The look of the group.
+    variant = 'outline',
+    ## 'sm'|'md' The height of the buttons.
+    size = 'md',
+    ## 'horizontal'|'vertical' The direction of the group.
+    orientation = 'horizontal'
+-%}
+{%- set vertical = orientation == 'vertical' -%}
+{%- set look = variant == 'solid' ? 'bg-foreground text-background divide-background/20 border-foreground' : 'bg-card divide-border border-border' -%}
+<div role="group" aria-label="{{ label }}" data-slot="button-group" {{ attributes.defaults({class: ('inline-flex max-w-full overflow-hidden rounded-control border ' ~ (vertical ? 'flex-col divide-y ' : 'divide-x ') ~ look)|tailwind_classes, 'data-controller': 'button-group'}) }}>
+    {% for item in items %}
+        {% set href = item.href|default(null) %}
+        {% set tag = href and href matches '~^(https?://|/|[#])~i' ? 'a' : 'button' %}
+        <{{ tag }} {% if tag == 'a' %}href="{{ href }}"{% else %}type="button" {{ item.disabled|default(false) ? 'disabled' }}{% endif %} class="flex items-center justify-center gap-2 text-sm font-medium whitespace-nowrap transition-colors hover:bg-foreground/5 disabled:opacity-45 {{ size == 'sm' ? 'min-h-9 min-w-9 px-3' : 'min-h-11 min-w-11 px-4' }}" data-action="button-group#select" data-button-group-id-param="{{ item.id }}" {% if item.iconOnly|default(false) %}aria-label="{{ item.label }}" title="{{ item.label }}"{% endif %}>
+            {% if item.icon|default %}<twig:ux:icon name="{{ item.icon }}" class="size-4" />{% endif %}
+            {% if not item.iconOnly|default(false) %}{{ item.label }}{% endif %}
+        </{{ tag }}>
+    {% endfor %}
+</div>
