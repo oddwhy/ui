@@ -1,0 +1,35 @@
+{%- props
+    ## string The title of the page.
+    title,
+    ## ?string A line under the title.
+    description = null,
+    ## array The breadcrumb, as `{label: string, href?: string}`.
+    breadcrumb = [],
+    ## ?string A status shown beside the title.
+    status = null,
+    ## array Page tabs, as `{label: string, url: string, current?: boolean}`.
+    tabs = []
+-%}
+<header data-slot="page-header" {{ attributes.defaults({class: 'grid w-full gap-4 border-b border-border'|tailwind_classes}) }}>
+    {% if breadcrumb %}<twig:Breadcrumb items="{{ breadcrumb }}" />{% endif %}
+    <div class="flex flex-wrap items-end justify-between gap-4 {{ tabs ? '' : 'pb-5' }}">
+        <div class="grid gap-1">
+            <div class="flex flex-wrap items-center gap-3">
+                <h1 class="m-0 text-2xl font-medium tracking-tight">{{ title }}</h1>
+                {% if status %}<twig:Badge tone="success" dot pill>{{ status }}</twig:Badge>{% endif %}
+            </div>
+            {% if description %}<p class="m-0 text-sm text-muted-foreground">{{ description }}</p>{% endif %}
+        </div>
+        <div class="flex flex-wrap gap-2 empty:hidden">
+            {##- The actions of the page. -#}
+            {%- block content %}{% endblock -%}
+        </div>
+    </div>
+    {% if tabs %}
+        <nav aria-label="Sections" class="flex gap-5 overflow-x-auto text-sm">
+            {% for tab in tabs %}
+                <a href="{{ tab.url }}" {% if tab.current|default(false) %}aria-current="page"{% endif %} class="border-b-2 border-transparent pb-2.5 whitespace-nowrap text-muted-foreground hover:text-foreground aria-[current=page]:border-foreground aria-[current=page]:text-foreground">{{ tab.label }}</a>
+            {% endfor %}
+        </nav>
+    {% endif %}
+</header>
