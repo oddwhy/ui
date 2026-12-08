@@ -1,3 +1,4 @@
+/* stimulusFetch: 'lazy' */
 import { Controller } from '@hotwired/stimulus';
 
 // One card is open at a time. While one is open, or just after it closes, the next one opens almost at once.

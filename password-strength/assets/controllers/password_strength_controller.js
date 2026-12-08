@@ -1,3 +1,4 @@
+/* stimulusFetch: 'lazy' */
 import { Controller } from '@hotwired/stimulus';
 
 const LEVELS = ['No password', 'Weak', 'Fair', 'Good', 'Strong'];

@@ -26,6 +26,19 @@ final class DocsTest extends WebTestCase
     }
 
     /**
+     * An eager controller is downloaded by every page, even by a page that does not use the controller.
+     */
+    public function testKitControllersAreLazy(): void
+    {
+        $files = glob(\dirname(__DIR__, 2).'/*/assets/controllers/*.js');
+        $site = basename(\dirname(__DIR__));
+        $eager = array_filter($files, static fn (string $file) => !str_contains($file, $site) && !str_contains((string) file_get_contents($file), "/* stimulusFetch: 'lazy' */"));
+
+        self::assertNotEmpty($files);
+        self::assertSame([], array_map(basename(...), array_values($eager)));
+    }
+
+    /**
      * Renders the page of every recipe and every one of its live previews.
      */
     #[DataProvider('provideRecipes')]

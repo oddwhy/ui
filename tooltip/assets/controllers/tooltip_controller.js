@@ -1,3 +1,4 @@
+/* stimulusFetch: 'lazy' */
 import { Controller } from '@hotwired/stimulus';
 
 // Shared by every tooltip: just after one closes, the next one opens without waiting.

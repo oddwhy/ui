@@ -66,7 +66,7 @@ php ui.oddwhy.si/vendor/bin/ux-toolkit-kit-lint /tmp/ui
 
 ## Add a recipe
 
-Create a directory with a `manifest.json` and a `README.md`. Examples flagged `{"preview":true}` in the README become live previews on the website.
+Create a directory with a `manifest.json` and a `README.md`. Examples flagged `{"preview":true}` in the README become live previews on the website. Start each Stimulus controller with `/* stimulusFetch: 'lazy' */`, so that a page downloads only the controllers it uses.
 
 ## License
 

@@ -1,3 +1,4 @@
+/* stimulusFetch: 'lazy' */
 import { Controller } from '@hotwired/stimulus';
 
 // "indeterminate" only exists as a property, so it cannot be written in the HTML.
