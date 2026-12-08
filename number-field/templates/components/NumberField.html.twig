@@ -1,0 +1,45 @@
+{%- props
+    ## string The label of the field.
+    label,
+    ## float The current value.
+    value = 0,
+    ## float The lowest value.
+    min = 0,
+    ## ?float The highest value.
+    max = null,
+    ## float The step of the buttons and arrow keys.
+    step = 1,
+    ## ?string The name sent with the form.
+    name = null,
+    ## string Text before the number.
+    prefix = '',
+    ## string Text after the number.
+    suffix = '',
+    ## 'sm'|'md'|'lg' The size of the field.
+    size = 'md',
+    ## ?string A hint shown under the field.
+    description = null
+-%}
+{%- set sizes = {sm: ['min-h-9 w-40 text-sm', 'size-7'], md: ['min-h-11 w-48 text-base', 'size-[34px]'], lg: ['min-h-[3.125rem] w-56 text-lg', 'size-10']} -%}
+{%- set low = min -%}
+{%- set high = max -%}
+<div data-slot="number-field" data-number-field-min-value="{{ low }}" {% if high is not null %}data-number-field-max-value="{{ high }}"{% endif %} data-number-field-step-value="{{ step }}" {{ attributes.defaults({class: 'grid min-w-0 justify-items-start'|tailwind_classes, 'data-controller': 'number-field'}) }}>
+    <div class="mb-2 flex w-full items-baseline justify-between gap-3">
+        <span class="text-sm font-medium">{{ label }}</span>
+        <span class="text-xs font-medium text-warning" aria-live="polite" data-number-field-target="limit"></span>
+    </div>
+    <div class="flex max-w-full items-center gap-0.5 rounded-control border border-border bg-card p-[3px] transition-colors hover:border-input focus-within:border-foreground {{ sizes[size][0] }}">
+        <button type="button" aria-label="Decrease {{ label }}" class="grid shrink-0 place-items-center rounded-[15px] text-muted-foreground transition-[background-color,scale] select-none hover:bg-muted hover:text-foreground active:scale-90 disabled:opacity-35 {{ sizes[size][1] }}" data-number-field-target="down" data-action="pointerdown->number-field#hold pointerup->number-field#release pointerleave->number-field#release keydown.enter->number-field#nudge keydown.space->number-field#nudge" data-number-field-direction-param="-1">
+            <twig:ux:icon name="lucide:minus" class="size-4" />
+        </button>
+        <span class="flex min-w-0 flex-1 items-center justify-center">
+            {% if prefix %}<span class="text-muted-foreground">{{ prefix }}</span>{% endif %}
+            <input type="text" inputmode="decimal" role="spinbutton" aria-label="{{ label }}" value="{{ value }}" size="{{ max(1, (value ~ '')|length) }}" {% if name %}name="{{ name }}"{% endif %} class="min-w-0 max-w-full border-0 bg-transparent text-center font-medium tabular-nums outline-none" data-number-field-target="input" data-action="change->number-field#commit keydown->number-field#keys">
+            {% if suffix %}<span class="whitespace-pre text-muted-foreground">{{ suffix }}</span>{% endif %}
+        </span>
+        <button type="button" aria-label="Increase {{ label }}" class="grid shrink-0 place-items-center rounded-[15px] text-muted-foreground transition-[background-color,scale] select-none hover:bg-muted hover:text-foreground active:scale-90 disabled:opacity-35 {{ sizes[size][1] }}" data-number-field-target="up" data-action="pointerdown->number-field#hold pointerup->number-field#release pointerleave->number-field#release keydown.enter->number-field#nudge keydown.space->number-field#nudge" data-number-field-direction-param="1">
+            <twig:ux:icon name="lucide:plus" class="size-4" />
+        </button>
+    </div>
+    {% if description %}<span class="pt-2 text-xs text-muted-foreground">{{ description }}</span>{% endif %}
+</div>
