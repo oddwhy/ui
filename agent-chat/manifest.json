@@ -18,7 +18,6 @@
             "tool"
         ],
         "composer": [
-            "symfony/ux-twig-component:^3.5",
             "symfony/ux-live-component",
             "symfony/form",
             "symfony/validator"
