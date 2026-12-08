@@ -1,0 +1,35 @@
+{%- props
+    ## 'marks'|'ring'|'dots' The animation. `marks` shows four crop marks that close in and turn.
+    variant = 'marks',
+    ## 'sm'|'md'|'lg' The spinner size.
+    size = 'md',
+    ## string The status text read by screen readers.
+    label = 'Loading'
+-%}
+{%- set sizes = {sm: 'size-4', md: 'size-6', lg: 'size-10'} -%}
+<span
+    role="status"
+    aria-label="{{ label }}"
+    data-slot="spinner"
+    {{ attributes.defaults({class: ('inline-block shrink-0 ' ~ sizes[size])|tailwind_classes}) }}
+>
+    {%- if variant == 'ring' -%}
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="size-full animate-spin motion-reduce:[animation-duration:1.6s]">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.2" stroke-width="2.5"/>
+            <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+    {%- elseif variant == 'dots' -%}
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-full">
+            {%- for x in [5, 12, 19] -%}
+                <circle cx="{{ x }}" cy="12" r="2.2" class="motion-safe:animate-bounce" style="animation-delay: {{ loop.index0 * 120 }}ms"/>
+            {%- endfor -%}
+        </svg>
+    {%- else -%}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-full motion-safe:animate-[ou-turn_1.4s_var(--ease-cue)_infinite]">
+            <path d="M3 8V3h5" class="motion-safe:animate-[ou-mark_1.4s_var(--ease-cue)_infinite]" style="--mark-x: 2px; --mark-y: 2px"/>
+            <path d="M16 3h5v5" class="motion-safe:animate-[ou-mark_1.4s_var(--ease-cue)_infinite]" style="--mark-x: -2px; --mark-y: 2px"/>
+            <path d="M21 16v5h-5" class="motion-safe:animate-[ou-mark_1.4s_var(--ease-cue)_infinite]" style="--mark-x: -2px; --mark-y: -2px"/>
+            <path d="M8 21H3v-5" class="motion-safe:animate-[ou-mark_1.4s_var(--ease-cue)_infinite]" style="--mark-x: 2px; --mark-y: -2px"/>
+        </svg>
+    {%- endif -%}
+</span>
