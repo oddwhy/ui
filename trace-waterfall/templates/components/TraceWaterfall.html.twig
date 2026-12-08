@@ -1,0 +1,77 @@
+{%- props
+    ## array The spans, as `{id, name, kind: 'agent'|'llm'|'tool', start, end?, tokens?, cost?, error?, children?}`. Times are in seconds.
+    spans,
+    ## ?float The current time, used as the end of the spans that still run.
+    now = null
+-%}
+{#- Flatten the tree, keeping the depth and the ancestors of each span. -#}
+{%- set pending = [] -%}
+{%- for span in spans -%}
+    {%- set pending = pending|merge([{span: span, ancestors: []}]) -%}
+{%- endfor -%}
+{%- set rows = [] -%}
+{%- for step in 1..500 -%}
+    {%- if pending is not empty -%}
+        {%- set row = pending|first -%}
+        {%- set children = [] -%}
+        {%- for child in row.span.children|default([]) -%}
+            {%- set children = children|merge([{span: child, ancestors: row.ancestors|merge([row.span.id])}]) -%}
+        {%- endfor -%}
+        {%- set pending = children|merge(pending|slice(1)) -%}
+        {%- set rows = rows|merge([row]) -%}
+    {%- endif -%}
+{%- endfor -%}
+{%- set latest = now ?? 0 -%}
+{%- for row in rows -%}
+    {%- set latest = max(latest, row.span.end|default(row.span.start)) -%}
+{%- endfor -%}
+{%- set domain = max(1, latest) * 1.08 -%}
+{%- set step = [0.5, 1, 2, 5, 10, 15, 30, 60]|find(s => domain / s <= 6) ?: 60 -%}
+{%- set icons = {agent: 'lucide:bot', llm: 'lucide:sparkles', tool: 'lucide:wrench'} -%}
+{%- set bars = {agent: 'bg-foreground/15 ring-1 ring-foreground/25 ring-inset', llm: 'bg-signal', tool: 'bg-foreground/70'} -%}
+<div data-slot="trace-waterfall" {{ attributes.defaults({class: 'overflow-hidden rounded-xl border border-border bg-card text-sm'|tailwind_classes, 'data-controller': 'trace-waterfall'}) }}>
+    <div class="grid grid-cols-[minmax(9rem,14rem)_1fr] border-b border-border bg-muted/40 text-[0.6875rem] text-muted-foreground">
+        <div class="ou-label px-3 py-2">Span</div>
+        <div class="relative me-10">
+            {% for i in 0..(domain // step) %}
+                <span class="absolute top-2 font-mono" style="left: calc({{ i * step / domain * 100 }}% + 4px)">{{ i * step }}s</span>
+            {% endfor %}
+        </div>
+    </div>
+    <div role="tree" aria-label="Trace">
+        {% for row in rows %}
+            {% set span = row.span %}
+            {% set end = span.end|default(latest) %}
+            {% set live = span.end is not defined %}
+            {% set error = span.error|default(false) %}
+            <div role="treeitem" class="grid grid-cols-[minmax(9rem,14rem)_1fr] items-center border-b border-border/60 last:border-b-0 hover:bg-muted/40" data-trace-waterfall-target="row" data-id="{{ span.id }}" data-ancestors="{{ row.ancestors|join(' ') }}" {% if span.children|default %}aria-expanded="true"{% endif %}>
+                <div class="flex min-w-0 items-center gap-1.5 py-1.5 pe-2" style="padding-inline-start: {{ 8 + row.ancestors|length * 16 }}px">
+                    {% if span.children|default %}
+                        <button type="button" aria-label="Toggle {{ span.name }}" class="grid size-4 place-items-center rounded text-muted-foreground hover:text-foreground [[aria-expanded=false]_&]:-rotate-90" data-action="trace-waterfall#toggle">
+                            <twig:ux:icon name="lucide:chevron-down" class="size-3.5" />
+                        </button>
+                    {% else %}
+                        <span class="size-4"></span>
+                    {% endif %}
+                    <twig:ux:icon name="{{ icons[span.kind] }}" class="size-3.5 shrink-0 {{ error ? 'text-destructive' : 'text-muted-foreground' }}" />
+                    <span class="truncate font-mono text-xs {{ error ? 'text-destructive' }}">{{ span.name }}</span>
+                </div>
+                <div class="relative me-10 h-7">
+                    <span
+                        tabindex="0"
+                        class="absolute top-1.5 h-4 min-w-1 rounded-[4px] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 {{ error ? 'bg-destructive' : bars[span.kind] }} {{ live ? 'animate-pulse' }}"
+                        style="left: {{ span.start / domain * 100 }}%; width: {{ (end - span.start) / domain * 100 }}%"
+                        title="{{ span.name }} · {{ (end - span.start)|number_format(2) }}s{{ span.tokens|default ? ' · ' ~ span.tokens|number_format ~ ' tok' }}{{ span.cost|default ? ' · $' ~ span.cost|number_format(3) }}{{ live ? ' · running' }}"
+                    ></span>
+                    <span class="pointer-events-none absolute top-1.5 font-mono text-[0.625rem] leading-4 text-muted-foreground" style="left: calc({{ end / domain * 100 }}% + 6px)">{{ (end - span.start)|number_format(1) }}s</span>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    <div class="flex flex-wrap items-center gap-4 border-t border-border bg-muted/30 px-3 py-2 text-[0.6875rem] text-muted-foreground">
+        {% for kind, bar in bars %}
+            <span class="flex items-center gap-1.5"><span class="h-2 w-3 rounded-[2px] {{ bar }}"></span>{{ kind == 'llm' ? 'model' : kind }}</span>
+        {% endfor %}
+        <span class="ms-auto font-mono">{{ rows|reduce((sum, r) => sum + r.span.tokens|default(0), 0)|number_format }} tok · ${{ rows|reduce((sum, r) => sum + r.span.cost|default(0), 0)|number_format(3) }}</span>
+    </div>
+</div>
