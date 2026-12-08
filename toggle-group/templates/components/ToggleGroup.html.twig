@@ -1,0 +1,28 @@
+{%- props
+    ## array The buttons, as `{value, label, icon?, iconOnly?, disabled?}`.
+    options,
+    ## 'single'|'multiple' Whether one or several buttons can be pressed.
+    type = 'single',
+    ## string|array|null The pressed value, or values.
+    value = null,
+    ## string The accessible name of the group.
+    label = 'Options',
+    ## ?string The name of the inputs. Built from the label when omitted.
+    name = null,
+    ## 'sm'|'md' The height of the buttons.
+    size = 'md'
+-%}
+{%- set group = name ?: label|lower|replace({' ': '-'}) -%}
+{%- set multiple = type == 'multiple' -%}
+{%- set pressed = value is iterable ? value : [value] -%}
+<div role="group" aria-label="{{ label }}" data-slot="toggle-group" {{ attributes.defaults({class: 'inline-flex max-w-full items-center gap-0.5 rounded-control border border-border bg-card p-[3px]'|tailwind_classes}) }}>
+    {% for option in options %}
+        <label class="has-disabled:cursor-not-allowed has-disabled:opacity-45">
+            <input type="{{ multiple ? 'checkbox' : 'radio' }}" name="{{ group }}{{ multiple ? '[]' }}" value="{{ option.value }}" class="peer sr-only" {{ option.value in pressed ? 'checked' }} {{ option.disabled|default(false) ? 'disabled' }}>
+            <span class="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[15px] font-medium whitespace-nowrap text-muted-foreground transition-[background-color,color,scale] duration-200 hover:bg-muted hover:text-foreground active:scale-95 peer-checked:bg-foreground/10 peer-checked:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring {{ size == 'sm' ? 'h-7 min-w-7 px-2 text-xs' : 'h-9 min-w-9 px-2.5 text-sm' }}">
+                {% if option.icon|default %}<twig:ux:icon name="{{ option.icon }}" class="{{ size == 'sm' ? 'size-3.5' : 'size-4' }}" />{% endif %}
+                <span class="{{ option.iconOnly|default(false) ? 'sr-only' }}">{{ option.label }}</span>
+            </span>
+        </label>
+    {% endfor %}
+</div>
