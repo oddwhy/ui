@@ -1,0 +1,84 @@
+{%- props
+    ## string The path of the changed file.
+    filename,
+    ## array The lines, as `{type: 'add'|'remove'|'context', content: string}`.
+    lines,
+    ## int Unchanged runs longer than this are folded. Use at least 4.
+    foldAfter = 6,
+    ## boolean Whether "Accept" and "Reject" are shown.
+    reviewable = true,
+    ## ?string A URL that receives the decision with a POST, in the `decision` field.
+    action = null,
+    ## ?string The CSRF token sent with that POST, in the `_token` field.
+    csrfToken = null,
+    ## ?string `accepted` or `rejected` to render a past decision.
+    decision = null
+-%}
+{%- set old = 1 -%}
+{%- set new = 1 -%}
+{%- set added = 0 -%}
+{%- set removed = 0 -%}
+{#- Group the lines in runs of changed and unchanged lines, with the numbers of both sides. -#}
+{%- set runs = [] -%}
+{%- for line in lines -%}
+    {%- set type = line.type|default('context') -%}
+    {%- set row = {type: type, content: line.content, old: type == 'add' ? null : old, new: type == 'remove' ? null : new} -%}
+    {%- if runs is empty or (runs|last).context != (type == 'context') -%}
+        {%- set runs = runs|merge([{context: type == 'context', rows: [row]}]) -%}
+    {%- else -%}
+        {%- set runs = runs|slice(0, -1)|merge([{context: (runs|last).context, rows: (runs|last).rows|merge([row])}]) -%}
+    {%- endif -%}
+    {%- set old = type == 'add' ? old : old + 1 -%}
+    {%- set new = type == 'remove' ? new : new + 1 -%}
+    {%- set added = type == 'add' ? added + 1 : added -%}
+    {%- set removed = type == 'remove' ? removed + 1 : removed -%}
+{%- endfor -%}
+{%- set tag = action ? 'form' : 'div' -%}
+<{{ tag }}
+    {% if action %}method="post" action="{{ action }}"{% endif %}
+    data-slot="file-diff"
+    {% if decision %}data-decision="{{ decision }}"{% endif %}
+    {{ attributes.defaults({class: 'group/diff block overflow-hidden rounded-xl border border-border bg-card text-sm'|tailwind_classes, 'data-controller': 'file-diff'}) }}
+>
+    {% if csrfToken %}<input type="hidden" name="_token" value="{{ csrfToken }}">{% endif %}
+    <div class="flex items-center gap-2.5 border-b border-border px-3 py-2">
+        <twig:ux:icon name="lucide:file-code" class="size-4 shrink-0 text-muted-foreground" />
+        <span class="truncate font-mono text-[0.8125rem]">{{ filename }}</span>
+        <span class="shrink-0 font-mono text-xs"><span class="text-success">+{{ added }}</span> <span class="text-destructive">−{{ removed }}</span></span>
+        <span class="ms-auto flex shrink-0 items-center gap-1.5">
+            <span class="hidden items-center gap-1.5 text-xs text-muted-foreground group-data-[decision=accepted]/diff:flex"><twig:ux:icon name="lucide:check" class="size-3.5 text-success" /> Accepted</span>
+            <span class="hidden items-center gap-1.5 text-xs text-muted-foreground group-data-[decision=rejected]/diff:flex"><twig:ux:icon name="lucide:x" class="size-3.5" /> Rejected</span>
+            {% if reviewable and not decision %}
+                <span class="flex gap-1.5 group-data-[decision]/diff:hidden">
+                    <twig:Button variant="ghost" size="xs" type="{{ action ? 'submit' : 'button' }}" name="decision" value="rejected" data-action="file-diff#reject">Reject</twig:Button>
+                    <twig:Button size="xs" type="{{ action ? 'submit' : 'button' }}" name="decision" value="accepted" data-action="file-diff#accept">Accept</twig:Button>
+                </span>
+            {% endif %}
+        </span>
+    </div>
+    <div class="overflow-x-auto font-mono text-xs leading-6 transition-opacity group-data-[decision=rejected]/diff:opacity-50">
+        <table class="w-full border-collapse">
+            <tbody>
+                {% for run in runs %}
+                    {% set group = loop.index %}
+                    {% set folded = run.context and run.rows|length > max(4, foldAfter) %}
+                    {% for row in run.rows %}
+                        {% set hidden = folded and loop.index0 >= 2 and loop.revindex0 >= 2 %}
+                        {% if folded and loop.index0 == 2 %}
+                            <tr data-file-diff-target="fold" data-group="{{ group }}">
+                                <td colspan="3">
+                                    <button type="button" class="w-full bg-muted/40 py-1 text-center text-[0.6875rem] text-muted-foreground hover:bg-muted hover:text-foreground" data-action="file-diff#unfold" data-file-diff-group-param="{{ group }}">⋯ {{ run.rows|length - 4 }} unchanged lines</button>
+                                </td>
+                            </tr>
+                        {% endif %}
+                        <tr class="{{ {add: 'bg-success/10', remove: 'bg-destructive/10'}[row.type]|default('') }}" {% if hidden %}hidden data-file-diff-target="line" data-group="{{ group }}"{% endif %}>
+                            <td class="w-10 border-e border-border pe-2 text-right text-muted-foreground/70 select-none">{{ row.old }}</td>
+                            <td class="w-10 border-e border-border pe-2 text-right text-muted-foreground/70 select-none">{{ row.new }}</td>
+                            <td class="ps-2 pe-4 whitespace-pre"><span class="me-2 inline-block w-2 select-none {{ row.type == 'add' ? 'text-success' : 'text-destructive' }}">{{ {add: '+', remove: '−'}[row.type]|default(' ') }}</span>{{ row.content }}</td>
+                        </tr>
+                    {% endfor %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</{{ tag }}>
