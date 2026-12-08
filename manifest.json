@@ -1,0 +1,9 @@
+{
+    "$schema": "./ui.oddwhy.si/vendor/symfony/ux-toolkit/schema-kit-v1.json",
+    "name": "Oddwhy UI",
+    "description": "AI agent interface components for Symfony, ported from Cuelark UI to Twig, Stimulus and Tailwind CSS 4.",
+    "license": "MIT",
+    "homepage": "https://github.com/gumbraise/ui",
+    "color": "#5e6ad2",
+    "icon": "icon.svg"
+}
