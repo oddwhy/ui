@@ -1,0 +1,30 @@
+{%- props
+    ## array The node to render.
+    node,
+    ## array The ids of the open nodes.
+    expanded = [],
+    ## ?string The id of the selected node.
+    selected = null,
+    ## int The depth of the node.
+    depth = 0
+-%}
+{%- set folder = node.children is defined -%}
+{%- set open = node.id in expanded -%}
+<li role="treeitem" {% if folder %}aria-expanded="{{ open ? 'true' : 'false' }}"{% endif %} aria-selected="{{ selected == node.id ? 'true' : 'false' }}" class="group/node list-none">
+    <button type="button" class="flex h-9 w-full items-center gap-2 rounded-xl pe-3 text-start outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring group-aria-selected/node:[&:first-child]:bg-muted group-aria-selected/node:[&:first-child]:font-medium" style="padding-inline-start: {{ 8 + depth * 18 }}px" data-tree-view-target="item" data-tree-view-id-param="{{ node.id }}" data-action="tree-view#select keydown->tree-view#navigate">
+        {% if folder %}
+            <twig:ux:icon name="lucide:chevron-right" class="size-4 shrink-0 text-muted-foreground transition-transform duration-200 [[aria-expanded=true]>button>&]:rotate-90" />
+        {% else %}
+            <span class="size-4 shrink-0"></span>
+        {% endif %}
+        {% if node.icon|default %}<twig:ux:icon name="{{ node.icon }}" class="size-4 shrink-0 text-muted-foreground" />{% endif %}
+        <span class="truncate">{{ node.label }}</span>
+    </button>
+    {% if folder %}
+        <ul role="group" class="m-0 p-0" {{ open ? '' : 'hidden' }}>
+            {% for child in node.children %}
+                <twig:TreeView:Node node="{{ child }}" expanded="{{ expanded }}" selected="{{ selected }}" depth="{{ depth + 1 }}" />
+            {% endfor %}
+        </ul>
+    {% endif %}
+</li>

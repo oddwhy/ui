@@ -1,0 +1,15 @@
+{%- props
+    ## array The nodes, as `{id: string, label: string, icon?: string, children?: array}`.
+    items,
+    ## string The accessible name of the tree.
+    label = 'Tree',
+    ## array The ids of the open nodes.
+    expanded = [],
+    ## ?string The id of the selected node.
+    selected = null
+-%}
+<ul role="tree" aria-label="{{ label }}" data-slot="tree-view" {{ attributes.defaults({class: 'm-0 grid w-full list-none p-0 text-sm'|tailwind_classes, 'data-controller': 'tree-view'}) }}>
+    {% for item in items %}
+        <twig:TreeView:Node node="{{ item }}" expanded="{{ expanded }}" selected="{{ selected }}" />
+    {% endfor %}
+</ul>
