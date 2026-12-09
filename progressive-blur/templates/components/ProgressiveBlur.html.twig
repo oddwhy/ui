@@ -1,0 +1,23 @@
+{%- props
+    ## 'left'|'right' The edge where the blur is the strongest.
+    side = 'left',
+    ## string The classes of each layer. A layer finds its blur in `--blur`: change these classes to animate it.
+    layerClass = 'backdrop-blur-(--blur)'
+-%}
+{#- One blurred layer under a gradient only fades a blur in. Each layer here blurs more than the one before and stops
+    sooner, so the blur grows towards the edge, until nothing can be read behind it.
+    Never give this element or a parent an opacity under 1: the backdrop filters would no longer see the page. -#}
+{%- set layers = [
+    {blur: 2, solid: 75, end: 100},
+    {blur: 4, solid: 65, end: 92},
+    {blur: 8, solid: 55, end: 84},
+    {blur: 16, solid: 45, end: 74},
+    {blur: 32, solid: 35, end: 62},
+    {blur: 64, solid: 25, end: 50},
+] -%}
+{%- set direction = side == 'left' ? 'right' : 'left' -%}
+<div aria-hidden="true" data-slot="progressive-blur" {{ attributes.defaults({class: 'pointer-events-none'}) }}>
+    {%- for layer in layers %}
+        <div class="absolute inset-0 {{ layerClass }}" style="--blur: {{ layer.blur }}px; mask-image: linear-gradient(to {{ direction }}, #000 {{ layer.solid }}%, transparent {{ layer.end }}%)"></div>
+    {%- endfor %}
+</div>

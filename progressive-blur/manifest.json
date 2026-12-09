@@ -1,0 +1,16 @@
+{
+    "$schema": "https://raw.githubusercontent.com/symfony/ux-toolkit/v3.8.0/schema-kit-recipe-v1.json",
+    "type": "component",
+    "name": "Progressive Blur",
+    "copy-files": {
+        "templates/components/": "%COMPONENTS_DIR%/"
+    },
+    "dependencies": {
+        "recipe": [
+            "theme"
+        ],
+        "composer": [
+            "symfony/ux-twig-component:^3.5"
+        ]
+    }
+}
