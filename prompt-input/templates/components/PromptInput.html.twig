@@ -21,7 +21,7 @@
     {% if as == 'form' %}method="{{ attributes.render('method')|default('post') }}"{% endif %}
     {% if as == 'form' and attachments %}enctype="multipart/form-data"{% endif %}
     {{ attributes.defaults({
-        class: 'relative grid gap-2 rounded-2xl border border-input bg-card p-2 shadow-raised transition-[border-color,box-shadow] duration-150 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/20 data-[over]:border-ring data-[over]:bg-signal/5 [&_textarea]:max-h-48 [&_textarea]:min-h-11 [&_textarea]:w-full [&_textarea]:resize-none [&_textarea]:bg-transparent [&_textarea]:px-2 [&_textarea]:py-1.5 [&_textarea]:text-sm [&_textarea]:outline-none [&_textarea]:[field-sizing:content]'|tailwind_classes,
+        class: 'relative grid gap-2 rounded-2xl border border-input bg-card/70 p-2 shadow-raised backdrop-blur-xl transition-[border-color,box-shadow] duration-150 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/20 data-[over]:border-ring data-[over]:bg-signal/5 [&_textarea]:max-h-48 [&_textarea]:min-h-11 [&_textarea]:w-full [&_textarea]:resize-none [&_textarea]:bg-transparent [&_textarea]:px-2 [&_textarea]:py-1.5 [&_textarea]:text-sm [&_textarea]:outline-none [&_textarea]:[field-sizing:content]'|tailwind_classes,
         'data-controller': 'prompt-input',
         'data-action': 'keydown->prompt-input#submitOnEnter input->prompt-input#refresh keydown.esc@window->prompt-input#stop dragover->prompt-input#dragOver dragleave->prompt-input#dragLeave drop->prompt-input#drop paste->prompt-input#paste',
     }) }}
