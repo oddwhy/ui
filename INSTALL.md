@@ -1,6 +1,6 @@
 # Getting started
 
-Oddwhy UI is a set of components and blocks for Symfony: forms, navigation, overlays, charts, marketing sections and AI agent interfaces. The components are ported from [Cuelark UI](https://ui.cuelark.com) and [Arc](https://uiarc.dev) to Twig components, Stimulus controllers and Tailwind CSS 4.
+Oddwhy UI is a set of components and blocks for Symfony: forms, navigation, overlays, charts, marketing sections and AI agent interfaces. The components are Twig components, Stimulus controllers and Tailwind CSS 4.
 
 The source of each component is copied into your application: the code is yours to read and change.
 

@@ -2,7 +2,7 @@
 
 A [Symfony UX Toolkit](https://symfony.com/bundles/ux-toolkit/current/index.html) kit of components and blocks: forms, navigation, overlays, charts, marketing sections, and AI agent interfaces with a chat block built on a Live Component.
 
-The components are ported from [Cuelark UI](https://github.com/cuelark/ui) and [Arc](https://github.com/kuratlielia/uiarc) to Twig components, Stimulus controllers and Tailwind CSS 4. Icons are [Lucide](https://lucide.dev) through Symfony UX Icons.
+The components are Twig components, Stimulus controllers and Tailwind CSS 4. Icons are [Lucide](https://lucide.dev) through Symfony UX Icons.
 
 ## Install a component
 

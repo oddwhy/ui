@@ -1,7 +1,7 @@
 {
     "$schema": "./ui.oddwhy.si/vendor/symfony/ux-toolkit/schema-kit-v1.json",
     "name": "Oddwhy UI",
-    "description": "Components, blocks and AI agent interfaces for Symfony, ported from Cuelark UI and Arc to Twig, Stimulus and Tailwind CSS 4.",
+    "description": "Components, blocks and AI agent interfaces for Symfony, built with Twig, Stimulus and Tailwind CSS 4.",
     "license": "MIT",
     "homepage": "https://github.com/oddwhy/ui",
     "color": "#095eff",
