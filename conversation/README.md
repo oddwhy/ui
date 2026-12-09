@@ -31,6 +31,23 @@ A chat transcript that follows the latest message while it streams, and offers a
 </twig:Conversation>
 ```
 
+## Under a floating composer
+
+A composer can float over the transcript, which then scrolls under it. The `PromptInput` is translucent and blurred for this. Position it with `absolute inset-x-0 bottom-0` in a container that is `relative`, and give the transcript the height of the composer, as the `--composer-height` variable of that container:
+
+```twig
+<div class="relative flex min-h-0 flex-col" style="--composer-height: 7rem">
+    <twig:Conversation class="flex-1">
+        <twig:Conversation:Content class="pb-[calc(var(--composer-height)+1rem)]">…</twig:Conversation:Content>
+    </twig:Conversation>
+    <div class="absolute inset-x-0 bottom-0 p-3">
+        <twig:PromptInput />
+    </div>
+</div>
+```
+
+The "Latest" button stays above the composer. Measure the variable with a `ResizeObserver` when the composer grows with its text.
+
 ## API Reference
 
 ::: api-reference
