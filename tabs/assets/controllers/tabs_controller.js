@@ -25,7 +25,7 @@ export default class extends Controller {
     }
 
     keys(event) {
-        const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
         if (!step) {
             return;
         }
@@ -57,8 +57,10 @@ export default class extends Controller {
         const tab = this.tabTargets.find((t) => t.dataset.value === this.activeValue);
         if (tab) {
             this.pillTarget.style.transition = animate ? '' : 'none';
-            this.pillTarget.style.translate = `${tab.offsetLeft}px 0`;
+            // Vertical tabs stand in a column, and in a row on a phone: the pill follows the tab in both directions.
+            this.pillTarget.style.translate = `${tab.offsetLeft}px ${tab.offsetTop}px`;
             this.pillTarget.style.width = `${tab.offsetWidth}px`;
+            this.pillTarget.style.height = `${tab.offsetHeight}px`;
         }
     }
 }
