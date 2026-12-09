@@ -1,5 +1,5 @@
 {
-    "$schema": "../ui.oddwhy.si/vendor/symfony/ux-toolkit/schema-kit-recipe-v1.json",
+    "$schema": "https://raw.githubusercontent.com/symfony/ux-toolkit/v3.8.0/schema-kit-recipe-v1.json",
     "type": "block",
     "name": "Newsletter Signup",
     "copy-files": {

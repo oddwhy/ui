@@ -1,6 +1,0 @@
-{# The Toolkit puts the preview and the code in two tabs: this is the preview one. #}
-{% if previewUrl is defined and previewUrl %}
-    {{ include('toolkit/docs/_preview.html.twig') }}
-{% else %}
-    <pre><code>{{ code }}</code></pre>
-{% endif %}

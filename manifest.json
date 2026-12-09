@@ -1,5 +1,5 @@
 {
-    "$schema": "./ui.oddwhy.si/vendor/symfony/ux-toolkit/schema-kit-v1.json",
+    "$schema": "https://raw.githubusercontent.com/symfony/ux-toolkit/v3.8.0/schema-kit-v1.json",
     "name": "Oddwhy UI",
     "description": "Components, blocks and AI agent interfaces for Symfony, built with Twig, Stimulus and Tailwind CSS 4.",
     "license": "MIT",

@@ -8,10 +8,6 @@ Copyright (c) 2026 Cuelark, MIT License.
 Parts of this kit are ported from Arc (https://github.com/kuratlielia/uiarc),
 Copyright (c) 2026 Elia Kuratli, MIT License.
 
-The documentation website in "ui.oddwhy.si/" reuses the design and code of the
-Symfony UX website, Copyright (c) 2022-present
-Fabien Potencier, MIT License.
-
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights

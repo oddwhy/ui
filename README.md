@@ -23,56 +23,29 @@ Read [INSTALL.md](INSTALL.md) to set up the theme.
 ```text
 manifest.json      the kit
 <recipe>/          one directory for each recipe: manifest.json, README.md, templates, assets, src
-ui.oddwhy.si/      the documentation website, left out of the archive that ux:install downloads
 ```
 
 The kit lives at the root of the repository because `ux:install --kit=github.com/...` reads `manifest.json` there.
 
-## Run the documentation website
+## Documentation website
 
-It needs PHP 8.4 or later with the `zip` extension.
+The website of [ui.oddwhy.si](https://ui.oddwhy.si) is part of the Oddwhy application, in the [oddwhy/oddwhy](https://github.com/oddwhy/oddwhy) repository. It installs this kit with composer, at a fixed commit, and renders every recipe page and every example in its tests.
 
-```shell
-cd ui.oddwhy.si
-```
-
-```shell
-composer install
-```
-
-```shell
-symfony serve
-```
-
-Then open <http://127.0.0.1:8000>. `symfony serve` also rebuilds the CSS on change; without its workers, run `composer run tailwind`.
-
-## Test
-
-```shell
-php bin/phpunit
-```
-
-Run it from `ui.oddwhy.si/`. The tests render every recipe page and every example, and run the chat block.
-
-To lint the kit as users download it:
+To lint the kit as users download it, from a Symfony application that requires `symfony/ux-toolkit`:
 
 ```shell
 git archive HEAD --prefix=ui/ | tar -x -C /tmp
 ```
 
 ```shell
-php ui.oddwhy.si/vendor/bin/ux-toolkit-kit-lint /tmp/ui
+php vendor/bin/ux-toolkit-kit-lint /tmp/ui
 ```
 
 ## Add a recipe
 
 Create a directory with a `manifest.json` and a `README.md`. Examples flagged `{"preview":true}` in the README become live previews on the website. Start each Stimulus controller with `/* stimulusFetch: 'lazy' */`, so that a page downloads only the controllers it uses.
 
-Then give the recipe a category in `ui.oddwhy.si/config/categories.yaml`, and capture its screenshots while the website is running (it needs Node 22 or later, and Chrome or Edge):
-
-```shell
-node ui.oddwhy.si/bin/screenshots.mjs my-recipe
-```
+Then, in the oddwhy/oddwhy repository, give the recipe a category in `config/categories.yaml` and capture its screenshots with `bin/screenshots.mjs`.
 
 ## License
 
