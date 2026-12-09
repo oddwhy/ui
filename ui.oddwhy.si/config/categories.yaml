@@ -13,7 +13,7 @@ parameters:
             Feedback: [alert, announcement-bar, cookie-consent, countdown, empty-state, onboarding-checklist, progress, toast, toast-stack, usage-meter]
             Data display: [animated-counter, card-stack, carousel, chat-thread, comment-thread, image-compare, json-viewer, metric-card, reorderable-list, resizable-panels, sortable-data-table, timeline, tree-table]
             Charts: [activity-heatmap, bar-chart, brush-chart, donut-chart, gauge, line-chart, ridgeline, slope-chart, sparkline, streamgraph, treemap, waffle-chart]
-            Effects: [glass-object, in-view-title, slot-text, text-morph, text-reveal]
+            Effects: [aurora, glass-object, in-view-title, slot-text, text-morph, text-reveal]
         block:
             AI agents: [agent-chat]
             Marketing: [blog-grid, changelog-feed, comparison-table, contact-section, cta-section, faq-section, hero-section, logo-marquee, newsletter-signup, plan-comparison, site-footer, site-header, stats-band]

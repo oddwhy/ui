@@ -1,0 +1,24 @@
+{%- props
+    ## string The color of most of the stripes, as a CSS color.
+    base = '#0084ff',
+    ## string The color of the first accent stripes.
+    accent = '#55f79f',
+    ## string The color of the second accent stripes.
+    accentAlt = '#00c8d4',
+    ## int The seconds that the stripes take to drift by one of their periods.
+    duration = 60
+-%}
+{#- Each layer is wider than the aurora by the length of one drift, so that it never shows an edge. -#}
+{%- set layer = 'absolute -inset-y-4 left-[calc(var(--aurora-shift)*-1)] w-[calc(100%_+_var(--aurora-shift))] ou-aurora-bands ou-aurora-stripes blur-[0.75rem] saturate-[1.8]' -%}
+<div
+    data-slot="aurora"
+    aria-hidden="true"
+    {{ attributes.defaults({
+        class: 'pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(70%,40rem)] overflow-hidden opacity-50 dark:opacity-35 forced-colors:hidden [mask-image:radial-gradient(ellipse_at_100%_0%,#000_40%,transparent_70%)]'|tailwind_classes,
+        style: '--aurora-base: ' ~ base ~ '; --aurora-accent: ' ~ accent ~ '; --aurora-accent-alt: ' ~ accentAlt ~ '; --aurora-duration: ' ~ duration ~ 's; --aurora-angle: 100deg; --aurora-period: 56rem; --aurora-stripe: calc(var(--aurora-period) / 4); --aurora-shift: calc(var(--aurora-period) / sin(var(--aurora-angle)))',
+    }) }}
+>
+    {##- A layer that stays, and a layer that drifts: their crossing keeps changing the picture. -#}
+    <span class="{{ layer|tailwind_classes }}"></span>
+    <span class="{{ (layer ~ ' [mask-position:calc(var(--aurora-stripe)/2)_0] animate-aurora will-change-[translate] motion-reduce:animate-none')|tailwind_classes }}"></span>
+</div>
