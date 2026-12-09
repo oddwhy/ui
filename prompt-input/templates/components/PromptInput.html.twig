@@ -40,19 +40,21 @@
         {% endif %}
         {##- Extra controls of the toolbar, for example a `ModelSelector`. -#}
         {%- block toolbar %}{% endblock -%}
-        <span class="ms-auto hidden pe-1 text-[0.6875rem] text-muted-foreground sm:inline">
-            <kbd class="rounded border border-border bg-background px-1 font-mono">{{ streaming ? 'esc' : '⏎' }}</kbd>
-            {{ streaming ? 'to stop' : 'to send' }}
-        </span>
-        {% if streaming %}
-            <button type="button" aria-label="Stop generating" class="relative grid size-8 place-items-center rounded-full bg-primary text-primary-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95" data-prompt-input-target="stopButton" data-action="prompt-input#stop">
-                <span aria-hidden="true" class="absolute inset-0 animate-ping rounded-full bg-signal/40 motion-reduce:hidden"></span>
-                <span class="relative size-2.5 rounded-[2px] bg-current"></span>
-            </button>
-        {% else %}
-            <button type="submit" aria-label="Send message" class="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground outline-none transition-[opacity,scale] duration-150 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 disabled:opacity-30" data-prompt-input-target="send" {{ disabled ? 'disabled' }}>
-                <twig:ux:icon name="lucide:arrow-up" class="size-4" />
-            </button>
-        {% endif %}
+        <div class="ms-auto flex items-center gap-1">
+            <span class="hidden pe-1 text-[0.6875rem] text-muted-foreground sm:inline">
+                <kbd class="rounded border border-border bg-background px-1 font-mono">{{ streaming ? 'esc' : '⏎' }}</kbd>
+                {{ streaming ? 'to stop' : 'to send' }}
+            </span>
+            {% if streaming %}
+                <button type="button" aria-label="Stop generating" class="relative grid size-8 place-items-center rounded-full bg-primary text-primary-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95" data-prompt-input-target="stopButton" data-action="prompt-input#stop">
+                    <span aria-hidden="true" class="absolute inset-0 animate-ping rounded-full bg-signal/40 motion-reduce:hidden"></span>
+                    <span class="relative size-2.5 rounded-[2px] bg-current"></span>
+                </button>
+            {% else %}
+                <button type="submit" aria-label="Send message" class="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground outline-none transition-[opacity,scale] duration-150 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95 disabled:opacity-30" data-prompt-input-target="send" {{ disabled ? 'disabled' }}>
+                    <twig:ux:icon name="lucide:arrow-up" class="size-4" />
+                </button>
+            {% endif %}
+        </div>
     </div>
 </{{ as }}>
