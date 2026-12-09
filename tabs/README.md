@@ -23,6 +23,16 @@ Panels behind a row of tabs, with a pill that glides to the active one.
 </twig:Tabs>
 ```
 
+Vertical tabs stand beside the panels, as in a settings window. The `aside` block goes under them:
+
+```twig
+<twig:Tabs orientation="vertical" tabs="{{ [{value: 'account', label: 'Account'}, {value: 'security', label: 'Security'}] }}">
+    <twig:block name="aside"><button type="button">Sign out</button></twig:block>
+    <div data-tab="account">…</div>
+    <div data-tab="security" hidden>…</div>
+</twig:Tabs>
+```
+
 ## API Reference
 
 ::: api-reference
