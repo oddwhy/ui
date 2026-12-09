@@ -97,6 +97,7 @@
     --animate-draw: ou-draw 350ms var(--ease-cue) both;
     --animate-indeterminate: ou-indeterminate 1.4s ease-in-out infinite;
     --animate-caret: ou-caret 1s step-end infinite;
+    --animate-aurora: ou-aurora var(--aurora-duration, 60s) linear infinite;
 
     @keyframes ou-enter {
         from { opacity: 0; translate: 0 8px; }
@@ -125,6 +126,11 @@
     @keyframes ou-caret {
         50% { opacity: 0; }
     }
+
+    /* The stripes of the aurora drift by one of their periods, which is the same picture again: the loop has no jump. */
+    @keyframes ou-aurora {
+        to { translate: var(--aurora-shift) 0; }
+    }
 }
 
 @utility ou-label {
@@ -135,6 +141,33 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted-foreground);
+}
+
+/*
+ * The stripes of the Aurora component. The colors repeat along the gradient line every "--aurora-period". The stripes
+ * that hide the colors repeat four times in that length, so that a drift of one period brings back the same picture.
+ * The mask hides the colors, instead of black paint hiding them, which is why the aurora suits a light page.
+ */
+@utility ou-aurora-bands {
+    background-image: repeating-linear-gradient(
+        var(--aurora-angle) in oklab,
+        var(--aurora-base) 0,
+        var(--aurora-accent) calc(var(--aurora-period) * 0.25),
+        var(--aurora-base) calc(var(--aurora-period) * 0.5),
+        var(--aurora-accent-alt) calc(var(--aurora-period) * 0.75),
+        var(--aurora-base) var(--aurora-period)
+    );
+}
+
+@utility ou-aurora-stripes {
+    mask-image: repeating-linear-gradient(
+        var(--aurora-angle),
+        transparent 0,
+        transparent calc(var(--aurora-stripe) * 0.44),
+        #000 calc(var(--aurora-stripe) * 0.63),
+        #000 calc(var(--aurora-stripe) * 0.75),
+        transparent var(--aurora-stripe)
+    );
 }
 
 /* The "marks" spinner: four crop marks that close in, turn a quarter and open again. */
