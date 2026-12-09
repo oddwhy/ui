@@ -29,6 +29,8 @@ return [
     '@symfony/stimulus-bundle' => ['path' => './vendor/symfony/stimulus-bundle/assets/dist/loader.js'],
     '@symfony/ux-live-component' => ['path' => './vendor/symfony/ux-live-component/assets/dist/live_controller.js'],
     'app' => ['path' => './assets/app.js', 'entrypoint' => true],
+    'dompurify' => ['version' => '3.5.1'],
+    'marked' => ['version' => '18.4.1'],
     'preview' => ['path' => './assets/preview.js', 'entrypoint' => true],
     'three' => ['version' => '0.187.0'],
     'three/addons/controls/OrbitControls.js' => ['version' => '0.187.0'],

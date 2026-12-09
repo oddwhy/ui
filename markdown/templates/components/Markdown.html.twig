@@ -1,0 +1,26 @@
+{%- props
+    ## string The markdown. The page can change it later: see the "Streaming" section of the documentation.
+    text = '',
+    ## boolean Whether more text is coming. A caret marks the end of the text.
+    streaming = false
+-%}
+{#- The HTML is made in the browser, so its elements are styled from here. -#}
+{%- set typography = [
+    'min-w-0 text-sm leading-relaxed [overflow-wrap:anywhere] [&:not([data-rendered])]:whitespace-pre-wrap',
+    '[&>:first-child]:mt-0 [&>:last-child]:mb-0 [&_:is(p,ul,ol,pre,blockquote,table,hr)]:my-3',
+    '[&_:is(h1,h2,h3,h4,h5,h6)]:mt-5 [&_:is(h1,h2,h3,h4,h5,h6)]:mb-2 [&_:is(h1,h2,h3,h4,h5,h6)]:font-semibold [&_:is(h1,h2,h3,h4,h5,h6)]:leading-snug',
+    '[&_h1]:text-[1.35em] [&_h2]:text-[1.2em] [&_h3]:text-[1.05em]',
+    '[&_:is(ul,ol)]:ps-6 [&_ul]:list-disc [&_ol]:list-decimal [&_li+li]:mt-1 [&_li>:is(ul,ol)]:my-1',
+    '[&_a]:text-signal [&_a]:underline [&_a]:underline-offset-2 [&_strong]:font-semibold',
+    '[&_:is(code,pre)]:font-mono [&_:not(pre)>code]:rounded-md [&_:not(pre)>code]:bg-muted [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:text-[0.9em]',
+    '[&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:border [&_pre]:border-border [&_pre]:bg-muted [&_pre]:px-4 [&_pre]:py-3 [&_pre]:text-[0.85em] [&_pre]:leading-relaxed',
+    '[&_blockquote]:border-s-[3px] [&_blockquote]:border-border [&_blockquote]:ps-4 [&_blockquote]:text-muted-foreground [&_hr]:border-0 [&_hr]:border-t [&_hr]:border-border',
+    '[&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto [&_table]:border-collapse',
+    '[&_:is(th,td)]:border [&_:is(th,td)]:border-border [&_:is(th,td)]:px-3 [&_:is(th,td)]:py-1.5 [&_:is(th,td)]:text-start [&_th]:bg-muted [&_th]:font-semibold',
+    '[&_[data-caret]]:ms-0.5 [&_[data-caret]]:inline-block [&_[data-caret]]:h-[1.05em] [&_[data-caret]]:w-[0.45em] [&_[data-caret]]:translate-y-[0.18em] [&_[data-caret]]:rounded-[1px] [&_[data-caret]]:bg-signal motion-safe:[&_[data-caret]]:animate-caret',
+]|join(' ') -%}
+<div
+    data-slot="markdown"
+    data-markdown-streaming-value="{{ streaming ? 'true' : 'false' }}"
+    {{ attributes.defaults({class: typography|tailwind_classes, 'data-controller': 'markdown'}) }}
+>{{ text }}</div>

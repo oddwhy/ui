@@ -3,7 +3,7 @@
 parameters:
     app.categories:
         component:
-            AI agents: [artifact, branch, chain-of-thought, checkpoint, code-block, confirmation, context-meter, conversation, file-diff, file-tree, inline-citation, message, model-selector, plan, prompt-input, queue, reasoning, sources, stack-trace, streaming-text, subagent, suggestions, task, terminal, test-results, text-shimmer, tool, trace-waterfall, web-preview]
+            AI agents: [artifact, branch, chain-of-thought, checkpoint, code-block, confirmation, context-meter, conversation, file-diff, file-tree, inline-citation, markdown, message, model-selector, plan, prompt-input, queue, reasoning, sources, stack-trace, streaming-text, subagent, suggestions, task, terminal, test-results, text-shimmer, tool, trace-waterfall, web-preview]
             Basics: [accordion, avatar, avatar-group, badge, button, card, collapsible, copy-button, expandable-card, expandable-text, scroll-area, skeleton, spinner, theme]
             Actions: [action-button, action-swap, button-group, confirm-morph, expanding-button-group, floating-button-group, hold-to-confirm, icon-morph, reactions, shortcut-recorder, split-button, swipe-actions]
             Forms: [billing-toggle, checkbox, chip-group, combobox, file-dropzone, filter-toolbar, inline-edit, input, mention-input, money-input, morph-select, multi-select, number-field, password-field, password-strength, phone-input, radio-cards, radio-group, rating, rich-text-editor, scrub-input, search-field, segmented-control, select, signature-pad, switch, tag-input, textarea, toggle-group]
