@@ -4,9 +4,12 @@ import { Controller } from '@hotwired/stimulus';
 /**
  * Enter sends, Shift + Enter adds a line. "Stop" and Escape dispatch `prompt-input:stop`.
  * The textarea is found in the element, so a Symfony Form widget works as is.
+ * While `data-prompt-input-busy-value` is "true", such as during an upload, the composer does not send.
  */
 export default class extends Controller {
     static targets = ['send', 'stopButton', 'files', 'list'];
+
+    static values = { busy: Boolean };
 
     connect() {
         this.refresh();
@@ -23,11 +26,15 @@ export default class extends Controller {
         }
     }
 
+    busyValueChanged() {
+        this.refresh();
+    }
+
     refresh() {
         const textarea = this.element.querySelector('textarea');
         if (this.hasSendTarget && textarea) {
             const hasFiles = this.hasFilesTarget && this.filesTarget.files.length > 0;
-            this.sendTarget.disabled = textarea.disabled || (textarea.value.trim() === '' && !hasFiles);
+            this.sendTarget.disabled = textarea.disabled || this.busyValue || (textarea.value.trim() === '' && !hasFiles);
         }
     }
 
